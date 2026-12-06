@@ -1,0 +1,17 @@
+{
+  "is_template": false,
+  "status": "failed",
+  "command": [
+    "python",
+    "scripts/fetch_movielens.py"
+  ],
+  "exit_code": 1,
+  "recorded_at": "2026-12-06T11:29:49.524982+08:00",
+  "error": "CERTIFICATE_VERIFY_FAILED",
+  "evidence_source": "Exact stderr preserved from the initial tool execution; recording timestamp is after execution.",
+  "working_tree_clean": false,
+  "code_commit": "c26d898327a08ef279b1bcb862b6572439beb24b",
+  "limitation": "Only the invoked standard-library downloader script is snapshotted; the old HEAD alone does not identify this development code.",
+  "source_snapshot_path": "source_snapshot/scripts/fetch_movielens.py",
+  "source_sha256": "0cbed60c6ad4dce498ec34c769d2e3a3500475322c0de1b9ecac8879ebc6515e"
+}

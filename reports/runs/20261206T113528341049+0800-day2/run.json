@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "is_template": false,
+  "run_id": "20261206T113528341049+0800-day2",
+  "status": "completed",
+  "started_at": "2026-12-06T11:35:28.388667+08:00",
+  "finished_at": "2026-12-06T11:35:48.982188+08:00",
+  "code_commit": "c26d898327a08ef279b1bcb862b6572439beb24b",
+  "working_tree_clean": false,
+  "source_snapshot_path": "source_snapshot",
+  "source_manifest_path": "source_manifest.json",
+  "modes": [
+    "synthetic",
+    "movielens"
+  ],
+  "environment": {
+    "python": "3.14.6",
+    "os": "Windows-11-10.0.26200-SP0",
+    "git": "git version 2.53.0.windows.2",
+    "dependencies": "Python standard library"
+  },
+  "model": "training-positive-frequency Popularity; no learned parameters",
+  "seed": {
+    "synthetic": 7,
+    "movielens": 20261206
+  },
+  "timeout_seconds_per_step": 180,
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "started_at": "2026-12-06T11:35:28.683474+08:00",
+      "stdout_path": "tests.stdout.txt",
+      "stderr_path": "tests.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:35:30.664806+08:00",
+      "passed": true,
+      "tests_run": 46
+    },
+    {
+      "name": "synthetic_baseline",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/run_baseline.py",
+        "--mode",
+        "synthetic",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\reports\\runs\\20261206T113528341049+0800-day2\\synthetic"
+      ],
+      "started_at": "2026-12-06T11:35:30.665759+08:00",
+      "stdout_path": "synthetic_baseline.stdout.txt",
+      "stderr_path": "synthetic_baseline.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:35:30.726748+08:00",
+      "passed": true
+    },
+    {
+      "name": "synthetic_rebuild",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/prepare_data.py",
+        "--mode",
+        "synthetic",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\reports\\runs\\20261206T113528341049+0800-day2\\synthetic-rebuild"
+      ],
+      "started_at": "2026-12-06T11:35:30.727030+08:00",
+      "stdout_path": "synthetic_rebuild.stdout.txt",
+      "stderr_path": "synthetic_rebuild.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:35:30.782823+08:00",
+      "passed": true
+    },
+    {
+      "name": "movielens_baseline",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/run_baseline.py",
+        "--mode",
+        "movielens",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\data\\processed\\20261206T113528341049+0800-day2\\movielens"
+      ],
+      "started_at": "2026-12-06T11:35:30.803219+08:00",
+      "stdout_path": "movielens_baseline.stdout.txt",
+      "stderr_path": "movielens_baseline.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:35:41.119093+08:00",
+      "passed": true
+    },
+    {
+      "name": "movielens_rebuild",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/prepare_data.py",
+        "--mode",
+        "movielens",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\data\\processed\\20261206T113528341049+0800-day2\\movielens-rebuild"
+      ],
+      "started_at": "2026-12-06T11:35:41.119699+08:00",
+      "stdout_path": "movielens_rebuild.stdout.txt",
+      "stderr_path": "movielens_rebuild.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:35:48.822213+08:00",
+      "passed": true
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "started_at": "2026-12-06T11:35:48.853432+08:00",
+      "stdout_path": "scaffold.stdout.txt",
+      "stderr_path": "scaffold.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:35:48.948976+08:00",
+      "passed": true
+    }
+  ],
+  "datasets": {
+    "synthetic": {
+      "input_sha256": {
+        "ratings.dat": "9415a6a750f7b5822277461507f78d340155d34dde60e20552a4147cdd94ab78",
+        "movies.dat": "eb055e1a32d5513e93315aef86c1cf8eae76e252a464b280e092add29a1286a1"
+      },
+      "output_path": "reports\\runs\\20261206T113528341049+0800-day2\\synthetic",
+      "published_user_rows": true,
+      "independent_split_rebuild_matches": true,
+      "input_unchanged_during_run": true,
+      "public_summary_path": "synthetic.summary.json"
+    },
+    "movielens": {
+      "input_sha256": {
+        "ratings.dat": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "movies.dat": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9"
+      },
+      "output_path": "data\\processed\\20261206T113528341049+0800-day2\\movielens",
+      "published_user_rows": false,
+      "independent_split_rebuild_matches": true,
+      "input_unchanged_during_run": true,
+      "public_summary_path": "movielens.summary.json"
+    }
+  },
+  "limitations": [
+    "Ratings are preference proxies, not clicks or conversations.",
+    "Static all-catalog availability; artificial item holdouts, not natural launches.",
+    "Observed user-level predictions and event lists are local ignored artifacts.",
+    "No neural training, LLM, GPU, AUC/GAUC or online-effect measurement."
+  ],
+  "source_unchanged_during_run": true,
+  "exit_code": 0
+}

@@ -1,0 +1,21 @@
+{
+  "is_template": false,
+  "status": "completed",
+  "command": [
+    "python",
+    "scripts/fetch_movielens.py",
+    "--ca-bundle",
+    "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt"
+  ],
+  "exit_code": 0,
+  "recorded_at": "2026-12-06T11:33:49.023286+08:00",
+  "retrieved_at": "2026-12-06T11:32:54.205976+08:00",
+  "code_commit": "c26d898327a08ef279b1bcb862b6572439beb24b",
+  "working_tree_clean": false,
+  "source_snapshot_path": "source_snapshot/scripts/fetch_movielens.py",
+  "source_sha256": "066a20994d4c2f7e0c1c4225492961aa94bcb1b16500a64e65e0f2b022674c93",
+  "stdout_path": "stdout.txt",
+  "stderr_path": "stderr.txt",
+  "archive_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+  "evidence_source": "stdout/stderr redirected during actual command execution; recorded_at is metadata-writing time."
+}

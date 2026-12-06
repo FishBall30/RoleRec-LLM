@@ -1,0 +1,9 @@
+{
+  "train_end": 978307200,
+  "val_end": 1009843200,
+  "positive_threshold": 4,
+  "seed": 20261206,
+  "val_cold_count": 100,
+  "test_cold_count": 100,
+  "ks": [20, 50]
+}

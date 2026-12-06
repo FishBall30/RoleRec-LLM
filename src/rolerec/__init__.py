@@ -1,1 +1,1 @@
-"""Project namespace only. Business algorithms are not implemented yet."""
+"""Strict rating ingestion, temporal item holdout and offline Popularity evaluation."""
