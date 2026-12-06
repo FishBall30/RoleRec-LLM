@@ -13,3 +13,5 @@ Day 2 已从官方获取 MovieLens 1M，原始 ZIP 和评分/物品/说明文件
 数据引用：F. Maxwell Harper and Joseph A. Konstan. 2015. The MovieLens Datasets: History and Context. ACM Transactions on Interactive Intelligent Systems 5(4), Article 19. [DOI](https://doi.org/10.1145/2827872)。
 
 数据和权重优先通过官方获取脚本与版本清单复现，不直接提交到 Git。
+
+Day 3 使用官方 PyPI 的 PyTorch 2.15.0 CPU wheel，依赖只安装在本地 `.venv`，不复制到仓库。具体 wheel URL、SHA-256 与传递依赖见 [安装来源记录](reports/runs/day3-environment/packages.json)及[哈希锁文件](requirements/day3.lock.txt)。PyTorch 许可证及其打包的第三方 notices 随安装包提供，亦见 [PyTorch 官方仓库](https://github.com/pytorch/pytorch)。本项目自行实现小型双塔和训练循环，没有下载预训练权重，也没有将模型参数冒称来自 LLM。

@@ -1,0 +1,73 @@
+{
+  "started_at": "2026-12-06T12:45:53.897024+08:00",
+  "steps": [
+    {
+      "name": "resolve",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--only-binary=:all:",
+        "--cert",
+        "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt",
+        "--dry-run",
+        "--ignore-installed",
+        "--report",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\day3-resolve.json",
+        "torch==2.15.0"
+      ],
+      "started_at": "2026-12-06T12:45:53.897514+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:45:58.967054+08:00"
+    },
+    {
+      "name": "install",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--only-binary=:all:",
+        "--cert",
+        "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt",
+        "--require-hashes",
+        "-r",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\requirements\\day3.lock.txt"
+      ],
+      "started_at": "2026-12-06T12:45:58.969813+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:46:52.948771+08:00"
+    },
+    {
+      "name": "pip_check",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "started_at": "2026-12-06T12:46:52.949375+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:46:53.489907+08:00"
+    },
+    {
+      "name": "smoke",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-c",
+        "import torch,json,platform; torch.set_num_threads(1); print(json.dumps(dict(torch=torch.__version__,python=platform.python_version(),cuda_available=torch.cuda.is_available(),threads=torch.get_num_threads(),matrix_sum=float((torch.ones(2,2)@torch.ones(2,2)).sum()))))"
+      ],
+      "started_at": "2026-12-06T12:46:53.490530+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:46:56.946814+08:00"
+    }
+  ],
+  "finished_at": "2026-12-06T12:46:56.947376+08:00",
+  "status": "completed",
+  "lock_sha256": "058b9b12d4547330501582d214ce1e4b75f16b7640e2c738cdbfc2738f73a1ee"
+}

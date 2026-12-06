@@ -1,12 +1,15 @@
-# Day 2 测试
+# 数据、评测与双塔测试
 
 ```powershell
-python -m unittest discover -s tests -p 'test_*.py' -v
+.venv/Scripts/python.exe -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 - `test_data.py`：Latin-1、严格字段、重复/冲突、时间边界、哈希冷集、归账、输入重排和非法配置。
 - `test_evaluation.py`：手算多正例 Recall/NDCG、训练统计隔离、候选保留目标、冷/新用户切片、同分规则和空查询。
 - `test_cli.py`：真实子进程、任意工作目录、独立重建、输出拒覆盖、错误退出与真实数据输出边界。
+- `test_two_tower.py`：训练正例词表、假负例屏蔽、真实梯度学习、确定性重训、未知 ID 回退和 JSON 检查点恢复。
+- `test_retrieval.py`：Popularity 新旧评测逐查询一致、目标不可见评分接口、验证/测试隔离、非法分数与候选拒绝。
+- `test_day3_cli.py`：真实合成训练子进程，整套产物逐字节重建、验证选轮与同分规则、数据输出边界和禁止覆盖。
 
 测试全部使用原创合成输入，无需下载真实数据。完整真实数据的基线与切分重建由运行归档器另行执行。`check_scaffold.py` 仍只证明文件与模板检查；它不是算法评测。
 

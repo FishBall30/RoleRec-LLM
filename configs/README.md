@@ -7,3 +7,5 @@ Day 2 固定配置为 [movielens_day2.json](movielens_day2.json) 和 [synthetic_
 至少包含：数据与切分标识、模型 revision、随机种子、训练超参数、解码/候选集设置、评价指标口径、资源与超时限制。不要写 API 密钥或机器专属绝对路径。
 
 候选配置不是已执行实验；正式运行见 [实验模板](../docs/templates/experiment.md)。
+
+Day 3 的 [movielens_day3.json](movielens_day3.json) 与 [synthetic_day3.json](synthetic_day3.json) 只控制双塔训练，不替换 Day 2 切分。真实实验配置在首次训练前冻结：维度32、hidden64、batch256、5轮、AdamW学习率0.001、weight_decay0.0001、温度0.1、seed20261206。训练设备固定CPU单线程。仅在这些轮次中按验证Recall@20选最高、同分最早；不能根据测试结果另选轮次或修改切分。

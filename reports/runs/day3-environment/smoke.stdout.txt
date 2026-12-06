@@ -1,0 +1,1 @@
+{"torch": "2.15.0+cpu", "python": "3.14.6", "cuda_available": false, "threads": 1, "matrix_sum": 8.0}
