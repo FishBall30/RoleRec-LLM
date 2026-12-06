@@ -1,0 +1,166 @@
+{
+  "epoch": 2,
+  "training": {
+    "epoch": 2,
+    "loss": 0.30600762367248535,
+    "updates": 1,
+    "positive_events": 5,
+    "batches": 2,
+    "masked_negative_pairs": 6,
+    "unmasked_negative_pairs": 6,
+    "rows_without_negatives": 1,
+    "skipped_batches": 1,
+    "parameter_hash": "9f044bc4476b9fe04d5e02d3feee50e000ac6991152e3fd57a4a1d30f725d2f4"
+  },
+  "validation_recall_at_20": 1.0,
+  "validation": {
+    "heldout_event_count": 5,
+    "query_count": 4,
+    "heldout_low_rating_count": 1,
+    "excluded_queries": {
+      "below_positive_threshold": 1
+    },
+    "excluded_reason": null,
+    "catalog_candidate_count_before_seen_filter": 6,
+    "candidate_count": {
+      "min": 4,
+      "max": 6
+    },
+    "coverage": {
+      "heldout_user_count": 4,
+      "evaluated_user_count": 3,
+      "evaluated_user_fraction": 0.75,
+      "evaluated_existing_user_count": 2,
+      "evaluated_new_user_count": 1,
+      "positive_event_fraction": 0.8
+    },
+    "slices": {
+      "all": {
+        "count": 4,
+        "metrics": {
+          "recall@1": 0.25,
+          "ndcg@1": 0.25,
+          "recall@3": 0.75,
+          "ndcg@3": 0.5327324383928644,
+          "recall@20": 1.0,
+          "ndcg@20": 0.62178423516987,
+          "recall@50": 1.0,
+          "ndcg@50": 0.62178423516987
+        },
+        "excluded_reason": null
+      },
+      "warm_item": {
+        "count": 2,
+        "metrics": {
+          "recall@1": 0.5,
+          "ndcg@1": 0.5,
+          "recall@3": 1.0,
+          "ndcg@3": 0.8154648767857288,
+          "recall@20": 1.0,
+          "ndcg@20": 0.8154648767857288,
+          "recall@50": 1.0,
+          "ndcg@50": 0.8154648767857288
+        },
+        "excluded_reason": null
+      },
+      "cold_item": {
+        "count": 2,
+        "metrics": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.5,
+          "ndcg@3": 0.25,
+          "recall@20": 1.0,
+          "ndcg@20": 0.42810359355401106,
+          "recall@50": 1.0,
+          "ndcg@50": 0.42810359355401106
+        },
+        "excluded_reason": null
+      },
+      "existing_user": {
+        "count": 3,
+        "metrics": {
+          "recall@1": 0.3333333333333333,
+          "ndcg@1": 0.3333333333333333,
+          "recall@3": 1.0,
+          "ndcg@3": 0.7103099178571526,
+          "recall@20": 1.0,
+          "ndcg@20": 0.7103099178571526,
+          "recall@50": 1.0,
+          "ndcg@50": 0.7103099178571526
+        },
+        "excluded_reason": null
+      },
+      "new_user": {
+        "count": 1,
+        "metrics": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 1.0,
+          "ndcg@20": 0.3562071871080222,
+          "recall@50": 1.0,
+          "ndcg@50": 0.3562071871080222
+        },
+        "excluded_reason": null
+      },
+      "warm_item/existing_user": {
+        "count": 2,
+        "metrics": {
+          "recall@1": 0.5,
+          "ndcg@1": 0.5,
+          "recall@3": 1.0,
+          "ndcg@3": 0.8154648767857288,
+          "recall@20": 1.0,
+          "ndcg@20": 0.8154648767857288,
+          "recall@50": 1.0,
+          "ndcg@50": 0.8154648767857288
+        },
+        "excluded_reason": null
+      },
+      "warm_item/new_user": {
+        "count": 0,
+        "metrics": {
+          "recall@1": null,
+          "ndcg@1": null,
+          "recall@3": null,
+          "ndcg@3": null,
+          "recall@20": null,
+          "ndcg@20": null,
+          "recall@50": null,
+          "ndcg@50": null
+        },
+        "excluded_reason": "no_eligible_queries_in_slice"
+      },
+      "cold_item/existing_user": {
+        "count": 1,
+        "metrics": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 1.0,
+          "ndcg@3": 0.5,
+          "recall@20": 1.0,
+          "ndcg@20": 0.5,
+          "recall@50": 1.0,
+          "ndcg@50": 0.5
+        },
+        "excluded_reason": null
+      },
+      "cold_item/new_user": {
+        "count": 1,
+        "metrics": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 1.0,
+          "ndcg@20": 0.3562071871080222,
+          "recall@50": 1.0,
+          "ndcg@50": 0.3562071871080222
+        },
+        "excluded_reason": null
+      }
+    }
+  }
+}

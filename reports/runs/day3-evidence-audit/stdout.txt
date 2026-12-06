@@ -1,0 +1,5 @@
+PASS formal run identity, six stages, 80 tests, timestamps and clean-source declarations
+PASS source A: 56 files; exact blobs=56; EOL-only=0
+PASS synthetic: artifact hashes, five training epochs, validation selection, Day 2 split/baseline, aligned queries {'val': 4, 'test': 4}
+PASS movielens: artifact hashes, five training epochs, validation selection, Day 2 split/baseline, aligned queries {'val': 36291, 'test': 14159}
+{"status": "completed", "exit_code": 0, "started_at": "2026-12-06T13:00:20.323690+08:00", "finished_at": "2026-12-06T13:00:54.444287+08:00"}

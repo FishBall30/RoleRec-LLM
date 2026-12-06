@@ -1,0 +1,209 @@
+{
+  "started_at": "2026-12-06T12:56:55.259356+08:00",
+  "reference_run": "20261206T125316773624+0800-day3",
+  "code_commit": "63e976afcacbd160cf927e96381018d5d6bdd265",
+  "clone_path": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332",
+  "fresh_environment": true,
+  "fresh_dataset_download": true,
+  "steps": [
+    {
+      "name": "clone",
+      "command": [
+        "git",
+        "clone",
+        "--no-checkout",
+        "https://github.com/FishBall30/RoleRec-LLM.git",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-06T12:56:55.277135+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:56:57.370888+08:00"
+    },
+    {
+      "name": "checkout",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "63e976afcacbd160cf927e96381018d5d6bdd265"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332",
+      "started_at": "2026-12-06T12:56:57.371276+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:56:57.496678+08:00"
+    },
+    {
+      "name": "venv",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "venv",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\.venv"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332",
+      "started_at": "2026-12-06T12:56:57.529765+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:56:59.893798+08:00"
+    },
+    {
+      "name": "environment",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\.venv\\Scripts\\python.exe",
+        "scripts/setup_day3.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\reports\\runs\\day3-clean-clone\\environment",
+        "--ca-bundle",
+        "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332",
+      "started_at": "2026-12-06T12:56:59.894277+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:57:59.199334+08:00"
+    },
+    {
+      "name": "fetch",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\.venv\\Scripts\\python.exe",
+        "scripts/fetch_movielens.py",
+        "--ca-bundle",
+        "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332",
+      "started_at": "2026-12-06T12:57:59.200213+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:58:05.815796+08:00"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332",
+      "started_at": "2026-12-06T12:58:05.816561+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:58:21.951690+08:00"
+    },
+    {
+      "name": "synthetic",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\.venv\\Scripts\\python.exe",
+        "scripts/train_retriever.py",
+        "--mode",
+        "synthetic",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\data\\processed\\day3-reproduction-synthetic"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332",
+      "started_at": "2026-12-06T12:58:21.952446+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:58:24.786759+08:00"
+    },
+    {
+      "name": "movielens",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\.venv\\Scripts\\python.exe",
+        "scripts/train_retriever.py",
+        "--mode",
+        "movielens",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\data\\processed\\day3-reproduction-movielens"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332",
+      "started_at": "2026-12-06T12:58:24.791731+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T13:01:27.887605+08:00"
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\.venv\\Scripts\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332",
+      "started_at": "2026-12-06T13:01:27.997865+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T13:01:28.098040+08:00"
+    }
+  ],
+  "matches": {
+    "synthetic": {
+      "artifacts_compared": 26,
+      "mismatches": [],
+      "all_bytes_identical": true,
+      "artifacts_sha256": {
+        "checkpoint-epoch-1.json": "25db66550786f57a2501f4c93a228f6b283f72a39068605357c283d698505f76",
+        "epoch-1.json": "fdca3fde4d7e13c88288ec4e76be095c365df42ac9ec37a5216b687793fe9873",
+        "epoch-2.json": "8903f23d82777e2129a3726d68d643f0f9bd9b74d3ffff89386ee7421090e36e",
+        "epoch-3.json": "64c29b187f781fb52079fd42df31de9f808bad936b390c0c65b0af2b18a8d4f5",
+        "epoch-4.json": "5057625faca78d8b358ef8b11d662624072b0e755b193bc877cd14305ea1deca",
+        "epoch-5.json": "7d5668093536bbdbf5fc8b195a9fac0ced0e7d9898063c8beecf8117ae53edc5",
+        "evaluation/predictions.test.jsonl": "d955eeaf4e7ee2815c891b05961dbe672ef1a78527a8ccea0b3151d112421d47",
+        "evaluation/predictions.val.jsonl": "68a5aea1be84ee61347c46a67ffb8a31180d97b77aa10b192e2736c2df77cf22",
+        "evaluation/summary.json": "f77c2029504cfd69d938337d2b32559280a058d8094166fa0a76cd26d37c4895",
+        "popularity/predictions.test.jsonl": "b7b0e9e68340a8c3f7f5512331f4a270332e15870b2b4c94bfa7c87072cc7936",
+        "popularity/predictions.val.jsonl": "a2eb11973791804cb5a21541fbdc3363575da225e19f09be1f1f390b6c357496",
+        "popularity/summary.json": "25e06a13b82c308ce37be2e967c457357374725c18ac9a63e8fe5bcd16f39ad9",
+        "split/cold_items.json": "347c6dd71a8e8795ad98ffe65624c83b0fe45e5b9a7f0984c5015318f130dbc2",
+        "split/excluded.test_val_cold.ids.txt": "bc284f2b0a0503fc3f7be871cd68949269d7432768b02db292707824cf6a6b55",
+        "split/excluded.train_cold.ids.txt": "503c006ea0de27af2b9004589f204ca8b77adb21f622a3fc1221ffed49972dc7",
+        "split/excluded.val_test_cold.ids.txt": "f9e31b4d7092669b30570c7660c6aa550be6d3f003a89fcd0e340c85452da487",
+        "split/summary.json": "365c2292e36ce2a5726240ebcd2ec715d04e23fdf937fb4a138b510e3c79becc",
+        "split/test.ids.txt": "1ba6dfcb0c1990507fb89898e9fc2e66583f280fad1b19330a1fc3c3bb6d41ed",
+        "split/train.ids.txt": "014d6d2fcebf50bcb762a2e368ee99630dfd619956e21e2c1c212232397ed8bf",
+        "split/val.ids.txt": "d88653dfbf11dde1a479c1e47c711ae2167859b9672b48f8fbe617d8680a844b",
+        "summary.json": "c058588d2306dd22a5ca970332ce67c36f8661087a960cb943915b1379ebda17",
+        "validation-epoch-1/summary.json": "0ea7b2270581854e09390ef770ad9905901962d1cce280750970711ee2958335",
+        "validation-epoch-2/summary.json": "0ea7b2270581854e09390ef770ad9905901962d1cce280750970711ee2958335",
+        "validation-epoch-3/summary.json": "0ea7b2270581854e09390ef770ad9905901962d1cce280750970711ee2958335",
+        "validation-epoch-4/summary.json": "0ea7b2270581854e09390ef770ad9905901962d1cce280750970711ee2958335",
+        "validation-epoch-5/summary.json": "0ea7b2270581854e09390ef770ad9905901962d1cce280750970711ee2958335"
+      }
+    },
+    "movielens": {
+      "artifacts_compared": 26,
+      "mismatches": [],
+      "all_bytes_identical": true,
+      "artifacts_sha256": {
+        "checkpoint-epoch-1.json": "b87af3b6e45683d5377df3e25610164be031d633f56cbf15bb808b1757e48ca2",
+        "epoch-1.json": "9ccd8a5a3013d25c3224934dd7d157959247538f378a34cafcfc6a31ced927d8",
+        "epoch-2.json": "06e0e4db7d1bc521b9104294b038506899921df67ba705ae660ba2075a8e77b0",
+        "epoch-3.json": "b5531fd9ed3e66ef68326e000c8edbfa3bc7106553485b6443625638628e970f",
+        "epoch-4.json": "dcce6f06d2050fc24a2a84734cdc73d60e3e2060ecb15585d92b87103c29e484",
+        "epoch-5.json": "09d201ee6ff4708f198f71987bae5510c58b76c5cf874286e12e355273242f3c",
+        "evaluation/predictions.test.jsonl": "c0bcfdbb9af19cc5951e9265021a1738bc37030597d629f078c914ae4b211e0a",
+        "evaluation/predictions.val.jsonl": "30d03b983e24e7483f3286c118339265e3fc0e5e1489ca01a28bf6c2b55113e5",
+        "evaluation/summary.json": "3e10b7e558c365d1c4eb0035f4a74ad6df85430cf08b618395730f732f92d36b",
+        "popularity/predictions.test.jsonl": "162d12cfe246216aa4cd46913ab9c561fe38a660320ff5049a2a725ea44b0931",
+        "popularity/predictions.val.jsonl": "92aacd2e54461a7e0e0adbe0bb7db1ac9def253ef96956827e82e090dc093da2",
+        "popularity/summary.json": "5184fbc76fee8cfe35ccca6b5a6189e6ba24579fe2cce3bbb988704e6ab8c6bd",
+        "split/cold_items.json": "2756d03a7dc5839a750bdb8ac199ad5c64c9503c1e1b2bcfb956052f039728a7",
+        "split/excluded.test_val_cold.ids.txt": "8ced2006ea60cf393e47501472aa5f8bf6c1189df226dd8205f3f272cac0c0b9",
+        "split/excluded.train_cold.ids.txt": "bdea30c92938f61553c2c6cb0098634c02287d62d20e9172be1014219b49c305",
+        "split/excluded.val_test_cold.ids.txt": "85f72b73ef6ef64f1f3ee28bcbe2031b7714cace126c4021a54ab96e4a9dbabc",
+        "split/summary.json": "d8e1f6bf4af499928f6632849f3a2bb5d98e771790981fd1a1a2ea506bcf4f8b",
+        "split/test.ids.txt": "81fb34d0de63e8f91a5b48b48d15e57926ef76bf3e605b01e08d12d331c666df",
+        "split/train.ids.txt": "8659b8b813f91b1d75fe07ad25f4ced8aac93bfe5719e89f5ab092a30c0ce597",
+        "split/val.ids.txt": "e4556b2067f0ffdafa90d83443d29d7cc31b8b5e3d4e73c0066f1f09f095a241",
+        "summary.json": "97c92643612e6727c4364eff885d22d4a2d8a3b879f3c92dec9ec4b0248842e1",
+        "validation-epoch-1/summary.json": "35fa370d799279c33ac20ca756314cc776c463bedec1a90e199ca0852a7503b8",
+        "validation-epoch-2/summary.json": "0c45e4f39ae9c77c88324fc6e8367cafc5b40a410d3c63a5d3a537fe2df9a7e6",
+        "validation-epoch-3/summary.json": "a0e69d69263b96763d7a2f9155c76aeecfef503e346f2ab573c149540a00e77c",
+        "validation-epoch-4/summary.json": "dd6e4df723e2f9965bf56331620699f9aedbe5ceb4d01bb219cc051d2db87890",
+        "validation-epoch-5/summary.json": "fbd44304ca527707b1b1b6bed8a6aa92b65da64d1def00fa97a06915b0420657"
+      }
+    }
+  },
+  "clone_working_tree_clean": true,
+  "status": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-06T13:01:28.159838+08:00"
+}

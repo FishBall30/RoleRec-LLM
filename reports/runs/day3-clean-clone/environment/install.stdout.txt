@@ -1,0 +1,23 @@
+Collecting filelock==4.3.3 (from -r D:\learning\interview_prep\projects\RoleRec-LLM\artifacts\day3-clone-20261206T125655259332\requirements\day3.lock.txt (line 2))
+  Using cached filelock-4.3.3-py3-none-any.whl (245 kB)
+Collecting fsspec==2026.9.0 (from -r D:\learning\interview_prep\projects\RoleRec-LLM\artifacts\day3-clone-20261206T125655259332\requirements\day3.lock.txt (line 3))
+  Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Collecting Jinja2==3.1.6 (from -r D:\learning\interview_prep\projects\RoleRec-LLM\artifacts\day3-clone-20261206T125655259332\requirements\day3.lock.txt (line 4))
+  Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Collecting MarkupSafe==3.0.4 (from -r D:\learning\interview_prep\projects\RoleRec-LLM\artifacts\day3-clone-20261206T125655259332\requirements\day3.lock.txt (line 5))
+  Using cached markupsafe-3.0.4-cp314-cp314-win_amd64.whl (14 kB)
+Collecting mpmath==1.3.0 (from -r D:\learning\interview_prep\projects\RoleRec-LLM\artifacts\day3-clone-20261206T125655259332\requirements\day3.lock.txt (line 6))
+  Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Collecting networkx==3.7 (from -r D:\learning\interview_prep\projects\RoleRec-LLM\artifacts\day3-clone-20261206T125655259332\requirements\day3.lock.txt (line 7))
+  Using cached networkx-3.7-py3-none-any.whl (2.1 MB)
+Collecting setuptools==84.2.1 (from -r D:\learning\interview_prep\projects\RoleRec-LLM\artifacts\day3-clone-20261206T125655259332\requirements\day3.lock.txt (line 8))
+  Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Collecting sympy==1.14.0 (from -r D:\learning\interview_prep\projects\RoleRec-LLM\artifacts\day3-clone-20261206T125655259332\requirements\day3.lock.txt (line 9))
+  Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Collecting torch==2.15.0 (from -r D:\learning\interview_prep\projects\RoleRec-LLM\artifacts\day3-clone-20261206T125655259332\requirements\day3.lock.txt (line 10))
+  Using cached torch-2.15.0-cp314-cp314-win_amd64.whl (126.7 MB)
+Collecting typing_extensions==4.16.0 (from -r D:\learning\interview_prep\projects\RoleRec-LLM\artifacts\day3-clone-20261206T125655259332\requirements\day3.lock.txt (line 11))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Installing collected packages: mpmath, typing_extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, Jinja2, torch
+
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 filelock-4.3.3 fsspec-2026.9.0 mpmath-1.3.0 networkx-3.7 setuptools-84.2.1 sympy-1.14.0 torch-2.15.0 typing_extensions-4.16.0

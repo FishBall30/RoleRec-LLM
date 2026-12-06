@@ -1,0 +1,31 @@
+{
+  "started_at": "2026-12-06T13:04:15.733396+08:00",
+  "steps": [
+    {
+      "name": "scaffold",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "status": "completed",
+  "exit_code": 0,
+  "staged_files_checked": 88,
+  "runtime_matches_source_A": true,
+  "restricted_directories_untracked": true,
+  "credential_pattern_matches": 0,
+  "verifier_sha256": "16ec455fd8b8ee7db13ab963a30fb5549bfcfbc6c8e308ed8817af190b91e76a",
+  "finished_at": "2026-12-06T13:04:15.928080+08:00"
+}

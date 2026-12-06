@@ -1,0 +1,27 @@
+{
+  "dataset_id": "movielens-1m",
+  "data_origin": "observed_ratings",
+  "source_url": "https://files.grouplens.org/datasets/movielens/ml-1m.zip",
+  "terms_url": "https://files.grouplens.org/datasets/movielens/ml-1m-README.txt",
+  "retrieved_at": "2026-12-06T12:58:05.772718+08:00",
+  "archive_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+  "official_md5": "c4d9eecfca2ab87c1945afe126590906",
+  "tls_verification": "certificate_chain_and_hostname_required",
+  "ca_bundle_sha256": "3e68a959493625de324485c7e0314e68688af96b6efdfd80fb7f99e804493459",
+  "files": {
+    "ratings.dat": {
+      "sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "bytes": 24594131
+    },
+    "movies.dat": {
+      "sha256": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9",
+      "bytes": 171308
+    },
+    "README": {
+      "sha256": "2d5ddce86ccbd247207456165827b4b9ddf27282bca93807d4c763e28414f133",
+      "bytes": 5577
+    }
+  },
+  "redistribution": "Raw data and user-level derivatives stay in ignored local storage.",
+  "users_dat_extracted": false
+}

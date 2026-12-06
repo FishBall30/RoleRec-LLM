@@ -1,0 +1,51 @@
+{
+  "started_at": "2026-12-06T12:56:59.944614+08:00",
+  "steps": [
+    {
+      "name": "install",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--only-binary=:all:",
+        "--cert",
+        "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt",
+        "--require-hashes",
+        "-r",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\requirements\\day3.lock.txt"
+      ],
+      "started_at": "2026-12-06T12:56:59.944808+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:57:55.634455+08:00"
+    },
+    {
+      "name": "pip_check",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "started_at": "2026-12-06T12:57:55.635228+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:57:56.242928+08:00"
+    },
+    {
+      "name": "smoke",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day3-clone-20261206T125655259332\\.venv\\Scripts\\python.exe",
+        "-c",
+        "import torch,json,platform; torch.set_num_threads(1); print(json.dumps(dict(torch=torch.__version__,python=platform.python_version(),cuda_available=torch.cuda.is_available(),threads=torch.get_num_threads(),matrix_sum=float((torch.ones(2,2)@torch.ones(2,2)).sum()))))"
+      ],
+      "started_at": "2026-12-06T12:57:56.243444+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T12:57:59.179375+08:00"
+    }
+  ],
+  "finished_at": "2026-12-06T12:57:59.180001+08:00",
+  "status": "completed",
+  "lock_sha256": "058b9b12d4547330501582d214ce1e4b75f16b7640e2c738cdbfc2738f73a1ee"
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "mode": "movielens",
+  "is_model_training": false,
+  "input_sha256": {
+    "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\configs\\movielens_day2.json": "98807ee5d8cf0d613b5c1ac528415a3ec3bec43935bd8174d1e47aa806284ae6",
+    "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\data\\raw\\ml-1m\\ratings.dat": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+    "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\data\\raw\\ml-1m\\movies.dat": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9"
+  },
+  "config": {
+    "train_end": 978307200,
+    "val_end": 1009843200,
+    "positive_threshold": 4,
+    "seed": 20261206,
+    "val_cold_count": 100,
+    "test_cold_count": 100,
+    "ks": [
+      20,
+      50
+    ]
+  },
+  "split": {
+    "schema_version": 1,
+    "config": {
+      "train_end": 978307200,
+      "val_end": 1009843200,
+      "positive_threshold": 4,
+      "seed": 20261206,
+      "val_cold_count": 100,
+      "test_cold_count": 100,
+      "ks": [
+        20,
+        50
+      ]
+    },
+    "raw_counts": {
+      "movies": 3883,
+      "ratings": 1000209
+    },
+    "duplicates_removed": 0,
+    "unique_events": 1000209,
+    "catalog_items": 3883,
+    "retained": {
+      "train": 855611,
+      "val": 66130,
+      "test": 26737
+    },
+    "excluded": {
+      "train_cold": 49146,
+      "val_test_cold": 1928,
+      "test_val_cold": 657
+    },
+    "accounting_balanced": true,
+    "train_users": 6034,
+    "train_items": 3490,
+    "cold_counts": {
+      "val": 100,
+      "test": 100
+    },
+    "checks": {
+      "cold_sets_disjoint": true,
+      "no_cold_train_interactions": true,
+      "train_precedes_validation": true,
+      "validation_in_window": true,
+      "test_in_window": true
+    },
+    "files_sha256": {
+      "cold_items.json": "2756d03a7dc5839a750bdb8ac199ad5c64c9503c1e1b2bcfb956052f039728a7",
+      "excluded.test_val_cold.ids.txt": "8ced2006ea60cf393e47501472aa5f8bf6c1189df226dd8205f3f272cac0c0b9",
+      "excluded.train_cold.ids.txt": "bdea30c92938f61553c2c6cb0098634c02287d62d20e9172be1014219b49c305",
+      "excluded.val_test_cold.ids.txt": "85f72b73ef6ef64f1f3ee28bcbe2031b7714cace126c4021a54ab96e4a9dbabc",
+      "test.ids.txt": "81fb34d0de63e8f91a5b48b48d15e57926ef76bf3e605b01e08d12d331c666df",
+      "train.ids.txt": "8659b8b813f91b1d75fe07ad25f4ced8aac93bfe5719e89f5ab092a30c0ce597",
+      "val.ids.txt": "e4556b2067f0ffdafa90d83443d29d7cc31b8b5e3d4e73c0066f1f09f095a241"
+    }
+  },
+  "input_unchanged_during_run": true
+}
