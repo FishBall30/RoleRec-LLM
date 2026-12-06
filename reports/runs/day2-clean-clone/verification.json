@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "is_template": false,
+  "status": "completed",
+  "started_at": "2026-12-06T11:39:46.731217+08:00",
+  "expected_commit": "aaf723554a008f52dac091e3f8dd63c8a4afbdea",
+  "clone_path": "C:\\Users\\43441\\AppData\\Local\\Temp\\rolerec-day2-2q3cs70l\\RoleRec-LLM",
+  "steps": [
+    {
+      "name": "clone",
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "https://github.com/FishBall30/RoleRec-LLM.git",
+        "C:\\Users\\43441\\AppData\\Local\\Temp\\rolerec-day2-2q3cs70l\\RoleRec-LLM"
+      ],
+      "started_at": "2026-12-06T11:39:46.731268+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:39:48.899964+08:00"
+    },
+    {
+      "name": "checkout",
+      "command": [
+        "git",
+        "checkout",
+        "--quiet",
+        "--detach",
+        "aaf723554a008f52dac091e3f8dd63c8a4afbdea"
+      ],
+      "started_at": "2026-12-06T11:39:48.899985+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:39:48.964411+08:00"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "started_at": "2026-12-06T11:39:48.995125+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:39:51.473647+08:00"
+    },
+    {
+      "name": "fetch",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/fetch_movielens.py",
+        "--ca-bundle",
+        "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt"
+      ],
+      "started_at": "2026-12-06T11:39:51.474049+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:40:03.784755+08:00"
+    },
+    {
+      "name": "synthetic",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/run_baseline.py",
+        "--mode",
+        "synthetic",
+        "--output",
+        "data/processed/clean-synthetic"
+      ],
+      "started_at": "2026-12-06T11:40:03.784783+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:40:03.909509+08:00"
+    },
+    {
+      "name": "movielens",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/run_baseline.py",
+        "--mode",
+        "movielens",
+        "--output",
+        "data/processed/clean-movielens"
+      ],
+      "started_at": "2026-12-06T11:40:03.909539+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:40:16.256859+08:00"
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "C:\\Users\\43441\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "started_at": "2026-12-06T11:40:16.256887+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-06T11:40:16.360986+08:00"
+    }
+  ],
+  "actual_commit": "aaf723554a008f52dac091e3f8dd63c8a4afbdea",
+  "comparisons": {
+    "synthetic": {
+      "split_and_evaluation_match": true,
+      "artifact_hashes_match": true,
+      "artifacts_compared": 11
+    },
+    "movielens": {
+      "split_and_evaluation_match": true,
+      "artifact_hashes_match": true,
+      "artifacts_compared": 11
+    }
+  },
+  "working_tree_clean_after_checks": true,
+  "finished_at": "2026-12-06T11:40:16.476077+08:00",
+  "exit_code": 0
+}

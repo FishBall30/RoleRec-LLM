@@ -19,3 +19,10 @@
 ## 已归档记录
 
 - [20261206T105659992890+0800-scaffold](20261206T105659992890+0800-scaffold/run.json)：Day 1 骨架检查。
+- [初次下载失败](20261206T112949524457+0800-download-failure/run.json)：实际 TLS 证书链错误，保留开发脚本快照和 stderr。
+- [官方数据获取成功](day2-download-verified/run.json)：使用已有可信 CA 包，正常 TLS 校验及官方 MD5/实际 SHA-256。
+- [Day 2 开发运行](20261206T113528341049+0800-day2/run.json)：dirty，保存输入快照；46 项测试、两种基线及重建通过。
+- [Day 2 正式运行](20261206T113810899036+0800-day2/run.json)：干净源码 A，46 项测试、两种基线及独立重建通过；[实验解释](../../docs/experiments/20261206T113810899036+0800-day2.md)。
+- [GitHub 全新克隆复验](day2-clean-clone/verification.json)：重新下载并比较切分、指标和逐查询产物哈希。
+
+MovieLens 原始评分、用户级划分和预测保存在本地 data/raw、data/processed，不纳入公开仓库；这里只发布汇总与哈希。合成样例来源明确，可发布全部逐查询记录。各运行目录保存当时版本；后续文档更新不改变旧日志内容。
