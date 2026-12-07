@@ -1,0 +1,11 @@
+{"check": "execution", "passed": true}
+{"check": "source", "passed": true}
+{"check": "assets_environment", "passed": true}
+{"check": "artifacts_inputs", "passed": true}
+{"check": "splits", "passed": true}
+{"check": "feature_cache", "passed": true}
+{"check": "training", "passed": true}
+{"check": "metrics", "passed": true}
+{"check": "manual_scores", "passed": true}
+{"check": "comparison_privacy", "passed": true}
+{"status": "completed", "checks_passed": 10, "checks_total": 10, "exit_code": 0}

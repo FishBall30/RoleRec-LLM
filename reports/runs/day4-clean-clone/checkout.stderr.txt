@@ -1,0 +1,1 @@
+HEAD is now at c04287c feat(day4): train cold-item retrieval with frozen BGE content features

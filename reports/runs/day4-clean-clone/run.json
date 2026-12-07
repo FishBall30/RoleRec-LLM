@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-07T12:52:09.662702+08:00",
+  "status": "completed",
+  "reference_run": "20261207T124831604769+0800-day4",
+  "code_commit": "c04287c56819ce81c388fa87e8cad8938ef8e693",
+  "clone_path": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666",
+  "orchestrator_sha256": "7f3a08104c5f238bbe526ba368b8f6f2b5f8c3e3758e0140cea176c5617f8dda",
+  "steps": [
+    {
+      "name": "clone",
+      "command": [
+        "git",
+        "clone",
+        "--no-checkout",
+        "https://github.com/FishBall30/RoleRec-LLM.git",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-07T12:52:09.690523+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:52:11.569605+08:00"
+    },
+    {
+      "name": "checkout",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "c04287c56819ce81c388fa87e8cad8938ef8e693"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666",
+      "started_at": "2026-12-07T12:52:11.569975+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:52:11.754260+08:00"
+    },
+    {
+      "name": "venv",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "venv",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666\\.venv"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666",
+      "started_at": "2026-12-07T12:52:11.782717+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:52:14.102467+08:00"
+    },
+    {
+      "name": "environment",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666\\.venv\\Scripts\\python.exe",
+        "scripts/setup_day4.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\reports\\runs\\day4-clean-clone\\environment",
+        "--ca-bundle",
+        "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666",
+      "started_at": "2026-12-07T12:52:14.103258+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:53:02.634177+08:00"
+    },
+    {
+      "name": "dataset_download",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666\\.venv\\Scripts\\python.exe",
+        "scripts/fetch_movielens.py",
+        "--ca-bundle",
+        "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666",
+      "started_at": "2026-12-07T12:53:02.634634+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:53:07.970688+08:00"
+    },
+    {
+      "name": "model_download",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666\\.venv\\Scripts\\python.exe",
+        "scripts/fetch_bge.py",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\reports\\runs\\day4-clean-clone\\model-download",
+        "--ca-bundle",
+        "C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666",
+      "started_at": "2026-12-07T12:53:07.971141+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:53:40.235329+08:00"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666",
+      "started_at": "2026-12-07T12:53:40.332699+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:54:03.239270+08:00"
+    },
+    {
+      "name": "synthetic",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666\\.venv\\Scripts\\python.exe",
+        "scripts/train_content_retriever.py",
+        "--mode",
+        "synthetic",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666\\data\\processed\\day4-reproduction-synthetic"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666",
+      "started_at": "2026-12-07T12:54:03.240084+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:54:08.804581+08:00"
+    },
+    {
+      "name": "movielens",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666\\.venv\\Scripts\\python.exe",
+        "scripts/train_content_retriever.py",
+        "--mode",
+        "movielens",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666\\data\\processed\\day4-reproduction-movielens"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666",
+      "started_at": "2026-12-07T12:54:08.812713+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:56:46.269506+08:00"
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666\\.venv\\Scripts\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666",
+      "started_at": "2026-12-07T12:56:46.418246+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-07T12:56:46.546942+08:00"
+    }
+  ],
+  "matches": {
+    "synthetic": {
+      "artifacts_compared": 29,
+      "mismatches": [],
+      "all_bytes_identical": true,
+      "artifacts_sha256": {
+        "checkpoint-epoch-1.json": "132ec09d945ca717d1fe750b3ddefa68fe4f7aa41ef8799f0d9dbb40b1917f6f",
+        "epoch-1.json": "02e1253b2c46c0e6fb9a0e9279134f84382360e2e879e86ef44b63e3dba365a3",
+        "epoch-2.json": "5aac0f7895af6d26f4baf077ed26a4abc1d3e193aa7564bce07c9468e89f5725",
+        "epoch-3.json": "46e60060d1a35b81957db9eb5300ad8c07259a93d439a425e2eb750947f759bb",
+        "epoch-4.json": "5cec9a48fa5bb9657580f8147c7eb9660d86ad9812afcd296a7641aed63070a4",
+        "epoch-5.json": "3704333bea85113170e29246a13c2660a5fc962fcada455c0707c45a0089b88f",
+        "evaluation/predictions.test.jsonl": "04b0b3ed285692fea4f8e36d5e0f94ec4f3bbd52d9292422b2387d66647afba3",
+        "evaluation/predictions.val.jsonl": "efe4b36bbce5ae3979bf652e0cb1ae964736e76fc6ea082096b1cf942939c70b",
+        "evaluation/summary.json": "05cfff013e9cd4c754da9efecfa4912ff7a73f3414182fc40325f9413a3e66d7",
+        "features/catalog_texts.json": "44feb14b985ec8309be4170339e58326fd48406014b8e0b48aaee6f3d580b5a1",
+        "features/features.json": "7dbf325cf1c93ceb208e5fdf333d4d7e4520cbeb5dff868b5f7c747a2c87d47e",
+        "features/metadata.json": "ade8eee02ee75024a2041eb412066ce86e8f99543966d8d6748f19f56715ec50",
+        "popularity/predictions.test.jsonl": "b7b0e9e68340a8c3f7f5512331f4a270332e15870b2b4c94bfa7c87072cc7936",
+        "popularity/predictions.val.jsonl": "a2eb11973791804cb5a21541fbdc3363575da225e19f09be1f1f390b6c357496",
+        "popularity/summary.json": "25e06a13b82c308ce37be2e967c457357374725c18ac9a63e8fe5bcd16f39ad9",
+        "split/cold_items.json": "347c6dd71a8e8795ad98ffe65624c83b0fe45e5b9a7f0984c5015318f130dbc2",
+        "split/excluded.test_val_cold.ids.txt": "bc284f2b0a0503fc3f7be871cd68949269d7432768b02db292707824cf6a6b55",
+        "split/excluded.train_cold.ids.txt": "503c006ea0de27af2b9004589f204ca8b77adb21f622a3fc1221ffed49972dc7",
+        "split/excluded.val_test_cold.ids.txt": "f9e31b4d7092669b30570c7660c6aa550be6d3f003a89fcd0e340c85452da487",
+        "split/summary.json": "365c2292e36ce2a5726240ebcd2ec715d04e23fdf937fb4a138b510e3c79becc",
+        "split/test.ids.txt": "1ba6dfcb0c1990507fb89898e9fc2e66583f280fad1b19330a1fc3c3bb6d41ed",
+        "split/train.ids.txt": "014d6d2fcebf50bcb762a2e368ee99630dfd619956e21e2c1c212232397ed8bf",
+        "split/val.ids.txt": "d88653dfbf11dde1a479c1e47c711ae2167859b9672b48f8fbe617d8680a844b",
+        "summary.json": "87c7832b83ca0e1e7d2fa8b967fbc9934d318db7d769a48e9f5d3930df77374f",
+        "validation-epoch-1/summary.json": "2a431aea67348ee6cc8944fa90fc4e2795a2780ffef49067417e87ff62795150",
+        "validation-epoch-2/summary.json": "2a431aea67348ee6cc8944fa90fc4e2795a2780ffef49067417e87ff62795150",
+        "validation-epoch-3/summary.json": "2a431aea67348ee6cc8944fa90fc4e2795a2780ffef49067417e87ff62795150",
+        "validation-epoch-4/summary.json": "2c5d2fd85e6c80820caeb985012b554fc016c3a096b8f0583dc60681fd2defe4",
+        "validation-epoch-5/summary.json": "2c5d2fd85e6c80820caeb985012b554fc016c3a096b8f0583dc60681fd2defe4"
+      },
+      "output_path": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666\\data\\processed\\day4-reproduction-synthetic"
+    },
+    "movielens": {
+      "artifacts_compared": 29,
+      "mismatches": [],
+      "all_bytes_identical": true,
+      "artifacts_sha256": {
+        "checkpoint-epoch-1.json": "e12715c7833ee77ecc4b317dfaac23d668e50fd70e9c676c664e8d6c6f1e23d5",
+        "epoch-1.json": "6209501de6d9e8165fae4878c6e189d1a209ce350aeec26fa3710f1c1dd0f30a",
+        "epoch-2.json": "bc16e5d0f2706c60c2cc372b6303c860afa408d7f56e010dd288f575da4878ef",
+        "epoch-3.json": "be84250e34081408385c5e8cce6b1ddf43daa77b077cea612a5f829b8d0b30d6",
+        "epoch-4.json": "0f30dcd12b745496f152e680b60b162b218533d2aec1978d8770d951495598b9",
+        "epoch-5.json": "71db61ff8bff7755a7180a8ec584098c2f5430a772d75fe06449675f5068343a",
+        "evaluation/predictions.test.jsonl": "db0f27c533e88ea2c9fd1848c5d54eb9d7bce26402b5b6a5cca57e61bc1d0784",
+        "evaluation/predictions.val.jsonl": "b8c5506cb561ec31213ccdfa99e4edc12832ab756277676cf8f1437339327f1f",
+        "evaluation/summary.json": "bc11d9900fb0c3b7f8c2301fd7b1810ac795c53ad90adcdabc2999ae42355497",
+        "features/catalog_texts.json": "b83ddb6a3e53b755fbba01812725790261d63e41ebbba19acd9b4a7f8e9335e8",
+        "features/features.json": "2de34cb70f8f14ac2701fb16f5bc778e6d8eb894c7e6b76920402e9ccd13e034",
+        "features/metadata.json": "4fde3a5c00b1e144fc73cba56509365be720b4f6845a918de71241cdd6ed7a95",
+        "popularity/predictions.test.jsonl": "162d12cfe246216aa4cd46913ab9c561fe38a660320ff5049a2a725ea44b0931",
+        "popularity/predictions.val.jsonl": "92aacd2e54461a7e0e0adbe0bb7db1ac9def253ef96956827e82e090dc093da2",
+        "popularity/summary.json": "5184fbc76fee8cfe35ccca6b5a6189e6ba24579fe2cce3bbb988704e6ab8c6bd",
+        "split/cold_items.json": "2756d03a7dc5839a750bdb8ac199ad5c64c9503c1e1b2bcfb956052f039728a7",
+        "split/excluded.test_val_cold.ids.txt": "8ced2006ea60cf393e47501472aa5f8bf6c1189df226dd8205f3f272cac0c0b9",
+        "split/excluded.train_cold.ids.txt": "bdea30c92938f61553c2c6cb0098634c02287d62d20e9172be1014219b49c305",
+        "split/excluded.val_test_cold.ids.txt": "85f72b73ef6ef64f1f3ee28bcbe2031b7714cace126c4021a54ab96e4a9dbabc",
+        "split/summary.json": "d8e1f6bf4af499928f6632849f3a2bb5d98e771790981fd1a1a2ea506bcf4f8b",
+        "split/test.ids.txt": "81fb34d0de63e8f91a5b48b48d15e57926ef76bf3e605b01e08d12d331c666df",
+        "split/train.ids.txt": "8659b8b813f91b1d75fe07ad25f4ced8aac93bfe5719e89f5ab092a30c0ce597",
+        "split/val.ids.txt": "e4556b2067f0ffdafa90d83443d29d7cc31b8b5e3d4e73c0066f1f09f095a241",
+        "summary.json": "cf0389010119ff127abbe1a2d764e488dbd9f61b89de4d0c9f396613491852dd",
+        "validation-epoch-1/summary.json": "3c037cb129a5d877ec88d95da0f5478d9f85f667de741781359b6e00a1d1b5df",
+        "validation-epoch-2/summary.json": "6ebd195be3b2ad8ee297fe0865d4cebc605f86dc7a06c3b3d5c063e2cf690cec",
+        "validation-epoch-3/summary.json": "a14cabaa334c42dd3ac77a831718f263e35060f799a3ca8561a470ffc5ffdf2f",
+        "validation-epoch-4/summary.json": "64fa9117ed753bcdc61d41746338abcf7cc06336cb74f298fd878f9b9d362143",
+        "validation-epoch-5/summary.json": "c57afc7ceb626a3f0ee3fdb9c620ca485cdb700c21fed1a72e93ccf999d5ec7d"
+      },
+      "output_path": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day4-clone-20261207T125209662666\\data\\processed\\day4-reproduction-movielens"
+    }
+  },
+  "fresh_environment": true,
+  "fresh_dataset_download": true,
+  "fresh_model_download": true,
+  "clean_before_training": true,
+  "tests_run": 122,
+  "clone_working_tree_clean": true,
+  "exit_code": 0,
+  "finished_at": "2026-12-07T12:56:46.582691+08:00"
+}

@@ -1,5 +1,10 @@
 # 实验索引
 
+## Day 4 冻结 BGE 与内容双塔
+
+- [正式结果](20261207T124831604769+0800-day4.md)：源码 A `c04287c56819ce81c388fa87e8cad8938ef8e693`，122 项测试通过；真实编码 3,883 物品、训练五轮。总体 Recall@20=0.047955，低于 ID/Popularity；人工冷查询命中 3/409 @20、11/409 @50。完整负结果和分母保留，不能只用冷切片宣称整体提升。
+- [开发记录](../../reports/runs/20261207T124718709023+0800-day4/run.json)：dirty 源码快照、122 tests 与真实 BGE synthetic 端到端检查，不冒充真实数据效果。
+
 已有 Day 2 数据与 Popularity 离线基线、Day 3 CPU ID 双塔真实训练；没有线上业务效果实验。
 
 每次正式实验从 [实验模板](../templates/experiment.md) 和 [机器可读模板](../templates/run.json) 开始，分别保存到本目录与 `reports/runs/<run_id>/`。原始输出、分母、失败记录都应保留。

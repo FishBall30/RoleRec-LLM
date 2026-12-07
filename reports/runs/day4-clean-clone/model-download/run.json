@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at": "2026-12-07T04:53:08.094427+00:00",
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "files": [
+    {
+      "path": "1_Pooling/config.json",
+      "size_bytes": 190,
+      "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c",
+      "git_blob_sha1": "1da070f0993788c8851a652170ff013aa54dd519",
+      "action": "downloaded_verified",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/1_Pooling/config.json",
+      "started_at": "2026-12-07T04:53:08.111357+00:00",
+      "finished_at": "2026-12-07T04:53:09.280601+00:00"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 94783,
+      "sha256": "ddb964361a55c6e5dfca6361615854b260c9c960205d04c7520151aaa1d75837",
+      "git_blob_sha1": "8b8567d75ffa619486d9590cb0eb76d66ad46c49",
+      "action": "downloaded_verified",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/README.md",
+      "started_at": "2026-12-07T04:53:09.281072+00:00",
+      "finished_at": "2026-12-07T04:53:10.502662+00:00"
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 743,
+      "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+      "git_blob_sha1": "3992bf890728a92476c700e6e657fd696eb94160",
+      "action": "downloaded_verified",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/config.json",
+      "started_at": "2026-12-07T04:53:10.511963+00:00",
+      "finished_at": "2026-12-07T04:53:11.660013+00:00"
+    },
+    {
+      "path": "model.safetensors",
+      "size_bytes": 133466304,
+      "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+      "git_blob_sha1": "754a508f8fd866610cbf0915366d5f1c2933a746",
+      "action": "downloaded_verified",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/model.safetensors",
+      "started_at": "2026-12-07T04:53:11.660442+00:00",
+      "finished_at": "2026-12-07T04:53:34.149360+00:00"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "size_bytes": 125,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "git_blob_sha1": "a8b3208c2884c4efb86e49300fdd3dc877220cdf",
+      "action": "downloaded_verified",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/special_tokens_map.json",
+      "started_at": "2026-12-07T04:53:34.149998+00:00",
+      "finished_at": "2026-12-07T04:53:35.278360+00:00"
+    },
+    {
+      "path": "tokenizer.json",
+      "size_bytes": 711396,
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "git_blob_sha1": "688882a79f44442ddc1f60d70334a7ff5df0fb47",
+      "action": "downloaded_verified",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer.json",
+      "started_at": "2026-12-07T04:53:35.278783+00:00",
+      "finished_at": "2026-12-07T04:53:36.881034+00:00"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size_bytes": 366,
+      "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+      "git_blob_sha1": "37fca74771bc76a8e01178ce3a6055a0995f8093",
+      "action": "downloaded_verified",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/tokenizer_config.json",
+      "started_at": "2026-12-07T04:53:36.881485+00:00",
+      "finished_at": "2026-12-07T04:53:38.074639+00:00"
+    },
+    {
+      "path": "vocab.txt",
+      "size_bytes": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "git_blob_sha1": "fb140275c155a9c7c5a3b3e0e77a9e839594a938",
+      "action": "downloaded_verified",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/vocab.txt",
+      "started_at": "2026-12-07T04:53:38.075312+00:00",
+      "finished_at": "2026-12-07T04:53:39.962092+00:00"
+    }
+  ],
+  "execution_snapshot_sha256": {
+    "fetch_bge.executed.py": "559d02a1792220bae2466104aefb1a3cb47aaba46d0778cb83a95743736cad02",
+    "bge_assets.executed.py": "353a66be346c32bdaf73426b71af7236a4ee78854d1dd2dbbea316838d573676",
+    "bge_model.executed.json": "b97cc7b54147c1de376710d46200d96e2f2794f6dafa4743829abd70ad5a0457"
+  },
+  "scope": "Frozen BGE safetensors weights plus tokenizer/config/card; pickle and ONNX excluded.",
+  "tls_certificate_verification": true,
+  "tls_hostname_verification": true,
+  "ca_bundle_sha256": "3e68a959493625de324485c7e0314e68688af96b6efdfd80fb7f99e804493459",
+  "verified_files": [
+    {
+      "path": "1_Pooling/config.json",
+      "size_bytes": 190,
+      "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c",
+      "git_blob_sha1": "1da070f0993788c8851a652170ff013aa54dd519"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 94783,
+      "sha256": "ddb964361a55c6e5dfca6361615854b260c9c960205d04c7520151aaa1d75837",
+      "git_blob_sha1": "8b8567d75ffa619486d9590cb0eb76d66ad46c49"
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 743,
+      "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+      "git_blob_sha1": "3992bf890728a92476c700e6e657fd696eb94160"
+    },
+    {
+      "path": "model.safetensors",
+      "size_bytes": 133466304,
+      "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+      "git_blob_sha1": "754a508f8fd866610cbf0915366d5f1c2933a746"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "size_bytes": 125,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "git_blob_sha1": "a8b3208c2884c4efb86e49300fdd3dc877220cdf"
+    },
+    {
+      "path": "tokenizer.json",
+      "size_bytes": 711396,
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "git_blob_sha1": "688882a79f44442ddc1f60d70334a7ff5df0fb47"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size_bytes": 366,
+      "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+      "git_blob_sha1": "37fca74771bc76a8e01178ce3a6055a0995f8093"
+    },
+    {
+      "path": "vocab.txt",
+      "size_bytes": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "git_blob_sha1": "fb140275c155a9c7c5a3b3e0e77a9e839594a938"
+    }
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-07T04:53:40.213395+00:00"
+}

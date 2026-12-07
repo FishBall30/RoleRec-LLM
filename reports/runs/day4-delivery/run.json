@@ -1,0 +1,21 @@
+{
+  "started_at": "2026-12-07T13:00:29.021973+08:00",
+  "code_commit": "c04287c56819ce81c388fa87e8cad8938ef8e693",
+  "scope": "final documentation links and runtime equality to tested source A; no repeated model experiment",
+  "scaffold_exit_code": 0,
+  "changed_tracked_paths": [
+    "README.md",
+    "docs/bad_cases.md",
+    "docs/day4_walkthrough.md",
+    "docs/experiments/README.md",
+    "requirements/README.md",
+    "tests/README.md"
+  ],
+  "only_documentation_changed_since_A": true,
+  "runtime_equal_A": true,
+  "new_files_confined_to_docs_reports": true,
+  "audit_script_unchanged": true,
+  "status": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-07T13:00:29.245341+08:00"
+}

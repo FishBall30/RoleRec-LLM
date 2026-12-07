@@ -9,7 +9,7 @@ python scripts/setup_day4.py
 .venv/Scripts/python.exe scripts/fetch_bge.py
 ```
 
-安装器创建或核验仓库 `.venv`，执行哈希锁定安装、pip check和实际导入/CPU检查，并保存原始日志。默认CA为Git安装中的可信证书包，路径不同时用 `--ca-bundle` 指定；不关闭TLS。`--output`可选新日志目录；普通复现不使用 `--resolve-lock`。安装成功不等于推荐训练和验证完成，正式结果目前待填。
+安装器创建或核验仓库 `.venv`，执行哈希锁定安装、pip check和实际导入/CPU检查，并保存原始日志。默认CA为Git安装中的可信证书包，路径不同时用 `--ca-bundle` 指定；不关闭TLS。`--output`可选新日志目录；普通复现不使用 `--resolve-lock`。安装成功不等于推荐训练和验证完成；本次真实编码、训练及122项测试的独立证据见[正式实验](../docs/experiments/20261207T124831604769+0800-day4.md)。
 
 BGE八文件约134.5MB，包含真实safetensors权重，固定revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`。下载到ignored `artifacts/models/bge-small-en-v1.5`，加载前后核验，禁用远程代码，模型冻结。详见 [资产清单](../data/manifests/bge-small-en-v1.5.json)与[教程](../docs/day4_walkthrough.md)。固定种子和单线程不承诺跨平台逐位相同，新环境复验必须实际执行。
 

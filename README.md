@@ -2,7 +2,7 @@
 
 面向 AI 角色推荐场景的离线推荐实验项目：计划从可解释的召回基线出发，逐步实现语义增强冷启动召回、排序和有标签依据的多目标学习，并用可复查的实验记录说明效果与限制。
 
-> **当前阶段：Day 4 冻结 BGE 内容表征与 ID+内容双塔，实际日期 2026-12-07；完整运行结果待填。** 已实现固定官方文本编码、特征缓存、内容双塔训练入口及同协议比较。测试数量、正式训练结果、冷启动表现与新克隆复验均须等待实际记录，不提前宣称通过或提升。
+> **当前阶段：Day 4 真实冻结 BGE 编码与 ID+内容双塔已完成正式训练、全新克隆复验和独立证据审计，实际日期 2026-12-07。** 122 项测试、六个正式执行阶段通过；人工冷查询有少量命中，但总体排名低于 ID 双塔和 Popularity。新克隆中两种模式各 29 个产物逐字节一致，独立审计 10/10 项通过；结果仍限于本次固定数据、配置与环境。
 
 ## Day 4：内容如何进入冷物品召回
 
@@ -21,6 +21,22 @@ python scripts/setup_day4.py
 MovieLens 输入需已按下方 Day 2 入口取得；两种模式的输出都必须在本地 `data/processed` 的新目录，禁止覆盖。环境固定 torch `2.15.0+cpu` / Transformers `4.57.6`，CPU float32 单线程，依赖见 [day4.lock.txt](requirements/day4.lock.txt)。逐步原理、证据路径和面试追问见 **[Day 4 内容冷启动教程](docs/day4_walkthrough.md)**。
 
 本轮是文本内容特征实验，**没有 LLM 语义扩写、图像或多模态对齐、DIN/PLE、ANN、线上 CTR/对话深度结果**。一组 seed/config 不能证明稳定收益；Day 3 测试已被查看，不称全新未触及测试。BGE 预训练晚于 MovieLens 历史窗口，外部预训练语料未由本项目独立审计，不能把结果描述为当年的无外部知识历史重放。
+
+### Day 4 正式结果：少量冷查询命中，总体退化
+
+[正式运行](reports/runs/20261207T124831604769+0800-day4/run.json)绑定干净源码 A `c04287c56819ce81c388fa87e8cad8938ef8e693`，运行期间源码未变；synthetic/MovieLens 各保存29个产物，两种模式独立切分重建及冻结历史基线协议核对通过。实际编码3,883个目录物品，384维，token长度13–39，无截断；下游推荐模型有331,872个可训练参数，BGE的33,360,000个参数冻结。完整[实验说明](docs/experiments/20261207T124831604769+0800-day4.md)保留范围与限制。
+
+按验证总体Recall@20选中epoch1。以下三者均使用同一14,159条测试正例事件和全目录候选协议；Day3为固定历史结果，不在本轮重调参。
+
+| 方法 | Recall@20 | NDCG@20 | Recall@50 | NDCG@50 |
+| --- | ---: | ---: | ---: | ---: |
+| Popularity | 0.0724627445 | 0.0274555987 | 0.1476092944 | 0.0422577488 |
+| Day3 ID双塔 | 0.0596087294 | 0.0235869537 | 0.1054452998 | 0.0326875189 |
+| Day4 ID+冻结BGE | 0.0479553641 | 0.0195102010 | 0.0809379193 | 0.0259875726 |
+
+人工冷切片409条查询中，Day4在Top20命中 **3/409**、Top50命中 **11/409**；这是查询事件命中数，不是不同冷物品数量。该切片401条走内容打分、8条回退Popularity，不等于405条existing_user/4条new_user的用户切片。整个测试集有370条无用户embedding查询。训练loss下降但后四轮验证Recall@20低于第一轮，不能据此声称总体改善，也不能唯一归因过拟合。
+
+MovieLens命令含编码、训练、验证/测试和基线对照共 **159.295203秒**，完整正式归档 **194.077269秒**，不是纯反向传播时间。原始统计与完整切片见[汇总](reports/runs/20261207T124831604769+0800-day4/movielens.summary.json)、[历史基线核对](reports/runs/20261207T124831604769+0800-day4/movielens.baseline_comparison.json)、[训练日志](reports/runs/20261207T124831604769+0800-day4/movielens_train.stderr.txt)及[测试日志](reports/runs/20261207T124831604769+0800-day4/tests.stderr.txt)。[新克隆复验](reports/runs/day4-clean-clone/run.json)重新建立环境、下载官方数据与 BGE 并重复编码训练，122 项测试通过，synthetic / MovieLens 各 29 个产物逐字节一致，克隆工作区保持干净。[独立审计](reports/runs/day4-evidence-audit/audit_result.json)10/10 项通过：核对 75 个源码文件、3883×384 特征绑定、全部验证/测试查询指标及旧基线候选，并从 checkpoint 单独重算 3 个真实冷目标分数；审计本身不重训或重复 BGE forward。
 
 ## Day 3 已完成状态（历史保留）
 
@@ -99,7 +115,7 @@ python scripts/fetch_movielens.py --ca-bundle 'C:\Program Files\Git\mingw64\etc\
 | 数据基线（已实现） | 下载与校验、严格解析、固定评分阈值、时间切分、人工 item-holdout | 输出固定 ID 清单、排除计数、哈希；检查冷集隔离与独立重建 |
 | Popularity（已实现） | 只统计训练正例；固定全目录候选协议 | 输出 Recall@20/50、NDCG@20/50、逐查询结果及冷/新用户切片 |
 | ID 双塔（Day 3 已训练评价） | 训练正例词表、独立 MLP 两塔、masked in-batch CE、CPU 精确点积检索 | 已记录同协议指标、回退覆盖、checkpoint 加载和独立 split 重建；首轮未超过 Popularity |
-| 冻结文本内容双塔（Day 4） | 固定 BGE CLS+L2，ID/384维内容拼接投影，未知物品零 ID | 实现已落盘；正式指标、测试和克隆复验待填，不预设冷集提升 |
+| 冻结文本内容双塔（Day 4） | 固定 BGE CLS+L2，ID/384维内容拼接投影，未知物品零 ID | 正式122项测试通过；冷查询少量命中但总体退化；新克隆两模式各29产物一致、独立审计10/10通过 |
 | 召回扩展 | 适用的 LogQ 纠偏、近似向量索引及其他召回模型 | 说明真实采样分布、重复/mask 规则；分开测模型排名与索引近似损失，当前未实现 |
 | 进一步语义增强 | LLM 结构化语义扩写、独立语义/协同对齐损失 | Day 4 先编码原始文本；扩写与额外对齐仍未实现，后续分开比较 |
 | 排序 | 简单排序基线与 DIN；按实际需要加入 DeepFM、MMoE 对照 | 明确历史截断、候选集、标签、AUC/GAUC 口径，并完成独立测试集评估 |
@@ -130,7 +146,7 @@ python scripts/fetch_movielens.py --ca-bundle 'C:\Program Files\Git\mingw64\etc\
 
 ## 如何开始与如何复现
 
-Day 2/3 入口和历史结果保留，Day 4 实际接口见上方与教程。Day 4 正式归档使用 `.venv/Scripts/python.exe scripts/record_day4.py --mode both`，默认要求干净源码；开发需 `--allow-dirty` 留快照。归档器核验 [Day 3 固定证据](data/manifests/day4_baseline.json)和协议一致性，并独立重建切分。正式运行与新克隆结果目前待填。后续扩展不能把未经运行的结果写成完成项。
+Day 2/3 入口和历史结果保留，Day 4 实际接口见上方与教程。Day 4 正式归档使用 `.venv/Scripts/python.exe scripts/record_day4.py --mode both`，默认要求干净源码；开发需 `--allow-dirty` 留快照。归档器核验 [Day 3 固定证据](data/manifests/day4_baseline.json)和协议一致性，并独立重建切分。本次正式运行、[新克隆复验](reports/runs/day4-clean-clone/run.json)与[独立证据审计](reports/runs/day4-evidence-audit/audit_result.json)均已实际完成，退出码为 0。后续扩展不能把未经运行的结果写成完成项。
 
 1. 先确认候选数据的使用条件和可用字段，填写数据清单，固定文件校验值及数据版本。
 2. 实现最小解析器和时间/冷启动切分，检查样本交叉、未来历史、冷物品交互泄漏和候选池规则。

@@ -1,0 +1,636 @@
+{
+  "reference": {
+    "schema_version": 1,
+    "source_code_commit": "63e976afcacbd160cf927e96381018d5d6bdd265",
+    "source_evidence_commit": "a4fbc4c88f595f75c8f138affe1f83cbc5a0618e",
+    "source_run_id": "20261206T125316773624+0800-day3",
+    "files": {
+      "run.json": {
+        "path": "reports/runs/20261206T125316773624+0800-day3/run.json",
+        "sha256": "3520951ef09cd6bc53caca39e410163cb07e06b27427d29f2fc2e877704fcb77"
+      },
+      "synthetic.summary.json": {
+        "path": "reports/runs/20261206T125316773624+0800-day3/synthetic.summary.json",
+        "sha256": "612a900ac5ed89e1d4be0f8d6fb3e584dd63957edacd6cf803a5ad69c0275efb"
+      },
+      "movielens.summary.json": {
+        "path": "reports/runs/20261206T125316773624+0800-day3/movielens.summary.json",
+        "sha256": "e26c4ea397162c301874193691a59420ecd0c215647497800379143f1a7d94aa"
+      }
+    }
+  },
+  "checks": {
+    "raw_data_and_split_config_identical": true,
+    "training_hyperparameters_identical": true,
+    "split_manifest_identical": true,
+    "evaluation_protocol_identical": true,
+    "popularity_full_summary_identical": true,
+    "metric_denominators_identical": true
+  },
+  "phases": {
+    "val": {
+      "all": {
+        "count": 4,
+        "id_day3": {
+          "recall@1": 0.25,
+          "ndcg@1": 0.25,
+          "recall@3": 0.75,
+          "ndcg@3": 0.5327324383928644,
+          "recall@20": 1.0,
+          "ndcg@20": 0.62178423516987,
+          "recall@50": 1.0,
+          "ndcg@50": 0.62178423516987
+        },
+        "id_bge_day4": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.25,
+          "ndcg@3": 0.15773243839286438,
+          "recall@20": 1.0,
+          "ndcg@20": 0.46212251420656647,
+          "recall@50": 1.0,
+          "ndcg@50": 0.46212251420656647
+        },
+        "absolute_delta": {
+          "recall@1": -0.25,
+          "ndcg@1": -0.25,
+          "recall@3": -0.5,
+          "ndcg@3": -0.37500000000000006,
+          "recall@20": 0.0,
+          "ndcg@20": -0.15966172096330356,
+          "recall@50": 0.0,
+          "ndcg@50": -0.15966172096330356
+        }
+      },
+      "warm_item": {
+        "count": 2,
+        "id_day3": {
+          "recall@1": 0.5,
+          "ndcg@1": 0.5,
+          "recall@3": 1.0,
+          "ndcg@3": 0.8154648767857288,
+          "recall@20": 1.0,
+          "ndcg@20": 0.8154648767857288,
+          "recall@50": 1.0,
+          "ndcg@50": 0.8154648767857288
+        },
+        "id_bge_day4": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 1.0,
+          "ndcg@20": 0.43067655807339306,
+          "recall@50": 1.0,
+          "ndcg@50": 0.43067655807339306
+        },
+        "absolute_delta": {
+          "recall@1": -0.5,
+          "ndcg@1": -0.5,
+          "recall@3": -1.0,
+          "ndcg@3": -0.8154648767857288,
+          "recall@20": 0.0,
+          "ndcg@20": -0.3847883187123357,
+          "recall@50": 0.0,
+          "ndcg@50": -0.3847883187123357
+        }
+      },
+      "cold_item": {
+        "count": 2,
+        "id_day3": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.5,
+          "ndcg@3": 0.25,
+          "recall@20": 1.0,
+          "ndcg@20": 0.42810359355401106,
+          "recall@50": 1.0,
+          "ndcg@50": 0.42810359355401106
+        },
+        "id_bge_day4": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.5,
+          "ndcg@3": 0.31546487678572877,
+          "recall@20": 1.0,
+          "ndcg@20": 0.49356847033973983,
+          "recall@50": 1.0,
+          "ndcg@50": 0.49356847033973983
+        },
+        "absolute_delta": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.06546487678572877,
+          "recall@20": 0.0,
+          "ndcg@20": 0.06546487678572877,
+          "recall@50": 0.0,
+          "ndcg@50": 0.06546487678572877
+        }
+      },
+      "existing_user": {
+        "count": 3,
+        "id_day3": {
+          "recall@1": 0.3333333333333333,
+          "ndcg@1": 0.3333333333333333,
+          "recall@3": 1.0,
+          "ndcg@3": 0.7103099178571526,
+          "recall@20": 1.0,
+          "ndcg@20": 0.7103099178571526,
+          "recall@50": 1.0,
+          "ndcg@50": 0.7103099178571526
+        },
+        "id_bge_day4": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.3333333333333333,
+          "ndcg@3": 0.2103099178571525,
+          "recall@20": 1.0,
+          "ndcg@20": 0.4974276232394146,
+          "recall@50": 1.0,
+          "ndcg@50": 0.4974276232394146
+        },
+        "absolute_delta": {
+          "recall@1": -0.3333333333333333,
+          "ndcg@1": -0.3333333333333333,
+          "recall@3": -0.6666666666666667,
+          "ndcg@3": -0.5000000000000001,
+          "recall@20": 0.0,
+          "ndcg@20": -0.212882294617738,
+          "recall@50": 0.0,
+          "ndcg@50": -0.212882294617738
+        }
+      },
+      "new_user": {
+        "count": 1,
+        "id_day3": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 1.0,
+          "ndcg@20": 0.3562071871080222,
+          "recall@50": 1.0,
+          "ndcg@50": 0.3562071871080222
+        },
+        "id_bge_day4": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 1.0,
+          "ndcg@20": 0.3562071871080222,
+          "recall@50": 1.0,
+          "ndcg@50": 0.3562071871080222
+        },
+        "absolute_delta": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 0.0,
+          "ndcg@20": 0.0,
+          "recall@50": 0.0,
+          "ndcg@50": 0.0
+        }
+      },
+      "warm_item/existing_user": {
+        "count": 2,
+        "id_day3": {
+          "recall@1": 0.5,
+          "ndcg@1": 0.5,
+          "recall@3": 1.0,
+          "ndcg@3": 0.8154648767857288,
+          "recall@20": 1.0,
+          "ndcg@20": 0.8154648767857288,
+          "recall@50": 1.0,
+          "ndcg@50": 0.8154648767857288
+        },
+        "id_bge_day4": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 1.0,
+          "ndcg@20": 0.43067655807339306,
+          "recall@50": 1.0,
+          "ndcg@50": 0.43067655807339306
+        },
+        "absolute_delta": {
+          "recall@1": -0.5,
+          "ndcg@1": -0.5,
+          "recall@3": -1.0,
+          "ndcg@3": -0.8154648767857288,
+          "recall@20": 0.0,
+          "ndcg@20": -0.3847883187123357,
+          "recall@50": 0.0,
+          "ndcg@50": -0.3847883187123357
+        }
+      },
+      "warm_item/new_user": {
+        "count": 0,
+        "id_day3": {
+          "recall@1": null,
+          "ndcg@1": null,
+          "recall@3": null,
+          "ndcg@3": null,
+          "recall@20": null,
+          "ndcg@20": null,
+          "recall@50": null,
+          "ndcg@50": null
+        },
+        "id_bge_day4": {
+          "recall@1": null,
+          "ndcg@1": null,
+          "recall@3": null,
+          "ndcg@3": null,
+          "recall@20": null,
+          "ndcg@20": null,
+          "recall@50": null,
+          "ndcg@50": null
+        },
+        "absolute_delta": {
+          "recall@1": null,
+          "ndcg@1": null,
+          "recall@3": null,
+          "ndcg@3": null,
+          "recall@20": null,
+          "ndcg@20": null,
+          "recall@50": null,
+          "ndcg@50": null
+        }
+      },
+      "cold_item/existing_user": {
+        "count": 1,
+        "id_day3": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 1.0,
+          "ndcg@3": 0.5,
+          "recall@20": 1.0,
+          "ndcg@20": 0.5,
+          "recall@50": 1.0,
+          "ndcg@50": 0.5
+        },
+        "id_bge_day4": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 1.0,
+          "ndcg@3": 0.6309297535714575,
+          "recall@20": 1.0,
+          "ndcg@20": 0.6309297535714575,
+          "recall@50": 1.0,
+          "ndcg@50": 0.6309297535714575
+        },
+        "absolute_delta": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.13092975357145753,
+          "recall@20": 0.0,
+          "ndcg@20": 0.13092975357145753,
+          "recall@50": 0.0,
+          "ndcg@50": 0.13092975357145753
+        }
+      },
+      "cold_item/new_user": {
+        "count": 1,
+        "id_day3": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 1.0,
+          "ndcg@20": 0.3562071871080222,
+          "recall@50": 1.0,
+          "ndcg@50": 0.3562071871080222
+        },
+        "id_bge_day4": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 1.0,
+          "ndcg@20": 0.3562071871080222,
+          "recall@50": 1.0,
+          "ndcg@50": 0.3562071871080222
+        },
+        "absolute_delta": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 0.0,
+          "ndcg@20": 0.0,
+          "recall@50": 0.0,
+          "ndcg@50": 0.0
+        }
+      }
+    },
+    "test": {
+      "all": {
+        "count": 4,
+        "id_day3": {
+          "recall@1": 0.5,
+          "ndcg@1": 0.5,
+          "recall@3": 0.75,
+          "ndcg@3": 0.625,
+          "recall@20": 1.0,
+          "ndcg@20": 0.7140517967770056,
+          "recall@50": 1.0,
+          "ndcg@50": 0.7140517967770056
+        },
+        "id_bge_day4": {
+          "recall@1": 0.5,
+          "ndcg@1": 0.5,
+          "recall@3": 0.75,
+          "ndcg@3": 0.6577324383928644,
+          "recall@20": 1.0,
+          "ndcg@20": 0.74678423516987,
+          "recall@50": 1.0,
+          "ndcg@50": 0.74678423516987
+        },
+        "absolute_delta": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.03273243839286444,
+          "recall@20": 0.0,
+          "ndcg@20": 0.03273243839286444,
+          "recall@50": 0.0,
+          "ndcg@50": 0.03273243839286444
+        }
+      },
+      "warm_item": {
+        "count": 2,
+        "id_day3": {
+          "recall@1": 1.0,
+          "ndcg@1": 1.0,
+          "recall@3": 1.0,
+          "ndcg@3": 1.0,
+          "recall@20": 1.0,
+          "ndcg@20": 1.0,
+          "recall@50": 1.0,
+          "ndcg@50": 1.0
+        },
+        "id_bge_day4": {
+          "recall@1": 1.0,
+          "ndcg@1": 1.0,
+          "recall@3": 1.0,
+          "ndcg@3": 1.0,
+          "recall@20": 1.0,
+          "ndcg@20": 1.0,
+          "recall@50": 1.0,
+          "ndcg@50": 1.0
+        },
+        "absolute_delta": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 0.0,
+          "ndcg@20": 0.0,
+          "recall@50": 0.0,
+          "ndcg@50": 0.0
+        }
+      },
+      "cold_item": {
+        "count": 2,
+        "id_day3": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.5,
+          "ndcg@3": 0.25,
+          "recall@20": 1.0,
+          "ndcg@20": 0.42810359355401106,
+          "recall@50": 1.0,
+          "ndcg@50": 0.42810359355401106
+        },
+        "id_bge_day4": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.5,
+          "ndcg@3": 0.31546487678572877,
+          "recall@20": 1.0,
+          "ndcg@20": 0.49356847033973983,
+          "recall@50": 1.0,
+          "ndcg@50": 0.49356847033973983
+        },
+        "absolute_delta": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.06546487678572877,
+          "recall@20": 0.0,
+          "ndcg@20": 0.06546487678572877,
+          "recall@50": 0.0,
+          "ndcg@50": 0.06546487678572877
+        }
+      },
+      "existing_user": {
+        "count": 3,
+        "id_day3": {
+          "recall@1": 0.6666666666666666,
+          "ndcg@1": 0.6666666666666666,
+          "recall@3": 1.0,
+          "ndcg@3": 0.8333333333333334,
+          "recall@20": 1.0,
+          "ndcg@20": 0.8333333333333334,
+          "recall@50": 1.0,
+          "ndcg@50": 0.8333333333333334
+        },
+        "id_bge_day4": {
+          "recall@1": 0.6666666666666666,
+          "ndcg@1": 0.6666666666666666,
+          "recall@3": 1.0,
+          "ndcg@3": 0.8769765845238192,
+          "recall@20": 1.0,
+          "ndcg@20": 0.8769765845238192,
+          "recall@50": 1.0,
+          "ndcg@50": 0.8769765845238192
+        },
+        "absolute_delta": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.04364325119048584,
+          "recall@20": 0.0,
+          "ndcg@20": 0.04364325119048584,
+          "recall@50": 0.0,
+          "ndcg@50": 0.04364325119048584
+        }
+      },
+      "new_user": {
+        "count": 1,
+        "id_day3": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 1.0,
+          "ndcg@20": 0.3562071871080222,
+          "recall@50": 1.0,
+          "ndcg@50": 0.3562071871080222
+        },
+        "id_bge_day4": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 1.0,
+          "ndcg@20": 0.3562071871080222,
+          "recall@50": 1.0,
+          "ndcg@50": 0.3562071871080222
+        },
+        "absolute_delta": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 0.0,
+          "ndcg@20": 0.0,
+          "recall@50": 0.0,
+          "ndcg@50": 0.0
+        }
+      },
+      "warm_item/existing_user": {
+        "count": 2,
+        "id_day3": {
+          "recall@1": 1.0,
+          "ndcg@1": 1.0,
+          "recall@3": 1.0,
+          "ndcg@3": 1.0,
+          "recall@20": 1.0,
+          "ndcg@20": 1.0,
+          "recall@50": 1.0,
+          "ndcg@50": 1.0
+        },
+        "id_bge_day4": {
+          "recall@1": 1.0,
+          "ndcg@1": 1.0,
+          "recall@3": 1.0,
+          "ndcg@3": 1.0,
+          "recall@20": 1.0,
+          "ndcg@20": 1.0,
+          "recall@50": 1.0,
+          "ndcg@50": 1.0
+        },
+        "absolute_delta": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 0.0,
+          "ndcg@20": 0.0,
+          "recall@50": 0.0,
+          "ndcg@50": 0.0
+        }
+      },
+      "warm_item/new_user": {
+        "count": 0,
+        "id_day3": {
+          "recall@1": null,
+          "ndcg@1": null,
+          "recall@3": null,
+          "ndcg@3": null,
+          "recall@20": null,
+          "ndcg@20": null,
+          "recall@50": null,
+          "ndcg@50": null
+        },
+        "id_bge_day4": {
+          "recall@1": null,
+          "ndcg@1": null,
+          "recall@3": null,
+          "ndcg@3": null,
+          "recall@20": null,
+          "ndcg@20": null,
+          "recall@50": null,
+          "ndcg@50": null
+        },
+        "absolute_delta": {
+          "recall@1": null,
+          "ndcg@1": null,
+          "recall@3": null,
+          "ndcg@3": null,
+          "recall@20": null,
+          "ndcg@20": null,
+          "recall@50": null,
+          "ndcg@50": null
+        }
+      },
+      "cold_item/existing_user": {
+        "count": 1,
+        "id_day3": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 1.0,
+          "ndcg@3": 0.5,
+          "recall@20": 1.0,
+          "ndcg@20": 0.5,
+          "recall@50": 1.0,
+          "ndcg@50": 0.5
+        },
+        "id_bge_day4": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 1.0,
+          "ndcg@3": 0.6309297535714575,
+          "recall@20": 1.0,
+          "ndcg@20": 0.6309297535714575,
+          "recall@50": 1.0,
+          "ndcg@50": 0.6309297535714575
+        },
+        "absolute_delta": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.13092975357145753,
+          "recall@20": 0.0,
+          "ndcg@20": 0.13092975357145753,
+          "recall@50": 0.0,
+          "ndcg@50": 0.13092975357145753
+        }
+      },
+      "cold_item/new_user": {
+        "count": 1,
+        "id_day3": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 1.0,
+          "ndcg@20": 0.3562071871080222,
+          "recall@50": 1.0,
+          "ndcg@50": 0.3562071871080222
+        },
+        "id_bge_day4": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 1.0,
+          "ndcg@20": 0.3562071871080222,
+          "recall@50": 1.0,
+          "ndcg@50": 0.3562071871080222
+        },
+        "absolute_delta": {
+          "recall@1": 0.0,
+          "ndcg@1": 0.0,
+          "recall@3": 0.0,
+          "ndcg@3": 0.0,
+          "recall@20": 0.0,
+          "ndcg@20": 0.0,
+          "recall@50": 0.0,
+          "ndcg@50": 0.0
+        }
+      }
+    }
+  },
+  "comparison_kind": "frozen historical Day 3 ID baseline, not retrained in this run",
+  "limitations": [
+    "The old test results were already inspected; this is a predeclared next-stage comparison, not a fresh untouched test set.",
+    "One seed/configuration per architecture; no confidence interval or statistical significance claim.",
+    "Hybrid changes item representation and parameter count; not a pure isolated LLM effect."
+  ]
+}
