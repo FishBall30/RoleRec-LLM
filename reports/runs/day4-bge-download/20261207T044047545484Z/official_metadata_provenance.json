@@ -1,0 +1,8 @@
+{
+  "queried_at": "2026-12-07T04:42:07.249407+00:00",
+  "source_url": "https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/revision/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a?blobs=true",
+  "sha256": "bac43408ec2876ca3d172acf9220987d059ad9ab8e8ed663d86969a27d9d8835",
+  "tls_verified": true,
+  "eight_file_metadata_matches_manifest": true,
+  "standalone_license_file_present": false
+}

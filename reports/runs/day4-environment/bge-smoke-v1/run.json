@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at": "2026-12-07T04:42:08.387572+00:00",
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\reports\\runs\\day4-environment\\bge-smoke-v1\\smoke.py",
+    "--worker"
+  ],
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "script_sha256": "21994d40292597ac5fcb983f167876d6e5a869decb625a09058d4cc23fd0cfe0",
+  "execution_snapshot_sha256": {
+    "bge_assets.executed.py": "353a66be346c32bdaf73426b71af7236a4ee78854d1dd2dbbea316838d573676",
+    "bge_model.executed.json": "b97cc7b54147c1de376710d46200d96e2f2794f6dafa4743829abd70ad5a0457"
+  },
+  "stdout": "stdout.txt",
+  "stderr": "stderr.txt",
+  "exit_code": 0,
+  "finished_at": "2026-12-07T04:42:13.276267+00:00"
+}

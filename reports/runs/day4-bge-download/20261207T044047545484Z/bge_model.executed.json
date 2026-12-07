@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "license": "MIT",
+  "license_source": "https://huggingface.co/BAAI/bge-small-en-v1.5/blob/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/README.md",
+  "license_note": "The pinned official model card declares MIT. This model revision contains no standalone LICENSE file; its original README notices are retained.",
+  "metadata_source": "https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/revision/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a?blobs=true",
+  "transformers_version": "4.57.6",
+  "tokenizers_version": "0.22.2",
+  "torch_version": "2.15.0+cpu",
+  "default_local_path": "artifacts/models/bge-small-en-v1.5",
+  "embedding_dimension": 384,
+  "embedding_protocol": "Frozen CPU float32 eager BertModel last_hidden_state[:,0], then L2 normalization; no sentence-transformers dependency.",
+  "scope": "Frozen text encoder; safetensors only, no pickle weights or remote code. Downstream recommendation training is separately recorded.",
+  "files": [
+    {"path": "1_Pooling/config.json", "size_bytes": 190, "git_blob_sha1": "1da070f0993788c8851a652170ff013aa54dd519"},
+    {"path": "README.md", "size_bytes": 94783, "git_blob_sha1": "8b8567d75ffa619486d9590cb0eb76d66ad46c49"},
+    {"path": "config.json", "size_bytes": 743, "git_blob_sha1": "3992bf890728a92476c700e6e657fd696eb94160"},
+    {"path": "model.safetensors", "size_bytes": 133466304, "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad", "official_hash_type": "Git LFS SHA256 of safetensors content, not pointer Git blob"},
+    {"path": "special_tokens_map.json", "size_bytes": 125, "git_blob_sha1": "a8b3208c2884c4efb86e49300fdd3dc877220cdf"},
+    {"path": "tokenizer.json", "size_bytes": 711396, "git_blob_sha1": "688882a79f44442ddc1f60d70334a7ff5df0fb47"},
+    {"path": "tokenizer_config.json", "size_bytes": 366, "git_blob_sha1": "37fca74771bc76a8e01178ce3a6055a0995f8093"},
+    {"path": "vocab.txt", "size_bytes": 231508, "git_blob_sha1": "fb140275c155a9c7c5a3b3e0e77a9e839594a938"}
+  ]
+}

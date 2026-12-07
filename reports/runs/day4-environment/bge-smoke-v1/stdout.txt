@@ -1,0 +1,92 @@
+{
+  "status": "completed",
+  "scope": "real frozen text encoding smoke, no training or recommendation-quality claim",
+  "texts_origin": "two original synthetic sentences",
+  "texts_sha256": "543d7704b19e1d721aa04e295a17d9fb15a069fb93cfeac373590f7d6270b2c2",
+  "tokenizer_class": "BertTokenizerFast",
+  "model_class": "BertModel",
+  "loading_info": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "mismatched_keys": 0,
+    "error_msgs": 0
+  },
+  "parameter_count": 33360000,
+  "model_training": false,
+  "trainable_parameter_count": 0,
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 1,
+  "interop_threads": 1,
+  "attention": "eager",
+  "flash_sdp_enabled": false,
+  "seed": 20261207,
+  "batch_size": 2,
+  "max_length_bound": 128,
+  "truncation": false,
+  "input_shape": [
+    2,
+    13
+  ],
+  "embedding_shape": [
+    2,
+    384
+  ],
+  "embedding_sha256_float32_little_endian": "e3728c8a68123f194e1474413d031ed2ae0d1e3c06c4f0b0fac37bf612f9e7c5",
+  "l2_norms": [
+    0.9999999403953552,
+    0.9999999403953552
+  ],
+  "exact_repeat_equal": true,
+  "verified_files_after_inference": [
+    {
+      "path": "1_Pooling/config.json",
+      "size_bytes": 190,
+      "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c",
+      "git_blob_sha1": "1da070f0993788c8851a652170ff013aa54dd519"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 94783,
+      "sha256": "ddb964361a55c6e5dfca6361615854b260c9c960205d04c7520151aaa1d75837",
+      "git_blob_sha1": "8b8567d75ffa619486d9590cb0eb76d66ad46c49"
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 743,
+      "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+      "git_blob_sha1": "3992bf890728a92476c700e6e657fd696eb94160"
+    },
+    {
+      "path": "model.safetensors",
+      "size_bytes": 133466304,
+      "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+      "git_blob_sha1": "754a508f8fd866610cbf0915366d5f1c2933a746"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "size_bytes": 125,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "git_blob_sha1": "a8b3208c2884c4efb86e49300fdd3dc877220cdf"
+    },
+    {
+      "path": "tokenizer.json",
+      "size_bytes": 711396,
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "git_blob_sha1": "688882a79f44442ddc1f60d70334a7ff5df0fb47"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size_bytes": 366,
+      "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+      "git_blob_sha1": "37fca74771bc76a8e01178ce3a6055a0995f8093"
+    },
+    {
+      "path": "vocab.txt",
+      "size_bytes": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "git_blob_sha1": "fb140275c155a9c7c5a3b3e0e77a9e839594a938"
+    }
+  ],
+  "elapsed_seconds": 2.786691899993457
+}

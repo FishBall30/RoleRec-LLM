@@ -1,0 +1,10 @@
+{
+  "dim": 8,
+  "hidden_dim": 16,
+  "batch_size": 4,
+  "epochs": 5,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "temperature": 0.1,
+  "seed": 7
+}

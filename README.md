@@ -2,7 +2,29 @@
 
 面向 AI 角色推荐场景的离线推荐实验项目：计划从可解释的召回基线出发，逐步实现语义增强冷启动召回、排序和有标签依据的多目标学习，并用可复查的实验记录说明效果与限制。
 
-> **当前状态：Day 3 CPU 小型 ID 双塔已完成正式训练、评价与独立克隆复验，首轮未超过 Popularity。实际日期：2026-12-06。** 80 项测试通过；同一协议下测试 Recall@20 为双塔 **0.059609**、Popularity **0.072463**。负结果、训练过程和源码版本均保留；新环境重训的两种模式各 26 个产物字节一致。LogQ、LLM 增强、DIN/PLE、ANN 和 GPU 训练不属于本阶段成果。
+> **当前阶段：Day 4 冻结 BGE 内容表征与 ID+内容双塔，实际日期 2026-12-07；完整运行结果待填。** 已实现固定官方文本编码、特征缓存、内容双塔训练入口及同协议比较。测试数量、正式训练结果、冷启动表现与新克隆复验均须等待实际记录，不提前宣称通过或提升。
+
+## Day 4：内容如何进入冷物品召回
+
+MovieLens 的原始 `title + genres` 由冻结的 `BAAI/bge-small-en-v1.5` 编码，固定 revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`，CLS pooling 后 L2 归一化得到 384 维向量。八个官方资产约 134.5 MB，来源、许可与哈希见 [模型清单](data/manifests/bge-small-en-v1.5.json)。本轮使用真实预训练编码器推理，训练的是下游推荐双塔，BGE 参数保持冻结。
+
+用户塔继续使用训练正例 ID；物品塔将训练 ID 向量与 384 维内容拼接后投影。没有训练 ID 的物品使用固定零 ID 向量加真实内容，避免随机冷 ID 冒充学习。没有正例用户 embedding 时仍回退训练 Popularity。沿用 Day 2 切分、候选与指标，以及 Day 3 的八项训练超参数；每轮只用验证 Recall@20 选最早最佳 checkpoint，选择冻结后最终测试一次。
+
+```powershell
+Set-Location D:\learning\interview_prep\projects\RoleRec-LLM
+python scripts/setup_day4.py
+.venv/Scripts/python.exe scripts/fetch_bge.py
+.venv/Scripts/python.exe scripts/train_content_retriever.py --mode synthetic --output data/processed/day4-synthetic-manual
+.venv/Scripts/python.exe scripts/train_content_retriever.py --mode movielens --output data/processed/day4-movielens-manual
+```
+
+MovieLens 输入需已按下方 Day 2 入口取得；两种模式的输出都必须在本地 `data/processed` 的新目录，禁止覆盖。环境固定 torch `2.15.0+cpu` / Transformers `4.57.6`，CPU float32 单线程，依赖见 [day4.lock.txt](requirements/day4.lock.txt)。逐步原理、证据路径和面试追问见 **[Day 4 内容冷启动教程](docs/day4_walkthrough.md)**。
+
+本轮是文本内容特征实验，**没有 LLM 语义扩写、图像或多模态对齐、DIN/PLE、ANN、线上 CTR/对话深度结果**。一组 seed/config 不能证明稳定收益；Day 3 测试已被查看，不称全新未触及测试。BGE 预训练晚于 MovieLens 历史窗口，外部预训练语料未由本项目独立审计，不能把结果描述为当年的无外部知识历史重放。
+
+## Day 3 已完成状态（历史保留）
+
+**Day 3 CPU 小型 ID 双塔已完成正式训练、评价与独立克隆复验，首轮未超过 Popularity。实际日期：2026-12-06。** 80 项测试通过；同一协议下测试 Recall@20 为双塔 **0.059609**、Popularity **0.072463**。负结果、训练过程和源码版本均保留；新环境重训的两种模式各 26 个产物字节一致。LogQ、LLM 增强、DIN/PLE、ANN 和 GPU 训练不属于该阶段成果。
 
 ## Day 3 的学习与运行入口
 
@@ -77,8 +99,9 @@ python scripts/fetch_movielens.py --ca-bundle 'C:\Program Files\Git\mingw64\etc\
 | 数据基线（已实现） | 下载与校验、严格解析、固定评分阈值、时间切分、人工 item-holdout | 输出固定 ID 清单、排除计数、哈希；检查冷集隔离与独立重建 |
 | Popularity（已实现） | 只统计训练正例；固定全目录候选协议 | 输出 Recall@20/50、NDCG@20/50、逐查询结果及冷/新用户切片 |
 | ID 双塔（Day 3 已训练评价） | 训练正例词表、独立 MLP 两塔、masked in-batch CE、CPU 精确点积检索 | 已记录同协议指标、回退覆盖、checkpoint 加载和独立 split 重建；首轮未超过 Popularity |
+| 冻结文本内容双塔（Day 4） | 固定 BGE CLS+L2，ID/384维内容拼接投影，未知物品零 ID | 实现已落盘；正式指标、测试和克隆复验待填，不预设冷集提升 |
 | 召回扩展 | 适用的 LogQ 纠偏、近似向量索引及其他召回模型 | 说明真实采样分布、重复/mask 规则；分开测模型排名与索引近似损失，当前未实现 |
-| 语义增强 | 文本编码、缓存 LLM 结构化语义扩写、语义/协同投影与对齐 | 对比原始文本、扩写文本和 ID 基线；分别报告常规集与人工冷集，固定其他实验条件 |
+| 进一步语义增强 | LLM 结构化语义扩写、独立语义/协同对齐损失 | Day 4 先编码原始文本；扩写与额外对齐仍未实现，后续分开比较 |
 | 排序 | 简单排序基线与 DIN；按实际需要加入 DeepFM、MMoE 对照 | 明确历史截断、候选集、标签、AUC/GAUC 口径，并完成独立测试集评估 |
 | 多目标 | 在第二目标有独立、合理标签依据时实现 PLE | 记录两个目标的来源、缺失标签处理与损失权重；没有对话标签时，不命名为“对话深度预测” |
 | 扩展 | 序列/多兴趣召回、授权图像特征与多模态对齐、LLM Listwise 重排 | 每项独立说明实现和验证状态；重排增加准确性、多样性、成本与延迟比较 |
@@ -94,6 +117,7 @@ python scripts/fetch_movielens.py --ca-bundle 'C:\Program Files\Git\mingw64\etc\
 | [data/samples/README.md](data/samples/README.md) | 可公开样例的边界说明 |
 | [src/rolerec/](src/rolerec/) | 数据解析、切分、排名指标及召回模型实现 |
 | [docs/day3_walkthrough.md](docs/day3_walkthrough.md) | 双塔、批内负例、未知 ID、选择协议与面试追问 |
+| [docs/day4_walkthrough.md](docs/day4_walkthrough.md) | 冻结 BGE、内容投影、冷物品分支、固定历史基线与局限 |
 | [configs/README.md](configs/README.md) | 数据、训练、评测配置约定 |
 | [requirements/README.md](requirements/README.md) | 环境与依赖记录约定 |
 | [scripts/README.md](scripts/README.md) | 获取、切分、基线和运行归档入口 |
@@ -106,7 +130,7 @@ python scripts/fetch_movielens.py --ca-bundle 'C:\Program Files\Git\mingw64\etc\
 
 ## 如何开始与如何复现
 
-Day 2 数据与 Popularity 入口以及 Day 3 模型入口已列在上方，正式运行结果另行归档。后续扩展遵循以下步骤，不能把尚不存在的训练命令或未经运行的结果当作完成项。
+Day 2/3 入口和历史结果保留，Day 4 实际接口见上方与教程。Day 4 正式归档使用 `.venv/Scripts/python.exe scripts/record_day4.py --mode both`，默认要求干净源码；开发需 `--allow-dirty` 留快照。归档器核验 [Day 3 固定证据](data/manifests/day4_baseline.json)和协议一致性，并独立重建切分。正式运行与新克隆结果目前待填。后续扩展不能把未经运行的结果写成完成项。
 
 1. 先确认候选数据的使用条件和可用字段，填写数据清单，固定文件校验值及数据版本。
 2. 实现最小解析器和时间/冷启动切分，检查样本交叉、未来历史、冷物品交互泄漏和候选池规则。

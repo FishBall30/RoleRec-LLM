@@ -1,5 +1,30 @@
 # 运行入口
 
+## Day 4 内容编码与召回训练
+
+在仓库根目录、Windows x64 Python3.14下运行；安装器创建或核验 `.venv`：
+
+```powershell
+python scripts/setup_day4.py
+.venv/Scripts/python.exe scripts/fetch_bge.py
+.venv/Scripts/python.exe scripts/train_content_retriever.py --mode synthetic --output data/processed/my-day4-synthetic
+.venv/Scripts/python.exe scripts/train_content_retriever.py --mode movielens --output data/processed/my-day4-movielens
+```
+
+MovieLens模式需先取得下文官方输入。训练入口支持 `--data-dir`、`--config`（Day2切分）、`--train-config`（默认Day4配置）和 `--model-dir`（默认 `artifacts/models/bge-small-en-v1.5`）。两种模式的 `--output` 都必须是本仓库 `data/processed` 下的新目录，不能覆盖。每轮仅验证选最早最佳Recall@20，重载后最终测试一次；正常退出0，输入/配置/处理异常退出2。编码使用真实冻结BGE，测试用假编码器不等于完成此集成。
+
+setup/fetch支持 `--ca-bundle`、`--output`（新日志目录）、`--timeout`；获取固定八文件并核验官方哈希，保持TLS，拒绝pickle权重与远程代码。普通复现不传setup的 `--resolve-lock`，不改版本锁。
+
+```powershell
+.venv/Scripts/python.exe scripts/record_day4.py --mode both
+```
+
+默认要求源码干净；开发时 `--allow-dirty` 保存真实快照。`--mode` 可为synthetic/movielens/both，默认both，`--timeout` 默认每阶段1800秒。归档测试、真实编码训练、独立split重建、固定Day3历史证据/协议核对、骨架检查，原始失败输出不丢弃。MovieLens只发布汇总与哈希，原创synthetic可归档详细产物。
+
+`verify_day4_clone.py --reference-run <成功干净run.json> --output <新日志目录> --ca-bundle <有效CA>` 从GitHub新克隆指定源码、新建环境、新下载MovieLens和BGE，再编码训练并比较产物字节。当前正式结果与复验结果待运行，说明实现不代表执行成功。教学见 [Day4教程](../docs/day4_walkthrough.md)。
+
+## Day 2/3 历史入口
+
 在仓库根目录运行以下入口；脚本的默认输入相对脚本所在仓库解析，显式相对路径相对当前工作目录解析：
 
 ```powershell

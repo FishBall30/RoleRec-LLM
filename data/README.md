@@ -2,6 +2,17 @@
 
 Day 2 已实现数据获取/校验、解析、固定划分与 Popularity 评测。实际输入见 [已填写的 MovieLens 清单](manifests/movielens-1m.json)，运行结论见 [实验索引](../docs/experiments/README.md)。下面的长期契约仍约束后续模型阶段。
 
+## Day 4 内容特征补充契约
+
+Day 4 只使用本包 `movies.dat` 的 title/genres，经固定 BGE 编码为384维 CLS+L2向量。目录元信息对冷物品可见，训练交互仍严格移除；编码器接口不接评分、用户历史或目标。没有新增剧情、图片、LLM扩写或业务标签。完整流程见 [Day 4 教程](../docs/day4_walkthrough.md)，正式结果尚待运行。
+
+- 冻结编码器身份见 [BGE清单](manifests/bge-small-en-v1.5.json)；记录源文本、模型资产、模板、特征哈希与长度，不从测试效果挑文本或模型。BGE预训练晚于MovieLens时间窗，外部训练语料未由本项目独立审计，不能声称完整历史时间可用性或完全无外部知识重合。
+- 全目录特征均应存在、有限、384维且L2单位范数；缺特征拒绝。内容训练保留 train-only ID 词表，未知物品使用零 ID+内容，未知用户仍回退训练正例Popularity；`new_user`/`cold_item`定义不变。
+- 每次缓存保存 `features/catalog_texts.json`、`features/features.json`、`features/metadata.json`。MovieLens文本、向量、ID映射、checkpoint和逐查询结果均只留本地 `data/processed`；不得因文件已向量化就自动视为可再分发。
+- Day 3测试已查看。Day 4是预先声明的后续比较，仍只用验证选轮，但不称全新未触及测试；沿用原始事件、候选、正例阈值和切片，保留全部退化。单seed/config不作显著性声明。
+
+以下 Day 2 固定协议与长期许可、标签、防泄漏要求继续有效。
+
 ## Day 2 固定协议
 
 - 评分 >=4 为正例；所有评分保留在切分中，训练低分也计入已交互历史。每条保留的验证/测试正例事件为一个查询、一个目标，按事件宏平均。
