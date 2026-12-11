@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "run_id": "20261211T235744774558+0800-completion-chain",
+  "stage": "chain",
+  "status": "completed",
+  "started_at": "2026-12-11T23:57:44.843426+08:00",
+  "code_commit": "5b4347ec2036a98959e6e13bef815670bc9ed63a",
+  "working_tree_clean": true,
+  "source_manifest_path": "source_manifest.json",
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-11T23:57:44.887767+08:00",
+      "stdout_path": "tests.stdout.txt",
+      "stderr_path": "tests.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T23:58:20.580295+08:00",
+      "passed": true
+    },
+    {
+      "name": "chain",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "scripts/evaluate_retrieval_chain.py",
+        "--retrieval-dir",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\completion-retrieval-A2\\data\\processed\\20261211T232922360819+0800-completion-retrieval\\retrieval",
+        "--multitask-dir",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\data\\processed\\20261211T225035545936+0800-completion-multitask\\movielens",
+        "--features-dir",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\completion-retrieval-A2\\data\\processed\\20261211T232922360819+0800-completion-retrieval\\features",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\data\\processed\\20261211T235744774558+0800-completion-chain\\chain"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-11T23:58:20.581239+08:00",
+      "stdout_path": "chain.stdout.txt",
+      "stderr_path": "chain.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T00:00:04.986057+08:00",
+      "passed": true
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-12T00:00:05.098886+08:00",
+      "stdout_path": "scaffold.stdout.txt",
+      "stderr_path": "scaffold.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T00:00:05.253759+08:00",
+      "passed": true
+    }
+  ],
+  "outputs": {
+    "chain": {
+      "local_path": "data/processed/20261211T235744774558+0800-completion-chain/chain",
+      "public_summary_path": "chain.summary.json",
+      "artifacts_sha256": {
+        "rerank_jobs.jsonl": "d128f88b31a34b6736e9aabd9e3c6a18eaf8093b223ff519b0daff41eff5ca7a",
+        "summary.json": "fb1a49001f5f6f52e318340d6d71cc650fb6f7dc464146db2084d9a7beb8409d",
+        "test/ann_queries.jsonl": "d7f9c40ad8ecf67b77378fcf278684f821b285f9893ffa85fb53451503b7b206",
+        "test/evaluation/predictions.test.jsonl": "015ab0887b3d7417a8c8b3409d6373e7e293c8e089079cda2d57c527f9b55a59",
+        "test/evaluation/summary.json": "7876235e4795648f229f4189ebb2a9e0db7531953b1d04a4276f55cb60ffd13c",
+        "test/index-flat/ids.json": "45a892bcb128eea408d14ec55e3ec1c5a328ad3e20703441791bad0a970bd6a2",
+        "test/index-flat/index.faiss": "dff97472c50af4f58a2be2fa1371086195d818e8e567c73753e43c4f4aee57e6",
+        "test/index-flat/metadata.json": "b13648db761b218bcf4cf3a01c0c0eb0a389985139660f67a904c6074abf7208",
+        "test/index-hnsw/ids.json": "45a892bcb128eea408d14ec55e3ec1c5a328ad3e20703441791bad0a970bd6a2",
+        "test/index-hnsw/index.faiss": "28e16083111514beb2f55a474085447404c3a8591084d52688d7990bb1281d43",
+        "test/index-hnsw/metadata.json": "491dc716225c43b16e554eb556b5fdc2c5d2cb47bc2a3e322d7669da129f2371",
+        "test/index-ivf/ids.json": "45a892bcb128eea408d14ec55e3ec1c5a328ad3e20703441791bad0a970bd6a2",
+        "test/index-ivf/index.faiss": "bdc0ce57c304f4252b06e03a494215d9aa03fac24b27067fcd4d53c6af0a82a2",
+        "test/index-ivf/metadata.json": "5d4f7d372007301701284d4ea809233a41b1ad15dd8ef4982ad66a978aab9aa4",
+        "test/recommendations.jsonl": "326598e42ae820615b69c5a5f5d2f9fbe1a039b013b11dc4803e3d2aa2b1dcbd",
+        "test/vectors.json": "be1db48b8910612d2b8169d81536749623818b50caace7f946e720a4a80e2174",
+        "val/ann_queries.jsonl": "09fb7715a36f21a87683e3c44c7d4564761690a80f16c3835f532b90da34223c",
+        "val/evaluation/predictions.val.jsonl": "9b2556349340594fb148ea84e0b5b07574210018b49c7141ea0b563d814d0212",
+        "val/evaluation/summary.json": "9bdf491e2571bfa870e96207b4b0b1b12f78ea3f794193e35eb262e974dd8cbe",
+        "val/index-flat/ids.json": "4cd6121f4683132002cd25c3c8944c94410de855879cee94b304090b187a6e79",
+        "val/index-flat/index.faiss": "2217bdd4b137a59aace1f58f3d2e05980d30c0b075ea4fe1c562bdfff6f88d23",
+        "val/index-flat/metadata.json": "c8eab46b7e1b00a1ddad21855582e455cc775d23068dd0ae75917548e1cd27c5",
+        "val/index-hnsw/ids.json": "4cd6121f4683132002cd25c3c8944c94410de855879cee94b304090b187a6e79",
+        "val/index-hnsw/index.faiss": "41f6bf56d324cfce289ce94615636903a18a61da6bae1480fbbca0da3cdabec9",
+        "val/index-hnsw/metadata.json": "ffb1406f48d13f6aa95691a18c8993b9645a39c3d2d769ab7315f19282764266",
+        "val/index-ivf/ids.json": "4cd6121f4683132002cd25c3c8944c94410de855879cee94b304090b187a6e79",
+        "val/index-ivf/index.faiss": "e72fc5db3560fd829b2cfc6fdfb3a5e3db9d91838a603c4449a2db283a15df7e",
+        "val/index-ivf/metadata.json": "f58af2bc233491765edeb79ffbd5cb6fd8486646923d0154a656fa38cc2692db",
+        "val/recommendations.jsonl": "f5363ae9dd19e587102eb8e20f83427041b2fb4ddc2498ebee369fc3d77a3e96",
+        "val/vectors.json": "e534864ae86cdded43ad848d52e4ffeca15cf6a1bc76264bc7a6889f2f6c7ff8"
+      },
+      "user_level_rows_published": false
+    }
+  },
+  "exit_code": 0,
+  "finished_at": "2026-12-12T00:00:05.306095+08:00",
+  "source_unchanged_during_run": true
+}

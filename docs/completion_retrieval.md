@@ -25,7 +25,7 @@ $$q_i=1-\frac{\binom{N-c_i}{B}}{\binom{N}{B}}.$$
 
 本实现计算 $\ell_{ij}=s(u_i,v_j)/\tau-\log q_j$，再屏蔽用户其他已知训练正例和重复物品的非对角位置，对角正例保留。没有有效负例的整个 batch 跳过优化器，避免仅 weight decay 被写成学习。
 
-这是明确的近似对照：一个行已经条件化于自身正例，且用户相关 mask 改变了可用负例分布，所以边际 q 不等于每行条件采样概率。组合数穷举只证明 q 公式，不能证明这个 masked loss 是全目录 softmax 的无偏估计。评测仍用原始模型相似度，不把训练修正加入推荐分数。
+这是预先定义的边际出现率 LogQ 消融：批次仍按评分事件保留重复 item 列，而修正用的是 item 至少出现一次的 inclusion q，二者并非同一计数口径。一个行又已经条件化于自身正例，用户相关 mask 继续改变可用负例分布，所以边际 q 不等于每行条件采样概率。组合数穷举只证明 q 公式，不能证明这个含重复列和 mask 的 loss 是全目录 softmax 的无偏估计。评测仍用原始模型相似度，不把训练修正加入推荐分数；没有在看到 test 结果后替换目标或重新挑选参数。
 
 原文核验：[Sampling-Bias-Corrected Neural Modeling](https://storage.googleapis.com/gweb-research2023-media/pubtools/5716.pdf)，实际阅读第 3 节的采样 softmax、$s-\log p$ 与批次出现概率，并阅读第 4 节开头的频率估计说明；不声称复现其工业数据和在线结果。
 
