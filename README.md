@@ -2,7 +2,7 @@
 
 面向 AI 角色推荐场景的离线推荐实验项目：计划从可解释的召回基线出发，逐步实现语义增强冷启动召回、排序和有标签依据的多目标学习，并用可复查的实验记录说明效果与限制。
 
-> **当前阶段：Day 5 排序实现与验证中，实际日期 2026-12-11。** 已实现观测评分上的 MLP / 简化 DIN、严格训练历史、AUC / GAUC / logloss 与冷启动切片。正式训练和复验结果将在真实运行后补充；不能把代码完成称为效果完成。
+> **当前阶段：Day 5 MLP / 简化 DIN 已完成正式训练与独立证据审计，实际日期 2026-12-11。** 174 项测试、六个正式阶段、29 类审计检查通过。DIN 的观测评分 GAUC 略高于 MLP，但两者全目录排名都弱于 Popularity，人工冷查询 Top50 均无命中。全新克隆重训通过：synthetic 51个、MovieLens 57个产物逐字节一致，克隆前后源码干净。
 
 ## Day 5：从召回评分进入偏好排序
 
@@ -17,6 +17,21 @@
 环境沿用 [Day 4 锁文件](requirements/day4.lock.txt)，CPU float32 单线程，不新增依赖。每次输出必须是新目录。正式归档使用 `scripts/record_day5.py --mode both`，要求源码先提交且工作区干净；开发可用 `--allow-dirty --validation-only` 保存源码快照且不评分测试集。专用合成样例 `synthetic-ranking-day5` 只验证逻辑，不代表真实推荐效果。
 
 本阶段实现的是评分偏好模型与离线全目录评分，不等于线上 CTR，也没有组成 FAISS 召回 TopN 后的端到端服务。PLE 需要独立且有业务依据的第二类标签，仍按 [数据契约](data/README.md) 保留为待办。逐步讲解见 [Day 5 教程](docs/day5_walkthrough.md)、[面试追问](docs/day5_interview.md) 和 [本轮任务与剩余范围](docs/day5_scope.md)。
+
+### Day 5 实测结果与证据
+
+正式源码 A `e6c0ac6d592a6a21e31dcee3e9a36b41875270ee` 已提交推送。[正式运行](reports/runs/20261211T105355471311+0800-day5/run.json)起点干净、期间源码未变；两模型各用855,611条训练评分、5轮、8,360次更新，均按验证GAUC选epoch5。MLP/DIN分别324,449/328,610个可训练参数，BGE冻结。
+
+| 方法 | 测试 AUC | 测试 GAUC | NDCG@10 | Recall@20 |
+| --- | ---: | ---: | ---: | ---: |
+| Popularity | 未测该任务 | 未测该任务 | 0.019716 | 0.072463 |
+| Day4 内容双塔（历史） | 未测该任务 | 未测该任务 | 未测此 K | 0.047955 |
+| Day5 MLP | 0.744099 | 0.729211 | 0.007656 | 0.028886 |
+| Day5 简化 DIN | 0.746024 | 0.730180 | 0.006781 | 0.030087 |
+
+观测指标使用26,737条评分；GAUC有效用户514/587、有效事件26,380/26,737。全目录排名使用14,159条高分单目标查询。人工冷切片802条观测、409条高分查询，两个模型@10/20/50均零命中；冷GAUC的事件覆盖率只有550/802，不能隐去分母。DIN并非每个指标都好，单seed也不能声明统计显著或线上提升。
+
+原始[训练日志](reports/runs/20261211T105355471311+0800-day5/movielens_train.stderr.txt)、[测试日志](reports/runs/20261211T105355471311+0800-day5/tests.stderr.txt)、[全部切片](reports/runs/20261211T105355471311+0800-day5/movielens.summary.json)和[实验报告](docs/experiments/20261211T105355471311+0800-day5.md)均已保存。[独立审计](reports/runs/day5-evidence-audit/audit_result.json)29/29通过，逐条核对训练历史并从原始预测重算指标；它不重新训练或独立重排所有神经分数。完整归档1637.846924秒，MovieLens命令1592.800046秒含编码/两模型训练/评测，不能当在线延迟。[全新克隆重训](reports/runs/day5-clean-clone/run.json)已完成：新环境、新官方数据/BGE下载，174tests通过，synthetic 51 / MovieLens 57产物逐字节一致，10个执行阶段均exit0，克隆工作区保持干净。该证据限定于本机固定版本和配置，不保证跨硬件逐位一致。
 
 以下为已完成的 Day 4 历史记录：122 项测试、六个执行阶段通过；新克隆两种模式各 29 个产物逐字节一致，独立审计 10/10 项通过。
 
@@ -103,10 +118,10 @@ python scripts/fetch_movielens.py
 python scripts/run_baseline.py --mode movielens --output data/processed/my-first-movielens
 ```
 
-若本机默认 TLS 信任链失败，可以显式指定已安装的可信 CA 包。本机实际使用：
+若本机默认 TLS 信任链失败，可以显式指定已安装的可信 CA 包。本机当前可用路径如下（旧运行日志保留当时的 mingw64 路径）：
 
 ```powershell
-python scripts/fetch_movielens.py --ca-bundle 'C:\Program Files\Git\mingw64\etc\ssl\certs\ca-bundle.crt'
+python scripts/fetch_movielens.py --ca-bundle 'C:\Program Files\Git\ucrt64\etc\ssl\certs\ca-bundle.crt'
 ```
 
 该选项保留证书链与主机名校验。原始数据和真实用户级产物保留在 Git 忽略目录。源码提交后执行 `python scripts/record_run.py --mode both`，归档测试、两类基线、独立切分重建、检查日志与源码版本；未提交代码的开发运行需显式 `--allow-dirty` 并保存源文件快照。
@@ -134,7 +149,7 @@ python scripts/fetch_movielens.py --ca-bundle 'C:\Program Files\Git\mingw64\etc\
 | 冻结文本内容双塔（Day 4） | 固定 BGE CLS+L2，ID/384维内容拼接投影，未知物品零 ID | 正式122项测试通过；冷查询少量命中但总体退化；新克隆两模式各29产物一致、独立审计10/10通过 |
 | 召回扩展 | 适用的 LogQ 纠偏、近似向量索引及其他召回模型 | 说明真实采样分布、重复/mask 规则；分开测模型排名与索引近似损失，当前未实现 |
 | 进一步语义增强 | LLM 结构化语义扩写、独立语义/协同对齐损失 | Day 4 先编码原始文本；扩写与额外对齐仍未实现，后续分开比较 |
-| 排序 | 简单排序基线与 DIN；按实际需要加入 DeepFM、MMoE 对照 | 明确历史截断、候选集、标签、AUC/GAUC 口径，并完成独立测试集评估 |
+| 排序（Day5 MLP/简化DIN已训练评价） | 均值MLP与目标相关历史激活，严格历史与观测AUC/GAUC | 174tests与正式训练、29类证据审计通过；部分分类指标略有差异，全目录仍低于基线；DeepFM/MMoE仍待独立前提与对照 |
 | 多目标 | 在第二目标有独立、合理标签依据时实现 PLE | 记录两个目标的来源、缺失标签处理与损失权重；没有对话标签时，不命名为“对话深度预测” |
 | 扩展 | 序列/多兴趣召回、授权图像特征与多模态对齐、LLM Listwise 重排 | 每项独立说明实现和验证状态；重排增加准确性、多样性、成本与延迟比较 |
 
@@ -150,6 +165,9 @@ python scripts/fetch_movielens.py --ca-bundle 'C:\Program Files\Git\mingw64\etc\
 | [src/rolerec/](src/rolerec/) | 数据解析、切分、排名指标及召回模型实现 |
 | [docs/day3_walkthrough.md](docs/day3_walkthrough.md) | 双塔、批内负例、未知 ID、选择协议与面试追问 |
 | [docs/day4_walkthrough.md](docs/day4_walkthrough.md) | 冻结 BGE、内容投影、冷物品分支、固定历史基线与局限 |
+| [docs/day5_walkthrough.md](docs/day5_walkthrough.md) | 时间历史、MLP/DIN、AUC/GAUC、正式结果与复现 |
+| [docs/day5_interview.md](docs/day5_interview.md) | STAR、五个追问、手算练习与业务假设 |
+| [docs/day5_scope.md](docs/day5_scope.md) | 原计划映射、已完成边界和真实待办 |
 | [configs/README.md](configs/README.md) | 数据、训练、评测配置约定 |
 | [requirements/README.md](requirements/README.md) | 环境与依赖记录约定 |
 | [scripts/README.md](scripts/README.md) | 获取、切分、基线和运行归档入口 |
@@ -161,6 +179,8 @@ python scripts/fetch_movielens.py --ca-bundle 'C:\Program Files\Git\mingw64\etc\
 | [reports/runs/README.md](reports/runs/README.md) | 原始结果、指标和产物的保存约定 |
 
 ## 如何开始与如何复现
+
+Day5 已完成的训练与审计见上方；当前入口是 `scripts/train_ranker.py`、`scripts/record_day5.py`、`scripts/verify_day5_clone.py`，沿用Day4环境锁。详见[Day5正式实验](docs/experiments/20261211T105355471311+0800-day5.md)，再次执行需使用新输出目录。以下Day2/3/4入口与事实继续作为历史记录保留。
 
 Day 2/3 入口和历史结果保留，Day 4 实际接口见上方与教程。Day 4 正式归档使用 `.venv/Scripts/python.exe scripts/record_day4.py --mode both`，默认要求干净源码；开发需 `--allow-dirty` 留快照。归档器核验 [Day 3 固定证据](data/manifests/day4_baseline.json)和协议一致性，并独立重建切分。本次正式运行、[新克隆复验](reports/runs/day4-clean-clone/run.json)与[独立证据审计](reports/runs/day4-evidence-audit/audit_result.json)均已实际完成，退出码为 0。后续扩展不能把未经运行的结果写成完成项。
 

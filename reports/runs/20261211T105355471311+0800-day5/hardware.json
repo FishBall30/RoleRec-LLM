@@ -1,0 +1,14 @@
+{
+  "captured_at": "2026-12-11T10:54:59.0854865+08:00",
+  "cpu": [
+    {
+      "Name": "Intel(R) Core(TM) Ultra 7 255HX",
+      "NumberOfCores": 20,
+      "NumberOfLogicalProcessors": 20
+    }
+  ],
+  "physical_memory_bytes": 16607698944,
+  "experiment_device": "cpu",
+  "torch_threads": 1,
+  "scope": "Machine inventory; not a per-model latency benchmark"
+}

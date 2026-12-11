@@ -18,6 +18,11 @@
 
 ## 已归档记录
 
+- [Day5 正式训练](20261211T105355471311+0800-day5/run.json)：174tests、六步骤、两种模型各五轮；详见[实验报告](../../docs/experiments/20261211T105355471311+0800-day5.md)。
+- [Day5 首次开发失败](20261211T104929491428+0800-day5/run.json)与[修复后验证](20261211T105216245014+0800-day5/run.json)：真实快照与原始失败保留，不覆盖旧合成样例或真实数据。
+- [Day5 独立审计](day5-evidence-audit/audit_result.json)：29类检查通过，独立指标复算与全量训练前缀核对，不冒充重训。
+- [Day5 新克隆重训](day5-clean-clone/run.json)：completed/exit0，新环境/新数据/新模型下载与174tests通过，synthetic 51/MovieLens 57个产物逐字节一致。
+
 - [20261206T105659992890+0800-scaffold](20261206T105659992890+0800-scaffold/run.json)：Day 1 骨架检查。
 - [初次下载失败](20261206T112949524457+0800-download-failure/run.json)：实际 TLS 证书链错误，保留开发脚本快照和 stderr。
 - [官方数据获取成功](day2-download-verified/run.json)：使用已有可信 CA 包，正常 TLS 校验及官方 MD5/实际 SHA-256。

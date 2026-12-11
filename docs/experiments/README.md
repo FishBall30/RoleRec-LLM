@@ -1,5 +1,12 @@
 # 实验索引
 
+## Day 5 观测评分排序
+
+- [正式实验](20261211T105355471311+0800-day5.md)：A `e6c0ac6d592a6a21e31dcee3e9a36b41875270ee`，174tests/六阶段通过，MLP/DIN各五轮并选epoch5。DIN测试GAUC0.730180略高于MLP0.729211，但NDCG@10更低；两模型全目录排名低于Popularity，人工冷查询Top50均0/409。
+- [第一次开发失败](../../reports/runs/20261211T104929491428+0800-day5/run.json)：旧fixture的验证GAUC未定义，173项3error，未伪造选择结果。
+- [修复后开发验证](../../reports/runs/20261211T105216245014+0800-day5/run.json)：174tests与真实BGE合成流程通过，validation-only；不冒充真实测试结论。
+- [独立证据审计](../../reports/runs/day5-evidence-audit/audit_result.json)：29类检查通过；[全新克隆重训](../../reports/runs/day5-clean-clone/run.json)174tests、10步骤成功，synthetic 51/MovieLens 57个产物逐字节一致。
+
 ## Day 4 冻结 BGE 与内容双塔
 
 - [正式结果](20261207T124831604769+0800-day4.md)：源码 A `c04287c56819ce81c388fa87e8cad8938ef8e693`，122 项测试通过；真实编码 3,883 物品、训练五轮。总体 Recall@20=0.047955，低于 ID/Popularity；人工冷查询命中 3/409 @20、11/409 @50。完整负结果和分母保留，不能只用冷切片宣称整体提升。

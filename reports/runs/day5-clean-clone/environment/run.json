@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "started_at": "2026-12-11T03:21:40.435268+00:00",
+  "bootstrap_python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "script_sha256": "847338dfaac2909f8725770c67faaa4623b486f9aecd15ec8b4e65a381c7f2c8",
+  "steps": [
+    {
+      "name": "environment_before",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-c",
+        "import sys,json,importlib.metadata as m;print(json.dumps({'python':sys.version,'version_info':list(sys.version_info[:3]),'prefix':sys.prefix,'packages':dict(sorted((d.metadata['Name'],d.version) for d in m.distributions()))}))"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919",
+      "started_at": "2026-12-11T03:21:40.436194+00:00",
+      "stdout": "environment_before.stdout.txt",
+      "stderr": "environment_before.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T03:21:40.496241+00:00"
+    },
+    {
+      "name": "install",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--only-binary=:all:",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--cert",
+        "C:\\Program Files\\Git\\ucrt64\\etc\\ssl\\certs\\ca-bundle.crt",
+        "--require-hashes",
+        "-r",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919\\requirements\\day4.lock.txt"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919",
+      "started_at": "2026-12-11T03:21:40.498323+00:00",
+      "stdout": "install.stdout.txt",
+      "stderr": "install.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T03:22:51.699311+00:00"
+    },
+    {
+      "name": "pip_check",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919",
+      "started_at": "2026-12-11T03:22:51.699924+00:00",
+      "stdout": "pip_check.stdout.txt",
+      "stderr": "pip_check.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T03:22:52.213552+00:00"
+    },
+    {
+      "name": "environment_after",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-c",
+        "import sys,json,importlib.metadata as m;print(json.dumps({'python':sys.version,'version_info':list(sys.version_info[:3]),'prefix':sys.prefix,'packages':dict(sorted((d.metadata['Name'],d.version) for d in m.distributions()))}))"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919",
+      "started_at": "2026-12-11T03:22:52.214032+00:00",
+      "stdout": "environment_after.stdout.txt",
+      "stderr": "environment_after.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T03:22:52.338858+00:00"
+    },
+    {
+      "name": "import_smoke",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-c",
+        "import json,torch,transformers,tokenizers,numpy;from transformers import AutoTokenizer,AutoModel,BertModel;assert torch.__version__=='2.15.0+cpu';print(json.dumps({'torch':torch.__version__,'transformers':transformers.__version__,'tokenizers':tokenizers.__version__,'numpy':numpy.__version__,'bert_import':True,'cuda_available':torch.cuda.is_available()}))"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919",
+      "started_at": "2026-12-11T03:22:52.339499+00:00",
+      "stdout": "import_smoke.stdout.txt",
+      "stderr": "import_smoke.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T03:22:58.870060+00:00"
+    }
+  ],
+  "tls_verification": true,
+  "ca_bundle_sha256": "03569af373a93058d019096a921020a41c720baa68b61eff21e453915c167b09",
+  "scope": "CPU torch plus frozen BGE encoder dependencies; no sentence-transformers or CUDA packages.",
+  "venv_created": false,
+  "environment_before": {
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "version_info": [
+      3,
+      14,
+      6
+    ],
+    "prefix": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919\\.venv",
+    "packages": {
+      "pip": "26.1.2"
+    }
+  },
+  "lock_sha256": "643387850beb7be30b04002d028cc611e0841947a0e3c54b1d4425a2c02b8ac5",
+  "environment_after": {
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "version_info": [
+      3,
+      14,
+      6
+    ],
+    "prefix": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\day5-clone-20261211T112134958919\\.venv",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "PyYAML": "6.0.4",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "colorama": "0.4.6",
+      "filelock": "4.3.3",
+      "fsspec": "2026.9.0",
+      "huggingface-hub": "0.36.0",
+      "idna": "3.21",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pip": "26.1.2",
+      "regex": "2026.12.6",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.15.0",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.6",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0"
+    }
+  },
+  "exit_code": 0,
+  "finished_at": "2026-12-11T03:22:58.870669+00:00"
+}

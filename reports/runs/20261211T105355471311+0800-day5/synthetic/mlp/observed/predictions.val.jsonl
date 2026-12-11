@@ -1,0 +1,7 @@
+{"event_id": "1:5:100", "user_id": 1, "item_id": 5, "rating": 5, "timestamp": 100, "label": 1, "logit": 0.3383622169494629, "probability": 0.5837926310766449, "item_slice": "warm_item", "user_slice": "existing_user"}
+{"event_id": "1:4:110", "user_id": 1, "item_id": 4, "rating": 4, "timestamp": 110, "label": 1, "logit": 0.340678870677948, "probability": 0.5843554193086565, "item_slice": "cold_item", "user_slice": "existing_user"}
+{"event_id": "1:2:115", "user_id": 1, "item_id": 2, "rating": 1, "timestamp": 115, "label": 0, "logit": 0.3381178379058838, "probability": 0.5837332509354771, "item_slice": "warm_item", "user_slice": "existing_user"}
+{"event_id": "2:1:150", "user_id": 2, "item_id": 1, "rating": 4, "timestamp": 150, "label": 1, "logit": 0.3217514157295227, "probability": 0.5797510261824704, "item_slice": "warm_item", "user_slice": "existing_user"}
+{"event_id": "3:2:140", "user_id": 3, "item_id": 2, "rating": 2, "timestamp": 140, "label": 0, "logit": 0.5299779176712036, "probability": 0.6294779616000623, "item_slice": "warm_item", "user_slice": "existing_user"}
+{"event_id": "4:7:120", "user_id": 4, "item_id": 7, "rating": 5, "timestamp": 120, "label": 1, "logit": 0.32410651445388794, "probability": 0.5803247138869343, "item_slice": "cold_item", "user_slice": "new_user"}
+{"event_id": "4:4:121", "user_id": 4, "item_id": 4, "rating": 2, "timestamp": 121, "label": 0, "logit": 0.3248564600944519, "probability": 0.5805073505926166, "item_slice": "cold_item", "user_slice": "new_user"}

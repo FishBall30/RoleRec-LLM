@@ -1,0 +1,53 @@
+{
+  "purpose": "documentation_and_publication_integrity_not_model_training",
+  "started_at": "2026-12-11T11:56:49.680437+08:00",
+  "status": "completed",
+  "steps": [
+    {
+      "name": "scaffold",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-11T11:56:49.680899+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T11:56:49.829828+08:00"
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-11T11:56:49.830192+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T11:56:49.905749+08:00"
+    },
+    {
+      "name": "staged_diff",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-11T11:56:49.906112+08:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T11:56:49.980023+08:00"
+    }
+  ],
+  "script_sha256": "a48ab78c3559d883108c7b414dfc8423e6ad6671801b77d7c70fdb71524aa117",
+  "publication": {
+    "staged_files_checked": 129,
+    "blocked_paths": [],
+    "secret_pattern_files": [],
+    "staged_bytes_differ_from_working_files": [],
+    "scope": "Known path/token patterns and exact staged bytes; not a universal secret detector."
+  },
+  "exit_code": 0,
+  "finished_at": "2026-12-11T11:56:54.990149+08:00"
+}
