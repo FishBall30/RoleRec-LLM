@@ -13,10 +13,12 @@ from record_day4 import hashes, write_json
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=("enrichment", "multitask"), required=True)
+    parser.add_argument("--stage", choices=("enrichment", "multitask", "retrieval"), required=True)
     parser.add_argument("--allow-dirty", action="store_true")
     parser.add_argument("--inference-python", type=Path)
     parser.add_argument("--model-dir", type=Path)
+    parser.add_argument("--generations", type=Path)
+    parser.add_argument("--teacher", type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--timeout", type=int, default=7200)
     args = parser.parse_args()
@@ -24,6 +26,8 @@ def main():
         parser.error("timeout must be within 1..14400 seconds")
     if args.stage == "enrichment" and args.model_dir is None:
         parser.error("enrichment requires --model-dir")
+    if args.stage == 'retrieval' and (args.generations is None or args.teacher is None):
+        parser.error('retrieval requires frozen --generations and --teacher')
     dirty = bool(git("status", "--porcelain=v1", "--untracked-files=all"))
     if dirty and not args.allow_dirty:
         parser.error("commit source before formal execution, or mark development --allow-dirty")
@@ -65,6 +69,11 @@ def main():
             commands = [("enrichment", [str(args.inference_python or sys.executable), "scripts/generate_enrichment.py",
                 "--scope", "cold_tail_400", "--device", args.device, "--model-dir", str(args.model_dir.resolve()),
                 "--output", str(output / "enrichment")])]
+        elif args.stage == 'retrieval':
+            commands = [
+                ('features', [sys.executable, 'scripts/encode_completion_features.py', '--output', str(output / 'features'), '--generations', str(args.generations.resolve())]),
+                ('retrieval', [sys.executable, 'scripts/train_retrieval_completion.py', '--features-dir', str(output / 'features'), '--teacher', str(args.teacher.resolve()), '--output', str(output / 'retrieval')]),
+                ('ple_llm', [sys.executable, 'scripts/train_multitask.py', '--mode', 'movielens', '--features-dir', str(output / 'features/enriched'), '--models', 'din_ple', '--output', str(output / 'ple_llm')])]
         else:
             commands = [(mode, [sys.executable, "scripts/train_multitask.py", "--mode", mode,
                                 "--output", str(output / mode)]) for mode in ("synthetic", "movielens")]

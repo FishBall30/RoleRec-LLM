@@ -1,5 +1,7 @@
 # 环境与依赖
 
+补齐召回阶段在现有 CPU 环境只增加 FAISS CPU 1.16.1 和 Pillow 13.0.0，见 [completion-extra.lock.txt](completion-extra.lock.txt)。官方 Windows CP314 wheel 经 SHA 校验，以 `--no-deps` 安装，既有 Day4 锁不改。真实安装记录为 [FAISS](../reports/runs/completion-faiss-environment-v2/run.json)和 [Pillow](../reports/runs/completion-pillow-environment/run.json)。默认只改本仓 `.venv`；CLIP CPU 前向不需要 CUDA 环境。当前总依赖应以实际 `pip freeze`/run 记录为准，不把 GPU/CPU 两套锁混成一个环境。
+
 后续本地 Qwen 推理可只读复用本机已验证的 CUDA 12.8 环境，固定 Windows CPython3.14、PyTorch `2.11.0+cu128` 和 Transformers `4.57.6`，依赖/官方 wheel 哈希见 [local_llm_gpu.lock.txt](local_llm_gpu.lock.txt)。这与下方 BGE/排序的 CPU `2.15.0+cpu` 环境是不同解释器，不在同一环境互相覆盖安装。正式记录会保存实际解释器与模型加载信息；GPU授权不代替真实执行证据。
 
 Day 5 排序沿用已固定 Day4 环境与 [day4.lock.txt](day4.lock.txt)，没有新增依赖或另建不一致版本锁。固定 CPU float32 单线程；GPU授权不等于本阶段声称实际使用GPU。正式日志记录真实运行设备与版本。

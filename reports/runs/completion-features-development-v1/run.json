@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-11T15:15:05.158772+00:00",
+  "source_dirty": true,
+  "source_sha256": {
+    "src/rolerec/multimodal.py": "8438de3f8be4de845e2c0d701813b726150d1398da306b44663509bb98221ccb",
+    "src/rolerec/content_features.py": "ac045805f0c88cd6d215afb6213a9bcba8e226c2e7640607ac6fc21429030ef4",
+    "src/rolerec/local_llm.py": "46ad881b34ea53f4e5dfef6ab4216d6bc793f4eb0311f90d1ffa3d0429897c77",
+    "scripts/encode_completion_features.py": "151a0220cf73555333703bf22f0b084f232a9a05eacb3b92215f9b8a4574a068"
+  },
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+    "scripts/encode_completion_features.py",
+    "--output",
+    "data/processed/completion-features-development-v1",
+    "--generations",
+    "data/processed/20261211T224737722269+0800-completion-enrichment/enrichment/generations.jsonl"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-11T15:19:02.733207+00:00"
+}

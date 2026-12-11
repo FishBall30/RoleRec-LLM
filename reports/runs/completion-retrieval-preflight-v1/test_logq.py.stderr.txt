@@ -1,0 +1,8 @@
+test_bounds (test_logq.LogQTests.test_bounds) ... ok
+test_exhaustive_marginal (test_logq.LogQTests.test_exhaustive_marginal) ... ok
+test_real_update_and_zero_negative_skip (test_logq.LogQTests.test_real_update_and_zero_negative_skip) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.026s
+
+OK

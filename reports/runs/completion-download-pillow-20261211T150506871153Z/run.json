@@ -1,0 +1,42 @@
+{
+  "asset": "pillow",
+  "spec": {
+    "url": "https://files.pythonhosted.org/packages/50/e2/7ad17747517e4c813dca78257d6bb593466f8231baf1384bc98d92745edb/pillow-13.0.0-cp314-cp314-win_amd64.whl",
+    "size_bytes": 7281830,
+    "sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+    "target": "artifacts/wheels/pillow-13.0.0-cp314-cp314-win_amd64.whl",
+    "hash_source": "https://pypi.org/pypi/pillow/13.0.0/json"
+  },
+  "started_at": "2026-12-11T15:05:06.878632+00:00",
+  "status": "completed",
+  "workers": 3,
+  "chunk_bytes": 8388608,
+  "deadline_seconds": 1800,
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "start": 0,
+      "end": 7281829,
+      "attempt": 1,
+      "started_at": "2026-12-11T15:05:06.880152+00:00",
+      "partial": "chunk-0000-attempt-1.part",
+      "bytes_written": 7281830,
+      "http_status": 206,
+      "content_range": "bytes 0-7281829/7281830",
+      "status": "completed",
+      "sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+      "finished_at": "2026-12-11T15:05:20.838752+00:00"
+    }
+  ],
+  "source_sha256": {
+    "scripts/fetch_completion_assets.py": "ad180966ce58a458b26a6aaa1e081fc0b16f6396bb618a9f62a15757da1b4084",
+    "src/rolerec/downloads.py": "75ff9430a40b277da15a8001ece0488dc45838a88d1d8db5c81142819637d9a9"
+  },
+  "result": {
+    "size_bytes": 7281830,
+    "sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+    "target": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\wheels\\pillow-13.0.0-cp314-cp314-win_amd64.whl"
+  },
+  "exit_code": 0,
+  "finished_at": "2026-12-11T15:05:20.862582+00:00"
+}

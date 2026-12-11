@@ -1,0 +1,57 @@
+{
+  "started_at": "2026-12-11T15:12:31.068050+00:00",
+  "manifest_sha256": "211d2d9191a296482d949f2c461da572c028293d1b651265b8ff07f0e3d41e03",
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 7942,
+      "sha256": "8f0e8c678e0afe5f384f3bf8a6694c1cb53c41e52f86277967b6c5354cb0f9f4",
+      "reused_verified": false
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 4186,
+      "sha256": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+      "reused_verified": false
+    },
+    {
+      "path": "merges.txt",
+      "size_bytes": 524657,
+      "sha256": "f526393189112391ce6f9795d4695f704121ce452c3aad1f5335cc41337eba85",
+      "reused_verified": false
+    },
+    {
+      "path": "preprocessor_config.json",
+      "size_bytes": 316,
+      "sha256": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+      "reused_verified": false
+    },
+    {
+      "path": "special_tokens_map.json",
+      "size_bytes": 389,
+      "sha256": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+      "reused_verified": false
+    },
+    {
+      "path": "tokenizer.json",
+      "size_bytes": 2224041,
+      "sha256": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842",
+      "reused_verified": false
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size_bytes": 592,
+      "sha256": "34b7336e4bee12e0a9730eaf5189f582ef3c3eea5027f65730e5717256755aad",
+      "reused_verified": false
+    },
+    {
+      "path": "vocab.json",
+      "size_bytes": 862328,
+      "sha256": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363",
+      "reused_verified": false
+    }
+  ],
+  "status": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-11T15:13:39.278870+00:00"
+}

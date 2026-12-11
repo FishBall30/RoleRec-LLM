@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "cold_tail_400",
+  "started_at": "2026-12-11T14:48:26.723351+00:00",
+  "selection": "all_200_artificial_cold_items_plus_200_lowest_train_positive_frequency_items_tie_numeric_id",
+  "selected_items": 400,
+  "catalog_items": 3883,
+  "attempts_per_item": 1,
+  "source_sha256": {
+    "data/raw/ml-1m/ratings.dat": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+    "data/raw/ml-1m/movies.dat": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9",
+    "configs/movielens_day2.json": "98807ee5d8cf0d613b5c1ac528415a3ec3bec43935bd8174d1e47aa806284ae6"
+  },
+  "backend": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "asset_sha256": {
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "README.md": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+      "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+    },
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "torch_version": "2.11.0+cu128",
+    "transformers_version": "4.57.6",
+    "loaded": true,
+    "weights_trained": false,
+    "cloud_inference": false,
+    "attention": "eager",
+    "generation": "greedy_do_sample_false",
+    "torch_threads": 1
+  },
+  "parsed": 388,
+  "invalid": 12,
+  "input_tokens": 53832,
+  "output_tokens": 18638,
+  "inference_seconds": 520.8176516001113,
+  "human_verified": false,
+  "ground_truth": false,
+  "test_labels_in_prompt": false,
+  "finished_at": "2026-12-11T14:57:10.339962+00:00",
+  "generations_sha256": "caf01a13b3b877ba693ca9bfc2393caf8b1ed78540db422fbb9f84c57f1fa30c",
+  "assets_unchanged": true
+}

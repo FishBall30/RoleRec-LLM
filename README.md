@@ -2,7 +2,9 @@
 
 面向 AI 角色推荐场景的离线推荐实验项目：计划从可解释的召回基线出发，逐步实现语义增强冷启动召回、排序和有标签依据的多目标学习，并用可复查的实验记录说明效果与限制。
 
-**当前正在补齐原总 Day 6–7 的剩余工程。** 已新增两个观测行为代理的 shared-bottom / DeepFM / DIN+MMoE / DIN+PLE 训练入口，以及固定本地 Qwen 扩写入口；187 项开发检查与真实 BGE 合成流水线通过，五项训练目录 Qwen GPU 探针完成。真实 MovieLens 多目标结果与 400 项固定扩写尚待正式归档，不预填提升。完整范围、标签和尚未完成的任务见[后续实施合同](docs/completion_scope.md)。下方 Day 5 为保留的历史结果。
+**当前正在补齐原总 Day 6–7 的剩余工程。** [四模型真实多目标训练](reports/runs/20261211T225035545936+0800-completion-multitask/run.json)与[400 项本地 Qwen 扩写](reports/runs/20261211T224737722269+0800-completion-enrichment/run.json)已完成：扩写 388 格式通过、12 失败原样保留；PLE 的 test Recall@20 为 0.03736，仍低于 Popularity 的 0.07246。第二目标是完整七日窗口内后续评分代理，不是 CTR/对话深度。完整标签与边界见[实施合同](docs/completion_scope.md)。
+
+LogQ、真实 CLIP 海报编码、InfoNCE Adapter、SASRec-style 序列模型和六组召回对照代码已落盘，实际编码覆盖 16/3,883 张海报；下一组正式训练结果尚待归档。[召回原理与命令](docs/completion_retrieval.md)、[原计划十题实现与个人练习](docs/completion_algorithms.md)已提供。FAISS 候选链路与本地 listwise 重排仍继续实施。下方 Day 5 及其“待办”表述是保留的历史阶段记录，不代表本次 PLE 仍未实现。
 
 > **当前阶段：Day 5 MLP / 简化 DIN 已完成正式训练与独立证据审计，实际日期 2026-12-11。** 174 项测试、六个正式阶段、29 类审计检查通过。DIN 的观测评分 GAUC 略高于 MLP，但两者全目录排名都弱于 Popularity，人工冷查询 Top50 均无命中。全新克隆重训通过：synthetic 51个、MovieLens 57个产物逐字节一致，克隆前后源码干净。
 

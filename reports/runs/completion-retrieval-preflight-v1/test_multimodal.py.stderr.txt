@@ -1,0 +1,7 @@
+test_missing_image_explicit_not_fabricated (test_multimodal.MultimodalTests.test_missing_image_explicit_not_fabricated) ... ok
+test_real_response_reparse_and_failure_fallback (test_multimodal.MultimodalTests.test_real_response_reparse_and_failure_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+OK

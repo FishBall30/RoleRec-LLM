@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-12-11T14:59:45.908870+00:00",
+  "kind": "post_failure_observation",
+  "source": "actual exec tool errors; original command did not capture stderr to disk",
+  "errors": [
+    {
+      "asset": "CLIP pytorch_model.bin",
+      "error": "ValueError: size mismatch",
+      "actual_partial_bytes": 113560560,
+      "expected_bytes": 605247071,
+      "partial_kept": true
+    },
+    {
+      "asset": "faiss CPU wheel",
+      "error": "ValueError: wheel digest mismatch",
+      "installed": false,
+      "download_bytes_not_persisted": true
+    }
+  ]
+}

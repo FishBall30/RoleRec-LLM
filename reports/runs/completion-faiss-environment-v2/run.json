@@ -1,0 +1,62 @@
+{
+  "started_at": "2026-12-11T15:05:36.002733+00:00",
+  "wheel_sha256": "b3af9ec36712efd25a092ba210b48de055bf4963f702c0ca351d7f748059c087",
+  "steps": [
+    {
+      "name": "install",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "--no-deps",
+        "--no-index",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\artifacts\\wheels\\faiss_cpu-1.16.1-cp314-cp314-win_amd64.whl"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "pip_check",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ann_tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_ann.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "algorithm_tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_interview_algorithms.py",
+        "-v"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "changes": "add faiss-cpu only; no dependency upgrades",
+  "exit_code": 0,
+  "finished_at": "2026-12-11T15:05:38.471845+00:00"
+}

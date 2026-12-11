@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-12-11T14:56:21.820075+00:00",
+  "command": [
+    "nvidia-smi",
+    "--query-gpu=name,driver_version,memory.total",
+    "--format=csv"
+  ],
+  "exit_code": 0
+}

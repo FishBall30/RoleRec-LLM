@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "run_id": "20261211T224737722269+0800-completion-enrichment",
+  "stage": "enrichment",
+  "status": "completed",
+  "started_at": "2026-12-11T22:47:37.765213+08:00",
+  "code_commit": "c49d10b52520fd075779615ee6a7f2e5f2c6f7a0",
+  "working_tree_clean": true,
+  "source_manifest_path": "source_manifest.json",
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-11T22:47:37.790910+08:00",
+      "stdout_path": "tests.stdout.txt",
+      "stderr_path": "tests.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T22:48:00.154927+08:00",
+      "passed": true
+    },
+    {
+      "name": "enrichment",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "scripts/generate_enrichment.py",
+        "--scope",
+        "cold_tail_400",
+        "--device",
+        "cuda",
+        "--model-dir",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\data\\processed\\20261211T224737722269+0800-completion-enrichment\\enrichment"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-11T22:48:00.155779+08:00",
+      "stdout_path": "enrichment.stdout.txt",
+      "stderr_path": "enrichment.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T22:57:11.888073+08:00",
+      "passed": true
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-11T22:57:11.890072+08:00",
+      "stdout_path": "scaffold.stdout.txt",
+      "stderr_path": "scaffold.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-11T22:57:12.055580+08:00",
+      "passed": true
+    }
+  ],
+  "outputs": {
+    "enrichment": {
+      "local_path": "data/processed/20261211T224737722269+0800-completion-enrichment/enrichment",
+      "public_summary_path": "enrichment.summary.json",
+      "artifacts_sha256": {
+        "generations.jsonl": "caf01a13b3b877ba693ca9bfc2393caf8b1ed78540db422fbb9f84c57f1fa30c",
+        "summary.json": "07ae09225f6186ef607dd632349eaffabaeca43da076f62e6181e034627fc173"
+      },
+      "user_level_rows_published": false
+    }
+  },
+  "exit_code": 0,
+  "finished_at": "2026-12-11T22:57:12.129603+08:00",
+  "source_unchanged_during_run": true
+}

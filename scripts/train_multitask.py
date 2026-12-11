@@ -58,7 +58,16 @@ def run(args):
     split_record = write_split_manifest(args.output / "split", dataset, split, config)
     if not split_record["accounting_balanced"] or not all(split_record["checks"].values()):
         raise ValueError("fixed split invariant failed")
-    encoded = encode_catalog(dataset.movies, args.model_dir, args.output / "features")
+    if getattr(args, 'features_dir', None) is not None:
+        from train_retrieval_completion import read_features
+        imported, imported_metadata = read_features(args.features_dir)
+        encoded = {'features': imported, 'metadata': imported_metadata}
+        paths['features.json'] = args.features_dir / 'features.json'
+        paths['feature_metadata.json'] = args.features_dir / 'metadata.json'
+        hashes.update({key: hashlib.sha256(paths[key].read_bytes()).hexdigest() for key in ('features.json','feature_metadata.json')})
+        write_json(args.output / 'feature_cache_reference.json', {'input_sha256': {key: hashes[key] for key in ('features.json','feature_metadata.json')}})
+    else:
+        encoded = encode_catalog(dataset.movies, args.model_dir, args.output / "features")
     features, metadata, feature_hash, metadata_hash = validate_encoded(encoded, dataset.movies)
     ranking_config = replace(config, ks=(10, 20, 50))
     summary = {"schema_version": 1, "mode": args.mode, "is_model_training": True,
@@ -74,7 +83,7 @@ def run(args):
             "Single seed; historical test already seen in prior stages; no significance claim.",
             "DeepFM uses three learned dense fields (user, target, pooled interest), not a paper-identical feature set.",
             "MMoE/PLE routing does not guarantee removal of task conflicts."]}
-    for kind in KINDS:
+    for kind in (getattr(args, 'models', None) or KINDS):
         folder = args.output / kind
         folder.mkdir()
         trainer = MultiTaskTrainer(split.train, features, training, kind=kind, observation_end=config.train_end,
@@ -127,6 +136,8 @@ def main():
     parser.add_argument("--model-dir", type=Path, default=ROOT / "artifacts/models/bge-small-en-v1.5")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--validation-only", action="store_true")
+    parser.add_argument("--features-dir", type=Path, help="verified 384D frozen cache for the declared LLM ablation")
+    parser.add_argument("--models", choices=KINDS, nargs='+', help="explicit architecture subset; full default unchanged")
     args = parser.parse_args()
     args.data_dir = (args.data_dir or ROOT / ("data/samples/synthetic-ranking-day5" if args.mode == "synthetic" else "data/raw/ml-1m")).resolve()
     args.config = (args.config or ROOT / f"configs/{args.mode}_day2.json").resolve()

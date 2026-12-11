@@ -1,0 +1,9 @@
+test_actual_three_faiss_indices_and_ties (test_ann.AnnTests.test_actual_three_faiss_indices_and_ties) ... WARNING clustering 4 points to 1 centroids: please provide at least 39 training points
+ok
+test_bad_vectors_queries_and_training_ids (test_ann.AnnTests.test_bad_vectors_queries_and_training_ids) ... ok
+test_fusion_independent_hand_calculation (test_ann.AnnTests.test_fusion_independent_hand_calculation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.350s
+
+OK

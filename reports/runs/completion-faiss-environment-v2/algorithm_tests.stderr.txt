@@ -1,0 +1,14 @@
+test_coin_change_breadth_first_oracle (test_interview_algorithms.AlgorithmTests.test_coin_change_breadth_first_oracle) ... ok
+test_heap_merge_oracle_and_alias_rejection (test_interview_algorithms.AlgorithmTests.test_heap_merge_oracle_and_alias_rejection) ... ok
+test_interval_dp_exhaustive (test_interview_algorithms.AlgorithmTests.test_interval_dp_exhaustive) ... ok
+test_invalid_and_empty_contracts (test_interview_algorithms.AlgorithmTests.test_invalid_and_empty_contracts) ... ok
+test_lcs_subsequence_enumeration (test_interview_algorithms.AlgorithmTests.test_lcs_subsequence_enumeration) ... ok
+test_monotone_stacks_exhaustive (test_interview_algorithms.AlgorithmTests.test_monotone_stacks_exhaustive) ... ok
+test_palindrome_exhaustive (test_interview_algorithms.AlgorithmTests.test_palindrome_exhaustive) ... ok
+test_reverse_groups_oracle (test_interview_algorithms.AlgorithmTests.test_reverse_groups_oracle) ... ok
+test_rob_exhaustive_subset_oracle (test_interview_algorithms.AlgorithmTests.test_rob_exhaustive_subset_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.008s
+
+OK

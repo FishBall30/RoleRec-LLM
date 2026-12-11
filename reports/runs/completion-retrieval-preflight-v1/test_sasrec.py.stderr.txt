@@ -1,0 +1,9 @@
+test_actual_update_save_reload (test_sasrec.SequenceTests.test_actual_update_save_reload) ... ok
+test_causal_attention_and_padding (test_sasrec.SequenceTests.test_causal_attention_and_padding) ... ok
+test_prefix_and_same_time_exclusion (test_sasrec.SequenceTests.test_prefix_and_same_time_exclusion) ... ok
+test_reject_untrainable_and_budget (test_sasrec.SequenceTests.test_reject_untrainable_and_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.883s
+
+OK

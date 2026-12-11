@@ -1,0 +1,1522 @@
+{
+  "schema_version": 1,
+  "source": "Wikimedia Commons",
+  "selected_before_model_evaluation": true,
+  "started_at": "2026-12-11T14:53:09.513530+00:00",
+  "files": [
+    {
+      "item_id": 978,
+      "path": "978.jpg",
+      "commons_title": "File:Den blaa Engel (The Blue Angel) (film) Danish poster, Marlene Dietrich, Emil Jannings.jpg",
+      "page_id": 71534675,
+      "page_revision": {
+        "revid": 1064251521,
+        "parentid": 963519997,
+        "timestamp": "2025-08-01T07:58:02Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Den_blaa_Engel_%28The_Blue_Angel%29_%28film%29_Danish_poster%2C_Marlene_Dietrich%2C_Emil_Jannings.jpg",
+      "size_bytes": 416751,
+      "sha1": "dd19a1f7ece15b80860875fda019762b73ef2e30",
+      "sha256": "4205aa4a6a68d25c28a6571cd602e6ed5dfb5a875c28c57c314b64d06e3be8a0",
+      "width": 550,
+      "height": 800,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2018-08-11 19:49:34",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Den blaa Engel (The Blue Angel) (film) Danish poster, Marlene Dietrich, Emil Jannings",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Marlene Dietrich|Der blaue Engel (1930 film)|Emil Jannings|PD other reasons|Film posters of Denmark|Uploaded with en.wp upload wizard|1930 film posters|PD other reasons new|Women wearing garter belts",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Den blaa Engel (The Blue Angel) (film) Danish poster\n<p>Marlene Dietrich, Emil Jannings\n</p>\nUFA/Paramount Pictures",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1930",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.imdb.com/title/tt0020697/mediaviewer/rm2723314176\">https://www.imdb.com/title/tt0020697/mediaviewer/rm2723314176</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "UFA/Paramount Pictures, Josef von Sternberg",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 1925,
+      "path": "1925.jpg",
+      "commons_title": "File:Wings poster.jpg",
+      "page_id": 10475470,
+      "page_revision": {
+        "revid": 869086829,
+        "parentid": 868798886,
+        "timestamp": "2024-04-17T16:59:08Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Wings_poster.jpg",
+      "size_bytes": 227244,
+      "sha1": "70ac8679d4ada780973397c5a11030cc7b4e73b3",
+      "sha256": "1614c972240247db9f70275e47d11810865479bf541330ab46674da6297f9f9e",
+      "width": 990,
+      "height": 1500,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2010-05-28 13:38:40",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Wings poster",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Wings (film)|Images requiring extraction|PD US expired|Featured pictures on Wikipedia, Persian|PD Old auto: author died less than 50 years ago|1927 film posters of the United States|PD-old missing SDC copyright status|PD-US missing SDC copyright status|Files with Assessments template missing SDC Commons no value quality assessment",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "<i><a href=\"https://en.wikipedia.org/wiki/Wings_(film)\" class=\"extiw\" title=\"en:Wings (film)\">Wings</a></i> (1927) film poster.",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1927",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"http://www.impawards.com/1927/wings.html\">impawards.com</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "Paramount Pictures",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 1926,
+      "path": "1926.jpg",
+      "commons_title": "File:Broadway Melody poster.jpg",
+      "page_id": 37518672,
+      "page_revision": {
+        "revid": 1086536421,
+        "parentid": 1058831101,
+        "timestamp": "2025-09-16T14:05:13Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Broadway_Melody_poster.jpg",
+      "size_bytes": 1382675,
+      "sha1": "51fd0d6168408f4bdbaa13949b86ca791cd59787",
+      "sha256": "e79285ec664ad627f3a7424bcc8e383d529227b7ac467b2f8912dfa09e7270fb",
+      "width": 1704,
+      "height": 2563,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2014-12-26 23:51:02",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Broadway Melody poster",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "The Broadway Melody|PD US expired|1929 film posters of the United States",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Poster for the 1929 film <i>Broadway Melody</i>.",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.imdb.com/title/tt0019729/\">1929</a>",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"http://www.doctormacro.com/Images/Posters/B/Poster%20-%20Broadway%20Melody,%20The%20%281929%29_01.jpg\">source</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "MGM",
+          "source": "commons-desc-page"
+        },
+        "Permission": {
+          "value": "Pre-2003 no mark",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 1927,
+      "path": "1927.jpg",
+      "commons_title": "File:All Quiet on the Western Front (1930 film) poster.jpg",
+      "page_id": 40715664,
+      "page_revision": {
+        "revid": 1170720403,
+        "parentid": 1139806433,
+        "timestamp": "2026-02-23T08:06:11Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/All_Quiet_on_the_Western_Front_%281930_film%29_poster.jpg",
+      "size_bytes": 509303,
+      "sha1": "727c00b39c4b3bf275956b7eb560c777bc1a6ac1",
+      "sha256": "f092df383c53cca1238ff3d69a7ee480417cf19675988a15f30e72bc296b94fb",
+      "width": 958,
+      "height": 1500,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2022-06-11 14:06:07",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "All Quiet on the Western Front (1930 film) poster",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "All Quiet on the Western Front (1930 film)|PD-old-70-expired|CC-PD-Mark|Posted to Wikimedia Foundation Pinterest|Film posters by Karoly Grosz|1930 film posters of the United States|Morgan Litho Co.",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Poster for the 1930 film <i>All Quiet on the Western Front</i>.<br>",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.imdb.com/title/tt0020629/\">1930</a>",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"http://www.impawards.com/1930/all_quiet_on_the_western_front.html\">site</a> See archive: <a rel=\"nofollow\" class=\"external autonumber\" href=\"https://web.archive.org/web/20240910025702im_/http://www.impawards.com/1930/posters/all_quiet_on_the_western_front_xxlg.jpg\">[1]</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Karoly_Grosz_(illustrator)\" class=\"extiw\" title=\"w:en:Karoly Grosz (illustrator)\"><span title=\"Hungarian-American film poster artist\">Karoly Grosz</span></a></bdi>",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 2010,
+      "path": "2010.jpg",
+      "commons_title": "File:Boris Bilinski (1900-1948) Plakat für den Film Metropolis (2).jpg",
+      "page_id": 117498399,
+      "page_revision": {
+        "revid": 1091983054,
+        "parentid": 861319250,
+        "timestamp": "2025-09-28T06:57:38Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Boris_Bilinski_%281900-1948%29_Plakat_f%C3%BCr_den_Film_Metropolis_%282%29.jpg",
+      "size_bytes": 202315,
+      "sha1": "4775aa367e4ff8c2aa9cd1d1248b51439546965e",
+      "sha256": "4e6864866f6dc3da22956dcd03081f606009b30e5ff723bd7f9452a7e177ef98",
+      "width": 1208,
+      "height": 824,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2022-04-29 15:10:38",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Boris Bilinski (1900-1948) Plakat für den Film Metropolis (2)",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Metropolis (film)|Boris Konstantinovitch Bilinsky|PD-Art (PD-old-auto-expired)|PD-old-75-expired|CC-PD-Mark|1927 film posters|PD-Art missing SDC copyright status|PD-old missing SDC copyright status",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Poster for the 1927 film Metropolis.",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1927",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://mubi.com/notebook/posts/movie-poster-of-the-week-metropolis-and-the-posters-of-boris-bilinsky\">https://mubi.com/notebook/posts/movie-poster-of-the-week-metropolis-and-the-posters-of-boris-bilinsky</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "Boris Konstantinovitch Bilinsky (1900–1948)",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": "MovieLens lists 1926; Commons poster identifies 1927 theatrical release of same Metropolis film"
+    },
+    {
+      "item_id": 2220,
+      "path": "2220.jpg",
+      "commons_title": "File:The manxman.jpg",
+      "page_id": 21413837,
+      "page_revision": {
+        "revid": 1291784472,
+        "parentid": 1235736913,
+        "timestamp": "2026-10-26T04:09:33Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/The_manxman.jpg",
+      "size_bytes": 699872,
+      "sha1": "7c71ef91bc10f10a111255704bae26cff7ddab54",
+      "sha256": "8407cbcf28c4bc5a378ff39276189a293a3948cf1c3fa015e6b9b27a500c7c9f",
+      "width": 1228,
+      "height": 1600,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2012-09-17 20:43:08",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "The manxman",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Anny Ondra|Malcolm Keen|PD-UK|Author died more than 70 years ago public domain images|Film posters of the United Kingdom|Carl Brisson|CC-PD-Mark|1929 film posters|PD-old missing SDC copyright status|The Manxman (1929 film)",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "The Manxman (1929), British film poster",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external free\" href=\"http://www.fan-de-cinema.com/affiches/the-manxman.html\">http://www.fan-de-cinema.com/affiches/the-manxman.html</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "British International Pictures",
+          "source": "commons-desc-page"
+        },
+        "Permission": {
+          "value": "This UK artistic or literary work, of which the author is <b>unknown</b> and cannot be ascertained by reasonable enquiry, is in the <b><a href=\"https://en.wikipedia.org/wiki/public_domain\" class=\"extiw\" title=\"w:public domain\">public domain</a></b> because it is one of the following:\n<ul><li>A photograph, which has never previously been made available to the public (e.g. by publication or display at an exhibition) and which was taken more than 70 years ago (before 1 January 1956); or</li></ul>\n<ul><li>A photograph, which was made available to the public (e.g. by publication or display at an exhibition) more than 70 years ago (before 1 January 1956); or</li></ul>\n<ul><li>An artistic work other than a photograph (e.g. a painting), or a literary work, which was made available to the public (e.g. by publication or display at an exhibition) more than 70 years ago (before 1 January 1956).</li></ul>\n<p><small><span typeof=\"mw:File\"><span><img alt=\"Warning sign\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/20px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"20\" height=\"20\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/40px-Dialog-warning.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"48\" data-file-height=\"48\"></span></span> This tag can be used only when the author cannot be ascertained by reasonable enquiry. If you wish to rely on it, please specify in the image description the research you have carried out to find who the author was. The above is all subject to any overriding <a href=\"https://en.wikipedia.org/wiki/Publication_right\" class=\"extiw\" title=\"w:Publication right\">publication right</a> which may exist. In practice, publication right will often override the first of the bullet points listed.</small>\n</p>\n<i>Unpublished anonymous paintings remain in copyright until at least 1 January 2040. This tag does not apply to engravings or musical works. <a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20070710010006/http://www.museumscopyright.org.uk/private.pdf\">More information</a></i>",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 2821,
+      "path": "2821.jpg",
+      "commons_title": "File:Male and Female (1919) poster.jpg",
+      "page_id": 161688286,
+      "page_revision": {
+        "revid": 1187046318,
+        "parentid": 1187046290,
+        "timestamp": "2026-03-26T09:34:07Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Male_and_Female_%281919%29_poster.jpg",
+      "size_bytes": 4119383,
+      "sha1": "a7c36fd0afa1bcdcf559175a9177af4b5975161b",
+      "sha256": "9b99a8e93b1820b0845f2ddd5995c166239b5e5e2080f95be7fc5c8e5235b7e3",
+      "width": 1931,
+      "height": 2938,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2025-03-11 01:57:01",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Male and Female (1919) poster",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Male and Female (1919 film)|Thomas Meighan|PD US expired|Gloria Swanson in 1919|1919 film posters of the United States|PD-US missing SDC copyright status|Morgan Litho Co.",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "This is a poster for the 1919 American silent adventure/drama film <i>Male and Female</i>.",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1919",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://movieposters.ha.com/itm/movie-posters/adventure/male-and-female-paramount-artcraft-1919-very-fine-on-linen-one-sheet-28-x-425-/a/7390-86609.s\">https://movieposters.ha.com/itm/movie-posters/adventure/male-and-female-paramount-artcraft-1919-very-fine-on-linen-one-sheet-28-x-425-/a/7390-86609.s</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "Famous Players–Lasky/Paramount Pictures",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 2957,
+      "path": "2957.jpg",
+      "commons_title": "File:Sparrows poster.jpg",
+      "page_id": 43398941,
+      "page_revision": {
+        "revid": 1249748932,
+        "parentid": 866703571,
+        "timestamp": "2026-07-20T15:03:55Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Sparrows_poster.jpg",
+      "size_bytes": 969603,
+      "sha1": "fa7b201419c292a29bcce06bbae66ac576b5adc9",
+      "sha256": "ffe862b55bfc5f2acd9b235b6d333dd3efcd403bc06e41d9aa8a46fe4ca0b6d7",
+      "width": 800,
+      "height": 1112,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2015-09-20 01:47:42",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Sparrows poster",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Sparrows (1926 film)|PD US expired|Mary Pickford in 1926|1926 film posters of the United States|PD-US missing SDC copyright status|Mary Pickford on posters",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Poster for the 1926 film <i>Sparrows</i>.<br>\n<ul><li>There are no copyright marks as can be seen at the link.  At bottom right is Made in USA by Krauss Mfg. Co., NY.</li></ul>",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.imdb.com/title/tt0017423/\">1926</a>",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://movieposters.ha.com/itm/drama/sparrows-united-artists-1926-window-card-14-x-22-arguably-the-most-famous-woman-of-the-early-20th-century-mary-pic/a/640-28833.s?ic4=GalleryView-ShortDescription-071515\">source</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "United Artists",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 3133,
+      "path": "3133.jpg",
+      "commons_title": "File:Go West (1925) Window Card.jpg",
+      "page_id": 191929269,
+      "page_revision": {
+        "revid": 1274901989,
+        "parentid": 1213547090,
+        "timestamp": "2026-09-10T23:05:24Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Go_West_%281925%29_Window_Card.jpg",
+      "size_bytes": 699407,
+      "sha1": "80cd9aef1200f60a758cca624e358f23a4289eb9",
+      "sha256": "038d1fa2c65e6900eb1b093e11e8e1c04f33b1dc3c7ebf19d4f34597021033d5",
+      "width": 1946,
+      "height": 3000,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2026-05-13 23:07:47",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Go West (1925) Window Card",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Go West (1925 film)|PD-scan (PD-US-expired)|PD US expired|Film Posters uploaded by SDudley|1925 film posters of the United States|PD-US missing SDC copyright status|Buster Keaton media uploaded by SDudley",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "A window card featuring Buster Keaton on a bucking bull that says \"Go West:.",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1925",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://movieposters.ha.com/itm/movie-posters/comedy/go-west-mgm-1925-window-card-14-x-22-/a/7078-83395.s?ic4=GalleryView-Thumbnail-071515#\">HA.com</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "J. H. Tooker Print Co. for MGM",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 3140,
+      "path": "3140.jpg",
+      "commons_title": "File:3 Ages (1923) Poster.jpg",
+      "page_id": 75780035,
+      "page_revision": {
+        "revid": 1170299541,
+        "parentid": 973395066,
+        "timestamp": "2026-02-22T08:24:13Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/3_Ages_%281923%29_Poster.jpg",
+      "size_bytes": 140503,
+      "sha1": "5e16266408637086bdfe6d1f6d86364fa263f868",
+      "sha256": "65508c7eca0ab755ba2d11a5ff9f3b753846207010918d128543b979858b94bf",
+      "width": 666,
+      "height": 1000,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2019-01-28 23:01:45",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "3 Ages (1923) Poster",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Three Ages|PD US expired|Buster Keaton in 1923|1923 film posters of the United States|Joseph H. Tooker Litho Co.",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Promotional poster for the Buster Keaton film <i><a href=\"https://en.wikipedia.org/wiki/Three_Ages\" class=\"extiw\" title=\"en:Three Ages\">Three Ages</a></i>.",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1923",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://m.media-amazon.com/images/M/MV5BMjI3OTEzODA4NF5BMl5BanBnXkFtZTgwODc0NDIwMjE@._V1_SY1000_CR0,0,666,1000_AL_.jpg\">https://m.media-amazon.com/images/M/MV5BMjI3OTEzODA4NF5BMl5BanBnXkFtZTgwODc0NDIwMjE@._V1_SY1000_CR0,0,666,1000_AL_.jpg</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "Buster Keaton Productions",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 3232,
+      "path": "3232.jpg",
+      "commons_title": "File:Seven Chances (poster, 1925).jpg",
+      "page_id": 98352784,
+      "page_revision": {
+        "revid": 1295413369,
+        "parentid": 861704229,
+        "timestamp": "2026-11-03T04:58:13Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Seven_Chances_%28poster%2C_1925%29.jpg",
+      "size_bytes": 2002588,
+      "sha1": "f358d7e577331c2a945edc1c39f182d610197173",
+      "sha256": "66ffde6b6b6af08ce50adf314860545b308c85c9f34585e8585b94e4ecab887e",
+      "width": 1121,
+      "height": 2934,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2023-09-27 13:57:48",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Seven Chances (poster, 1925)",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Seven Chances|PD-scan (PD-US-expired)|PD US expired|1925 film posters of the United States|Buster Keaton media uploaded by SDudley",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Promotional poster for the Buster Keaton film: Seven Chances (1925).",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1925",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.imdb.com/title/tt0016332/mediaviewer/rm3336225280/\">original source</a>, <a rel=\"nofollow\" class=\"external text\" href=\"https://movieposters.ha.com/itm/movie-posters/comedy/seven-chances-metro-goldwyn-1925-insert-14-x-36-/a/7094-83611.s?ic4=GalleryView-Thumbnail-071515\">2023 source</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "MGM",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 3306,
+      "path": "3306.jpg",
+      "commons_title": "File:The Circus (1928) - Hap Hadley poster.jpg",
+      "page_id": 85405517,
+      "page_revision": {
+        "revid": 1283212545,
+        "parentid": 1101494767,
+        "timestamp": "2026-10-04T20:21:54Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/The_Circus_%281928%29_-_Hap_Hadley_poster.jpg",
+      "size_bytes": 1746104,
+      "sha1": "ba28960febd690f1ffa288344217eb1c3933603f",
+      "sha256": "558526cdf7f3585a002f173aca2825e88d409ae5fd2a1f8fa782cfa8a9d93b8f",
+      "width": 1935,
+      "height": 2934,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2019-12-29 20:36:54",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "The Circus (1928) - Hap Hadley poster",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "The Circus (1928 film)|Retouched pictures|PD-Art (PD-US-expired)|The Tramp (character)|H. C. Miner Litho Co.|PD US expired|Film posters of films by Charlie Chaplin|Film posters of comedy films|1928 film posters of the United States|PD-Art missing SDC copyright status|PD-US missing SDC copyright status|Illustrations by Hap Hadley",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Poster for the American theatrical release of <a href=\"https://en.wikipedia.org/wiki/Charlie_Chaplin\" class=\"extiw\" title=\"w:Charlie Chaplin\">Charlie Chaplin</a>'s 1928 film <i><a href=\"https://en.wikipedia.org/wiki/The_Circus_(1928_film)\" class=\"extiw\" title=\"w:The Circus (1928 film)\">The Circus</a></i>.",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1928",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://movieposters.ha.com/itm/comedy/the-circus-united-artists-1928-one-sheet-27-x-41-/a/665-28992.s?ic4=GalleryView-Thumbnail-071515\">Heritage Auctions</a>. Cropped from the original, lightly retouched. Unedited original can be seen in upload history.",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Hap_Hadley\" class=\"extiw\" title=\"w:en:Hap Hadley\"><span title=\"American illustrator (1895–1976)\">Hap Hadley</span></a></bdi>",
+          "source": "commons-desc-page"
+        },
+        "Permission": {
+          "value": "The full poster as scanned does not have a perceptible copyright notice; it's likely that the poster, as printed and distributed in 1928, did not carry a notice either. But regardless of whether the original poster had a notice, the copyright for the artwork was not renewed in <a rel=\"nofollow\" class=\"external text\" href=\"https://onlinebooks.library.upenn.edu/cce/1955r.html\">1955</a> or <a rel=\"nofollow\" class=\"external text\" href=\"https://onlinebooks.library.upenn.edu/cce/1956r.html\">1956</a> (see the sections for \"Artwork: Original registrations and renewals\" and refer to the links). Copyright lapsed at that time. Note that the poster is a distinct work from the film and had to be renewed separately.\nFor countries that do not apply the rule of the shorter term for US works: the artist, Alvan Hadley, died in 1976. As such, under current copyright laws the image will enter the public domain in Canada and Mainland China in 2026; Germany and Switzerland in 2046; Mexico in 2076; etc. See <a href=\"https://en.wikipedia.org/wiki/Rule_of_the_shorter_term\" class=\"extiw\" title=\"w:Rule of the shorter term\">rule of the shorter term</a> and <a href=\"//commons.wikimedia.org/wiki/Commons:Hirtle_chart\" title=\"Commons:Hirtle chart\">Commons:Hirtle chart</a> for more information.",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 3310,
+      "path": "3310.jpg",
+      "commons_title": "File:The Kid (1921) poster.jpg",
+      "page_id": 145832102,
+      "page_revision": {
+        "revid": 1277211404,
+        "parentid": 1277211121,
+        "timestamp": "2026-09-16T07:45:26Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/The_Kid_%281921%29_poster.jpg",
+      "size_bytes": 1366404,
+      "sha1": "a01fba7b5ec302a8b7e528fa3a02c56d715dbfcc",
+      "sha256": "9fe233cdd428bbbbc00b7fda77c2fac36722cc779a8ba99d9bb834310fad045a",
+      "width": 1991,
+      "height": 2939,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2024-02-26 03:33:27",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "The Kid (1921) poster",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "The Kid (1921 film)|PD Old auto: no death date|PD-scan (PD-old-auto-expired)|PD US expired|Jackie Coogan in 1921|Film posters of films by Charlie Chaplin|1921 posters of the United States|1921 film posters of the United States",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Poster for the 1921 film <i>The Kid</i>.",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1921",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://dyn1.heritagestatic.com/lf?set=path%5B2%2F9%2F5%2F6%2F9%2F29569820%5D&amp;call=url%5Bfile%3Aproduct.chain%5D\">https://dyn1.heritagestatic.com/lf?set=path%5B2%2F9%2F5%2F6%2F9%2F29569820%5D&amp;call=url%5Bfile%3Aproduct.chain%5D</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "First National",
+          "source": "commons-desc-page"
+        },
+        "Permission": {
+          "value": "Public domain works must be out of copyright in both the United States and in the source country of the work in order to be hosted on the Commons. If the work is not a U.S. work, the file <b>must</b> have an additional <a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_tags\" title=\"Commons:Copyright tags\">copyright tag</a> indicating the copyright status in the source country.<br><b>Note:</b> This tag should <i>not</i> be used for sound recordings.<span style=\"display:none;\"><span class=\"licensetpl_short\">PD-1923</span><span class=\"licensetpl_long\"><a href=\"//commons.wikimedia.org/wiki/Public_domain\" class=\"mw-redirect\" title=\"Public domain\">Public domain</a> in the United States</span><span class=\"licensetpl_link\">//commons.wikimedia.org/wiki/File:The_Kid_(1921)_poster.jpg</span></span>",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 3492,
+      "path": "3492.jpg",
+      "commons_title": "File:Son of the Sheik.jpg",
+      "page_id": 9895155,
+      "page_revision": {
+        "revid": 1005982883,
+        "parentid": 858206731,
+        "timestamp": "2025-03-06T05:13:46Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Son_of_the_Sheik.jpg",
+      "size_bytes": 277016,
+      "sha1": "6a43efdd231447863eb4dc0156e181a3fa76c670",
+      "sha256": "7935be9b0ac55f54c38cd006517733e0c8e6b90119e62f5a222f5b148f34ae91",
+      "width": 960,
+      "height": 1369,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2010-04-01 14:20:39",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Son of the Sheik",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "The Son of the Sheik (1926 film)|Vilma Bánky|PD US expired|Rudolph Valentino in 1926|Film posters of silent films|1926 film posters of the United States",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "<i><a href=\"https://en.wikipedia.org/wiki/The_Son_of_the_Sheik\" class=\"extiw\" title=\"w:The Son of the Sheik\">The Son of the Sheik</a></i> (1926) film poster.",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1926",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external autonumber\" href=\"http://www.mediafilm.ca/multimedias//Son_of_the_Sheik.jpg\">[1]</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "United Artists",
+          "source": "commons-desc-page"
+        },
+        "Permission": {
+          "value": "PD-US",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 3629,
+      "path": "3629.jpg",
+      "commons_title": "File:Gold rush poster.jpg",
+      "page_id": 63076137,
+      "page_revision": {
+        "revid": 1120020517,
+        "parentid": 855919014,
+        "timestamp": "2025-11-22T22:25:29Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Gold_rush_poster.jpg",
+      "size_bytes": 4535916,
+      "sha1": "245ccd73ccc3e120d948d205185d63cd37bc3a97",
+      "sha256": "ae1ee5d852517a3170cca6b02ed6f6cee908e212bc9d773ea682cc5ec4f6ee0f",
+      "width": 3112,
+      "height": 4096,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2021-07-16 08:54:39",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Gold rush poster",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "The Gold Rush|PD-Art (PD-US-expired)|1925 illustrations|PD US expired|1925 film posters of the United States|Charlie Chaplin in art",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Poster for <i>The Gold Rush</i>, a silent comedy film starring Charlie Chaplin",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1925",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.movieposter.com/poster/MPW-45316/Gold_Rush.html\">Here</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "Charles Chaplin Productions / United Artists",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    },
+    {
+      "item_id": 3742,
+      "path": "3742.jpg",
+      "commons_title": "File:Vintage Potemkin.jpg",
+      "page_id": 2957676,
+      "page_revision": {
+        "revid": 1035150657,
+        "parentid": 918932416,
+        "timestamp": "2025-05-24T17:17:17Z"
+      },
+      "file_timestamp": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Vintage_Potemkin.jpg",
+      "size_bytes": 930214,
+      "sha1": "dd9af73608b24376fc90371cd1b375ee597dbb1d",
+      "sha256": "edff996e8bff39ba6920da6e6aa5b603041b9057e63b57d0aaab8082669c18bb",
+      "width": 3541,
+      "height": 5000,
+      "license": "Public domain",
+      "license_metadata": {
+        "DateTime": {
+          "value": "2020-10-27 22:12:20",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Vintage Potemkin",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "The Battleship Potemkin|Film posters of the Soviet Union|PD-Russia-expired|Posters of Russia by unidentified author|1925 posters of the Soviet Union",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "<i><a href=\"https://en.wikipedia.org/wiki/Battleship_Potemkin\" class=\"extiw\" title=\"w:Battleship Potemkin\">Battleship Potemkin</a></i> original <a href=\"https://en.wikipedia.org/wiki/movie_poster\" class=\"extiw\" title=\"w:movie poster\">movie poster</a>",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "1925",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.imdb.com/title/tt00000000015648/\">https://www.imdb.com/title/tt00000000015648/</a> <br>Description and large version in Russian State Library: <a rel=\"nofollow\" class=\"external free\" href=\"https://search.rsl.ru/ru/record/01008520003\">https://search.rsl.ru/ru/record/01008520003</a>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "Not mentioned on poster",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      },
+      "image_type": "historical_film_poster",
+      "matching_method": "AI reviewed Commons title/year/description against MovieLens title; no human approval",
+      "year_note": null
+    }
+  ],
+  "status": "completed",
+  "finished_at": "2026-12-11T14:54:56.660142+00:00",
+  "image_role": "film release posters; static metadata, not user preference labels",
+  "selection_scope": "16 public-domain historical-film posters matched by title metadata; biased subset, not full catalog coverage",
+  "human_review_status": "pending"
+}

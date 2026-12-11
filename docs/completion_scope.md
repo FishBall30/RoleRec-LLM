@@ -27,9 +27,13 @@ cd D:/learning/interview_prep/projects/RoleRec-LLM
 
 [187 项开发测试与合成训练](../reports/runs/completion-preflight-v1/run.json)通过；其中每种架构有实际参数更新、确定性重建、检查点恢复测试。[五项训练目录 GPU 探针](../reports/runs/completion-qwen-train-probe-v1/run.json)生成 226 token，5/5 严格 JSON 解析成功，合计推理 6.987 秒。探针包含源快照，属于 dirty 开发记录，不是正式 400 项或推荐效果验证。GPU 环境只读复用同机已锁定环境；不修改其他仓库。
 
-MovieLens 原文、用户级标签/预测、扩写与权重仅在 ignored 本地目录。公开聚合、代码、来源与哈希。正式训练和后续环节尚在推进，不把上述开发结果写成全任务完成。
+第一批正式代码 A 为 `c49d10b52520fd075779615ee6a7f2e5f2c6f7a0`。[400 项正式扩写](../reports/runs/20261211T224737722269+0800-completion-enrichment/run.json)已完成，388 格式通过、12 失败，生成 18,638 token；仅严格 JSON 通过不代表语义正确。[四模型正式运行](../reports/runs/20261211T225035545936+0800-completion-multitask/run.json)已完成，187 项测试、全部步骤 exit0，来源为 GitHub 新 clone，复用已验证本机环境与数据/模型缓存，不冒称新环境/重新下载。[复制核验](../reports/runs/completion-multitask-copy/run.json)将 186 文件逐字节核对后归档回主仓。四模型 test 第一目标 GAUC 约 0.730–0.732，第二目标 GAUC 约 0.494–0.513；全部第一目标全目录 Recall@20 低于 Popularity。不同参数量和 attention 配置也变化，不能单独归因于 PLE 的门控。
 
-## 仍需实际完成的工作
+MovieLens 原文、用户级标签/预测、扩写与权重仅在 ignored 本地目录。公开聚合、代码、来源与哈希。后续环节继续推进，不把第一批完成写成全任务完成。
+
+## 后续实现与真实实验验收
+
+其中 LogQ、序列模型、InfoNCE 和真实图像编码的代码/定向测试已提供，当前实际状态见[召回实施教程](completion_retrieval.md)；正式六组训练尚待归档。十道算法的实现和独立穷举测试已提供，但个人闭卷练习仍须本人完成。
 
 | 工作 | 必须保留的验收证据 |
 | --- | --- |
