@@ -45,3 +45,12 @@
 409个人工冷查询在Top20/50均未命中；ID双塔没有这些物品的训练表征，统一-2分置后是显式无信息策略，不是解决冷启动。测试另有53个非人工冷目标查询也无正例item embedding；warm_item不能等同于训练正例见过。
 
 训练仅低评分的用户会被划为existing_user却没有正例embedding。本次测试无user embedding回退370次，其中87次属于existing_user。若只报告new_user的283次，会漏掉这些回退。所有数量均为查询事件数，不能当成独立用户数。
+
+
+## 原计划补齐阶段：真实失败也进入交付
+
+- 首次CLIP/FAISS单流下载未完成，保留[失败观察](../reports/runs/completion-asset-download-failure-v1/result.json)和忽略目录中的partial，未宣称当时成功。后续固定Range206、Content-Range、分块hash和总hash成功，不关闭TLS。最初观察记录并非当时完整原始stderr，边界明确。
+- 实际400项Qwen扩写12项格式失败；60次Top15重排58次严格失败，采用原序回退，所有60条计入质量与延迟分母。详情见[互斥错误计数](../reports/completion_failure_breakdown.json)，不通过手改响应或换prompt追test成功率。
+- LogQ的item边际出现率不是含重复事件列与known-positive mask条件下的严格无偏修正；单次0.074299对0.072463不能声称统计显著。Adapter整体更弱而冷切片更好，LLM/多模态没有普遍收益。
+- 加载LogQ检查点使用基础推理类，metadata的logq=false对应未加训练修正的推理；实际训练合同training_protocol=true。保留原始文件，按字段作用解释，不覆盖元数据以掩盖差异。
+- 所有当前实现/实测边界与原始日志见[正式实验](experiments/2026-12-12-completion.md)。

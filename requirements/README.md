@@ -1,5 +1,11 @@
 # 环境与依赖
 
+## 原计划剩余工程：当前已完成状态
+
+当前CPU与只读GPU环境实际freeze/check见[环境记录](../reports/runs/completion-environment-final/run.json)，两者pip check均通过。CPU torch2.15.0+cpu、Transformers4.57.6、NumPy2.5.5、FAISS1.16.1、Pillow13.0.0；GPU推理使用另一个已锁定本机环境torch2.11.0+cu128，不修改它。CPU增量依赖见completion-extra.lock.txt；不将两个环境混成同一锁。
+
+以下保留历史阶段说明。
+
 补齐召回阶段在现有 CPU 环境只增加 FAISS CPU 1.16.1 和 Pillow 13.0.0，见 [completion-extra.lock.txt](completion-extra.lock.txt)。官方 Windows CP314 wheel 经 SHA 校验，以 `--no-deps` 安装，既有 Day4 锁不改。真实安装记录为 [FAISS](../reports/runs/completion-faiss-environment-v2/run.json)和 [Pillow](../reports/runs/completion-pillow-environment/run.json)。默认只改本仓 `.venv`；CLIP CPU 前向不需要 CUDA 环境。当前总依赖应以实际 `pip freeze`/run 记录为准，不把 GPU/CPU 两套锁混成一个环境。
 
 后续本地 Qwen 推理可只读复用本机已验证的 CUDA 12.8 环境，固定 Windows CPython3.14、PyTorch `2.11.0+cu128` 和 Transformers `4.57.6`，依赖/官方 wheel 哈希见 [local_llm_gpu.lock.txt](local_llm_gpu.lock.txt)。这与下方 BGE/排序的 CPU `2.15.0+cpu` 环境是不同解释器，不在同一环境互相覆盖安装。正式记录会保存实际解释器与模型加载信息；GPU授权不代替真实执行证据。

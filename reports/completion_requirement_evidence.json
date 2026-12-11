@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "repository": "RoleRec-LLM",
+  "source_requirement_catalog": "../portfolio_delivery/original_requirements.json",
+  "scope": "Original Day6/7 executable RoleRec plan; real local alternatives and human pending work explicitly separated",
+  "requirements": [
+    {
+      "id": "REC-01",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "src/rolerec/data.py",
+          "description": "Official MovieLens parser and stable identity"
+        },
+        {
+          "path": "src/rolerec/split.py",
+          "description": "Time plus constructed unseen-item split"
+        },
+        {
+          "path": "src/rolerec/multitask_data.py",
+          "description": "Strict earlier features and complete phase-local future-rating windows"
+        },
+        {
+          "path": "tests/test_multitask_data.py",
+          "description": "Censoring and timestamp boundary tests"
+        },
+        {
+          "path": "reports/runs/20261211T225035545936+0800-completion-multitask/movielens.summary.json",
+          "description": "Actual label counts and prediction protocol"
+        },
+        {
+          "path": "reports/runs/completion-evidence-audit-formal-v1/result/audit_result.json",
+          "description": "Independent source, phase membership and labels"
+        }
+      ],
+      "limitations": [
+        "Single fixed seed; historical test already seen, not a new blind test or statistical significance claim.",
+        "Ratings and phase-local future-rating proxy are not CTR, exposure, dialogue depth, session return or causal online benefit."
+      ],
+      "denominators": {
+        "raw_ratings": 1000209,
+        "catalog_items": 3883,
+        "train_ratings": 855611,
+        "train_positive_ratings": 495343,
+        "validation_ratings": 66130,
+        "test_ratings": 26737,
+        "test_positive_queries": 14159,
+        "constructed_test_cold_positive_queries": 409,
+        "test_cold_distinct_target_items": 67
+      }
+    },
+    {
+      "id": "REC-02",
+      "status": "local_alternative_verified",
+      "evidence": [
+        {
+          "path": "src/rolerec/local_llm.py",
+          "description": "Actual local frozen Qwen generation and strict schema"
+        },
+        {
+          "path": "src/rolerec/multimodal.py",
+          "description": "Actual BGE and CLIP encoding, explicit missing image bit"
+        },
+        {
+          "path": "src/rolerec/adapter.py",
+          "description": "Train-item paired symmetric InfoNCE with frozen teacher"
+        },
+        {
+          "path": "data/manifests/commons-posters.json",
+          "description": "16 actual public-domain source notices, title/year match metadata and hashes"
+        },
+        {
+          "path": "reports/runs/20261211T224737722269+0800-completion-enrichment/enrichment.summary.json",
+          "description": "400 actual calls, 388 strict JSON and 12 failures"
+        },
+        {
+          "path": "reports/runs/20261211T232922360819+0800-completion-retrieval/features.summary.json",
+          "description": "Actual encoded feature coverage"
+        },
+        {
+          "path": "reports/runs/20261211T232922360819+0800-completion-retrieval/retrieval.summary.json",
+          "description": "Trained semantic and Adapter comparisons"
+        },
+        {
+          "path": "reports/runs/completion-assets-audit/result.json",
+          "description": "26 fixed Qwen/BGE/CLIP assets independently hashed"
+        }
+      ],
+      "limitations": [
+        "Single fixed seed; historical test already seen, not a new blind test or statistical significance claim.",
+        "Ratings and phase-local future-rating proxy are not CTR, exposure, dialogue depth, session return or causal online benefit.",
+        "Local Qwen1.5B replaces the originally specified cloud API; cloud experiment not performed.",
+        "388 strict JSON outputs are hypotheses, not verified film facts; semantic review pending.",
+        "16/3883 image coverage, only 1 constructed cold item; image matching human review pending.",
+        "Different fusion dimensions and parameter counts prevent attributing all changes to images."
+      ],
+      "denominators": {
+        "llm_selected_items": 400,
+        "llm_strict_valid": 388,
+        "llm_invalid": 12,
+        "catalog_text_embeddings": 3883,
+        "real_licensed_poster_images": 16,
+        "image_catalog_fraction": 0.004120525366984291,
+        "images_in_constructed_cold_sets": 1,
+        "adapter_training_item_pairs": 3311
+      }
+    },
+    {
+      "id": "REC-03",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "src/rolerec/logq.py",
+          "description": "Predeclared marginal item-inclusion LogQ ablation"
+        },
+        {
+          "path": "src/rolerec/sasrec.py",
+          "description": "Actual causal sequence training and contiguous padding"
+        },
+        {
+          "path": "src/rolerec/ann.py",
+          "description": "Real pinned CPU FAISS Flat/IP, IVF and HNSW"
+        },
+        {
+          "path": "src/rolerec/retrieval_chain.py",
+          "description": "Target-blind unseen routes, RRF and frozen ranker"
+        },
+        {
+          "path": "tests/test_logq.py",
+          "description": "Small exhaustive probability oracle"
+        },
+        {
+          "path": "tests/test_sasrec.py",
+          "description": "Sequence training/padding checks"
+        },
+        {
+          "path": "tests/test_ann.py",
+          "description": "Actual tiny FAISS index tests"
+        },
+        {
+          "path": "reports/runs/20261211T232922360819+0800-completion-retrieval/retrieval.summary.json",
+          "description": "Six arms, validation selection, overall and cold metrics"
+        },
+        {
+          "path": "reports/runs/20261211T235744774558+0800-completion-chain/chain.summary.json",
+          "description": "Actual ANN agreement, candidate coverage and latency"
+        }
+      ],
+      "limitations": [
+        "Single fixed seed; historical test already seen, not a new blind test or statistical significance claim.",
+        "Ratings and phase-local future-rating proxy are not CTR, exposure, dialogue depth, session return or causal online benefit.",
+        "Item inclusion q differs from duplicated event-column multiplicity and masked conditional probabilities; not an unbiased sampled-softmax proof.",
+        "SASRec-style variant; negative filtering uses all train positives, although features obey strict temporal prefixes.",
+        "Five epochs do not imply equal updates across Adapter, sequence and event-based towers.",
+        "ANN recall versus exact vectors is distinct from recommendation target recall; latency is local shared-machine measurement."
+      ],
+      "denominators": {
+        "retrieval_arms": 6,
+        "epochs_per_arm": 5,
+        "test_positive_queries": 14159,
+        "test_cold_positive_queries": 409,
+        "ann_test_users_with_positive_embedding": 558,
+        "ann_validation_users_with_positive_embedding": 1039,
+        "candidate_test_queries": 14159,
+        "candidate_union_target_hits": 4137
+      }
+    },
+    {
+      "id": "REC-04",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "src/rolerec/multitask.py",
+          "description": "Target-conditioned DIN, four-expert MMoE and two-layer PLE"
+        },
+        {
+          "path": "src/rolerec/multitask_data.py",
+          "description": "Separate observed rating and phase-local future-rating labels"
+        },
+        {
+          "path": "tests/test_multitask.py",
+          "description": "Actual parameter updates, sharing/gate and masking checks"
+        },
+        {
+          "path": "reports/runs/20261211T225035545936+0800-completion-multitask/movielens.summary.json",
+          "description": "Real dual-task five-epoch runs"
+        },
+        {
+          "path": "docs/completion_scope.md",
+          "description": "Loss denominators, progressive private/shared expert explanation"
+        }
+      ],
+      "limitations": [
+        "Single fixed seed; historical test already seen, not a new blind test or statistical significance claim.",
+        "Ratings and phase-local future-rating proxy are not CTR, exposure, dialogue depth, session return or causal online benefit.",
+        "No independent CTR/dialogue-depth label; task2 is only observed future rating.",
+        "No Dice or minibatch regularization; not a complete DIN paper reproduction.",
+        "Shared pathways remain; PLE does not guarantee absence of negative transfer."
+      ],
+      "denominators": {
+        "train_task1_events": 855611,
+        "train_task2_complete_events": 842844,
+        "train_task2_censored": 12767,
+        "test_task2_complete_events": 26365,
+        "test_task2_censored": 372,
+        "test_task2_positive": 23501,
+        "test_task2_negative": 2864
+      }
+    },
+    {
+      "id": "REC-05",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "scripts/train_multitask.py",
+          "description": "Shared data/config, validation-only earliest mean-GAUC selection"
+        },
+        {
+          "path": "configs/movielens_day6.json",
+          "description": "Frozen same five-epoch dual-task budget"
+        },
+        {
+          "path": "reports/runs/20261211T225035545936+0800-completion-multitask/movielens.summary.json",
+          "description": "MLP, DeepFM, DIN+MMoE, DIN+PLE actual curves and metrics"
+        },
+        {
+          "path": "reports/runs/20261211T232922360819+0800-completion-retrieval/ple_llm.summary.json",
+          "description": "Actual DIN+PLE plus generated-semantic comparison"
+        },
+        {
+          "path": "docs/experiments/2026-12-12-completion.md",
+          "description": "Full negative results, coverage and cold slices"
+        }
+      ],
+      "limitations": [
+        "Single fixed seed; historical test already seen, not a new blind test or statistical significance claim.",
+        "Ratings and phase-local future-rating proxy are not CTR, exposure, dialogue depth, session return or causal online benefit.",
+        "DeepFM is a three learned dense-field variant.",
+        "Architectures vary parameter count and attention; comparison cannot isolate PLE as sole cause.",
+        "All liked full-catalog ranking models below Popularity; future-rating GAUC near 0.5."
+      ],
+      "denominators": {
+        "dual_task_models": 5,
+        "epochs_per_model": 5,
+        "updates_per_epoch_per_model": 1672,
+        "test_liked_gauc_eligible_users": 514,
+        "test_liked_gauc_total_users": 587,
+        "test_liked_gauc_eligible_events": 26380,
+        "test_liked_observed_events": 26737,
+        "test_future_gauc_eligible_users": 526,
+        "test_future_total_users": 585,
+        "test_future_gauc_eligible_events": 26186,
+        "test_future_eligible_label_events": 26365
+      }
+    },
+    {
+      "id": "REC-06",
+      "status": "local_alternative_verified",
+      "evidence": [
+        {
+          "path": "src/rolerec/listwise.py",
+          "description": "Visible-only strict request and complete-permutation parser"
+        },
+        {
+          "path": "scripts/run_listwise.py",
+          "description": "Actual local Qwen calls with unchanged fallback and fixed sample"
+        },
+        {
+          "path": "tests/test_listwise.py",
+          "description": "Future target mutation cannot change model request; malformed permutations rejected"
+        },
+        {
+          "path": "reports/runs/20261212T000103742278+0800-completion-listwise/listwise.summary.json",
+          "description": "All 60 calls, failures, target coverage, ILD/NDCG/P99"
+        },
+        {
+          "path": "reports/completion_failure_breakdown.json",
+          "description": "Preserved error classification"
+        },
+        {
+          "path": "reports/runs/completion-evidence-audit-formal-v1/result/audit_result.json",
+          "description": "Independent exact messages and output metrics"
+        }
+      ],
+      "limitations": [
+        "Single fixed seed; historical test already seen, not a new blind test or statistical significance claim.",
+        "Ratings and phase-local future-rating proxy are not CTR, exposure, dialogue depth, session return or causal online benefit.",
+        "Local Qwen replaces external API; actual simulated-intent relevance ground truth absent.",
+        "2/60 exact permutations, 58/60 fallback; no observed NDCG or ILD improvement.",
+        "Only 5/60 targets in base Top15; absent candidates remain misses.",
+        "P99 from 60 observations is maximum; includes failures/first call, excludes load/upstream/network, not online SLA."
+      ],
+      "denominators": {
+        "queries": 60,
+        "candidates_each": 15,
+        "attempts_each": 1,
+        "strict_valid": 2,
+        "fallbacks": 58,
+        "target_in_top15": 5,
+        "input_tokens": 44721,
+        "output_tokens": 8467
+      }
+    },
+    {
+      "id": "REC-07",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": "docs/completion_theory.md",
+          "description": "Three business hypotheses, LLM4Rec paradigms, A/B and latency concepts; precise reading scope"
+        },
+        {
+          "path": "docs/completion_chain.md",
+          "description": "Multi-route, ANN and reranking latency distinction"
+        },
+        {
+          "path": "docs/day5_walkthrough.md",
+          "description": "DIN original-source mechanism and simplified implementation boundaries"
+        }
+      ],
+      "limitations": [
+        "Proposals are not deployed product features or verified product internals.",
+        "User product experience and human mock interviews have not been performed by the assistant.",
+        "TIGER/HSTU/MIND/ComiRec/DCN/DIEN discussion is literature teaching, not models trained in this repo."
+      ],
+      "denominators": {
+        "business_hypotheses": 3,
+        "online_ab_experiments": 0,
+        "human_product_sessions_attested": 0
+      }
+    },
+    {
+      "id": "REC-08",
+      "status": "human_pending",
+      "subtasks": [
+        {
+          "id": "reference_implementations",
+          "status": "verified"
+        },
+        {
+          "id": "independent_oracles_and_complexity",
+          "status": "verified"
+        },
+        {
+          "id": "user_closed_book_mastery",
+          "status": "human_pending"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "src/rolerec/interview_algorithms.py",
+          "description": "All ten Day6/7 reference implementations"
+        },
+        {
+          "path": "tests/test_interview_algorithms.py",
+          "description": "Independent exhaustive/property checks"
+        },
+        {
+          "path": "docs/completion_algorithms.md",
+          "description": "Complexity and hand-execution exercises"
+        },
+        {
+          "path": "docs/completion_theory.md",
+          "description": "FM/DIN/MMoE/PLE derivation and oral exercise material"
+        },
+        {
+          "path": "reports/runs/20261212T000103742278+0800-completion-listwise/tests.stderr.txt",
+          "description": "223 actual tests including algorithm oracles"
+        }
+      ],
+      "limitations": [
+        "AI-authored implementations and passing tests do not attest user closed-book coding, oral mastery or real human interviews."
+      ],
+      "denominators": {
+        "algorithm_implementations": 10,
+        "required_lc_ids": [
+          25,
+          53,
+          152,
+          5,
+          23,
+          322,
+          198,
+          1143,
+          739,
+          84
+        ],
+        "attested_user_closed_book_attempts": 0
+      }
+    }
+  ],
+  "independent_audit": {
+    "path": "reports/runs/completion-evidence-audit-formal-v1/result/audit_result.json",
+    "passed": 18,
+    "total": 18
+  },
+  "shared_personal_boundaries": [
+    "No human semantic/image matching review",
+    "No attested product experience",
+    "No attested closed-book or three human mock interviews"
+  ]
+}

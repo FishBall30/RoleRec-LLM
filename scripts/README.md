@@ -1,5 +1,11 @@
 # 运行入口
 
+## 原计划剩余工程：当前已完成状态
+
+补齐入口：`generate_enrichment.py`（真实本地400项）、`encode_completion_features.py`（BGE/CLIP）、`train_multitask.py`、`train_retrieval_completion.py`、`evaluate_retrieval_chain.py`、`run_listwise.py`。统一用 `record_completion.py --stage enrichment|multitask|retrieval|chain|listwise` 逐阶段归档，具体必填参数与实际命令见[候选教程](../docs/completion_chain.md)和[最终实验](../docs/experiments/2026-12-12-completion.md)各run.json。`audit_completion.py`为独立标准库审计，18/18通过；不重训或重复神经推理。所有私有产物新建在data/processed且拒覆写。
+
+以下保留历史阶段说明。
+
 ## Day 5 评分排序
 
 `train_ranker.py --mode synthetic|movielens --output data/processed/<新目录>` 复用 Day4 环境与真实 BGE，依次训练 MLP / 简化 DIN。`--train-config` 默认对应 `configs/*_day5.json`，`--config` 仍为 Day2 切分。合成数据默认 `data/samples/synthetic-ranking-day5`。所有中间特征、checkpoint、原始评分预测均保存在 ignored 输出；stdout 仅汇总。`--validation-only` 用于开发阶段，不评分 test。

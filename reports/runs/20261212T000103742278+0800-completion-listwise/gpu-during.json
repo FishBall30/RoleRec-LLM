@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-12-11T16:05:32.721184+00:00",
+  "steps": [
+    {
+      "command": [
+        "nvidia-smi",
+        "--query-gpu=name,memory.used,memory.free,utilization.gpu,driver_version",
+        "--format=csv,noheader"
+      ],
+      "exit_code": 0,
+      "stdout": "gpu-during-0.stdout.txt",
+      "stderr": "gpu-during-0.stderr.txt"
+    },
+    {
+      "command": [
+        "nvidia-smi",
+        "--query-compute-apps=pid,process_name,used_gpu_memory",
+        "--format=csv,noheader"
+      ],
+      "exit_code": 0,
+      "stdout": "gpu-during-1.stdout.txt",
+      "stderr": "gpu-during-1.stderr.txt"
+    }
+  ]
+}

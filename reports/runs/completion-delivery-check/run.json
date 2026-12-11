@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-11T16:33:31.792672+00:00",
+  "scaffold_command": [
+    ".venv/Scripts/python.exe",
+    "scripts/check_scaffold.py"
+  ],
+  "scaffold_exit_code": 0,
+  "new_or_modified_files_scanned": 67,
+  "large_files_over_2MB": [],
+  "credential_pattern_paths": [],
+  "unicode_replacement_paths": [],
+  "requirement_ids_and_evidence_paths_valid": true,
+  "pdf_panel_schema_checked": true,
+  "no_model_or_training_rerun": true
+}

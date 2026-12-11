@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "run_id": "20261212T000103742278+0800-completion-listwise",
+  "stage": "listwise",
+  "status": "completed",
+  "started_at": "2026-12-12T00:01:03.804982+08:00",
+  "code_commit": "5c1b11e4a685a5c03e07035eff95d9260c9c4fe0",
+  "working_tree_clean": true,
+  "source_manifest_path": "source_manifest.json",
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-12T00:01:03.848490+08:00",
+      "stdout_path": "tests.stdout.txt",
+      "stderr_path": "tests.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T00:01:36.872439+08:00",
+      "passed": true
+    },
+    {
+      "name": "listwise",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\.venv-day5\\Scripts\\python.exe",
+        "scripts/run_listwise.py",
+        "--chain-dir",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\data\\processed\\20261211T235744774558+0800-completion-chain\\chain",
+        "--model-dir",
+        "D:\\learning\\interview_prep\\projects\\AgentPostTrain\\artifacts\\models\\qwen",
+        "--device",
+        "cuda",
+        "--output",
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\data\\processed\\20261212T000103742278+0800-completion-listwise\\listwise"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-12T00:01:36.873141+08:00",
+      "stdout_path": "listwise.stdout.txt",
+      "stderr_path": "listwise.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T00:08:36.215055+08:00",
+      "passed": true
+    },
+    {
+      "name": "scaffold",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "scripts/check_scaffold.py"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-12T00:08:36.218753+08:00",
+      "stdout_path": "scaffold.stdout.txt",
+      "stderr_path": "scaffold.stderr.txt",
+      "exit_code": 0,
+      "finished_at": "2026-12-12T00:08:36.423477+08:00",
+      "passed": true
+    }
+  ],
+  "outputs": {
+    "listwise": {
+      "local_path": "data/processed/20261212T000103742278+0800-completion-listwise/listwise",
+      "public_summary_path": "listwise.summary.json",
+      "artifacts_sha256": {
+        "calls.jsonl": "5ad601fec90f9f94b7a05db28d2d7baf7603fc314b994de8ee580a4da9a946be",
+        "summary.json": "76d0669d7e6263c7e2038b3eb77db9c115fd827c8060ae57dad47fd6b40ffa1b"
+      },
+      "user_level_rows_published": false
+    }
+  },
+  "exit_code": 0,
+  "finished_at": "2026-12-12T00:08:36.504468+08:00",
+  "source_unchanged_during_run": true
+}

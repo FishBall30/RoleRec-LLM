@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-12-11T16:25:42.161673+00:00",
+  "finished_at": "2026-12-11T16:28:40.866265+00:00",
+  "elapsed_seconds": 178.70461079999222,
+  "command": [
+    ".venv/Scripts/python.exe",
+    "scripts/audit_completion.py",
+    "--enrichment-run",
+    "reports/runs/20261211T224737722269+0800-completion-enrichment",
+    "--multitask-run",
+    "reports/runs/20261211T225035545936+0800-completion-multitask",
+    "--retrieval-run",
+    "reports/runs/20261211T232922360819+0800-completion-retrieval",
+    "--chain-run",
+    "reports/runs/20261211T235744774558+0800-completion-chain",
+    "--listwise-run",
+    "reports/runs/20261212T000103742278+0800-completion-listwise",
+    "--output",
+    "reports\\runs\\completion-evidence-audit-formal-v1\\result"
+  ],
+  "exit_code": 0,
+  "audit_script_sha256": "246f356134ce90fd46a9241069f56b25ff77e0301b21d1e7dd5dd853a1a2c713",
+  "source_commit": "5c1b11e4a685a5c03e07035eff95d9260c9c4fe0",
+  "no_model_training_or_inference": true
+}

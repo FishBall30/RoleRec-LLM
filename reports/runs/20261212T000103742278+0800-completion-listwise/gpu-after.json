@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-12-11T16:08:45.393820+00:00",
+  "command": [
+    "nvidia-smi",
+    "--query-gpu=name,memory.used,memory.free,utilization.gpu",
+    "--format=csv,noheader"
+  ],
+  "exit_code": 0,
+  "inference_process_exited": true
+}

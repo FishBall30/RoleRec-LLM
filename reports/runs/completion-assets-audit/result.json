@@ -1,0 +1,190 @@
+{
+  "status": "completed",
+  "checked_at": "2026-12-11T16:26:20.920194+00:00",
+  "elapsed_seconds": 5.90579419999267,
+  "models": [
+    {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "manifest_sha256": "3c385cd6827a76573abd387c025b89bf2f19c7f27f9d794c1da665d909db8116",
+      "file_count": 9,
+      "files": [
+        {
+          "path": "config.json",
+          "size_bytes": 660,
+          "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+          "git_blob_sha1": "f81ead14ab072d65a07817f83a3ee0e5a1890d10"
+        },
+        {
+          "path": "generation_config.json",
+          "size_bytes": 242,
+          "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+          "git_blob_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738"
+        },
+        {
+          "path": "tokenizer.json",
+          "size_bytes": 7031645,
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size_bytes": 7305,
+          "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+          "git_blob_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672"
+        },
+        {
+          "path": "merges.txt",
+          "size_bytes": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+        },
+        {
+          "path": "vocab.json",
+          "size_bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569"
+        },
+        {
+          "path": "LICENSE",
+          "size_bytes": 11343,
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+          "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+        },
+        {
+          "path": "README.md",
+          "size_bytes": 4917,
+          "sha256": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+          "git_blob_sha1": "b3327a17e2ffa52e0fd941a2810b18a9fd0e7d94"
+        },
+        {
+          "path": "model.safetensors",
+          "size_bytes": 3087467144,
+          "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+          "git_blob_sha1": "321d7203066aa4496686c6122bbd2101ce0e2b8c"
+        }
+      ]
+    },
+    {
+      "model_id": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "manifest_sha256": "b97cc7b54147c1de376710d46200d96e2f2794f6dafa4743829abd70ad5a0457",
+      "file_count": 8,
+      "files": [
+        {
+          "path": "1_Pooling/config.json",
+          "size_bytes": 190,
+          "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c",
+          "git_blob_sha1": "1da070f0993788c8851a652170ff013aa54dd519"
+        },
+        {
+          "path": "README.md",
+          "size_bytes": 94783,
+          "sha256": "ddb964361a55c6e5dfca6361615854b260c9c960205d04c7520151aaa1d75837",
+          "git_blob_sha1": "8b8567d75ffa619486d9590cb0eb76d66ad46c49"
+        },
+        {
+          "path": "config.json",
+          "size_bytes": 743,
+          "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+          "git_blob_sha1": "3992bf890728a92476c700e6e657fd696eb94160"
+        },
+        {
+          "path": "model.safetensors",
+          "size_bytes": 133466304,
+          "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+          "git_blob_sha1": "754a508f8fd866610cbf0915366d5f1c2933a746"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size_bytes": 125,
+          "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "git_blob_sha1": "a8b3208c2884c4efb86e49300fdd3dc877220cdf"
+        },
+        {
+          "path": "tokenizer.json",
+          "size_bytes": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "git_blob_sha1": "688882a79f44442ddc1f60d70334a7ff5df0fb47"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size_bytes": 366,
+          "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+          "git_blob_sha1": "37fca74771bc76a8e01178ce3a6055a0995f8093"
+        },
+        {
+          "path": "vocab.txt",
+          "size_bytes": 231508,
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "git_blob_sha1": "fb140275c155a9c7c5a3b3e0e77a9e839594a938"
+        }
+      ]
+    },
+    {
+      "model_id": "openai/clip-vit-base-patch32",
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "manifest_sha256": "211d2d9191a296482d949f2c461da572c028293d1b651265b8ff07f0e3d41e03",
+      "file_count": 9,
+      "files": [
+        {
+          "path": "README.md",
+          "size_bytes": 7942,
+          "sha256": "8f0e8c678e0afe5f384f3bf8a6694c1cb53c41e52f86277967b6c5354cb0f9f4",
+          "git_blob_sha1": "8522e1fe72cb2372ff825dad901ccd718ce45d6b"
+        },
+        {
+          "path": "config.json",
+          "size_bytes": 4186,
+          "sha256": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+          "git_blob_sha1": "a2a88b96561196777ca173b15309ea859f4d2ce0"
+        },
+        {
+          "path": "merges.txt",
+          "size_bytes": 524657,
+          "sha256": "f526393189112391ce6f9795d4695f704121ce452c3aad1f5335cc41337eba85",
+          "git_blob_sha1": "bbfec752c9a675946c6dce106def6f35c882dcc2"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size_bytes": 316,
+          "sha256": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+          "git_blob_sha1": "5a12a1eb250987a4eee0e3e7d7338c4b22724be1"
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size_bytes": 605247071,
+          "sha256": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f",
+          "git_blob_sha1": "424fdd90456272bf2e88e99601dc73254d3d293b"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size_bytes": 389,
+          "sha256": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+          "git_blob_sha1": "9bfb42aa97dcd61e89f279ccaee988bccb4fabae"
+        },
+        {
+          "path": "tokenizer.json",
+          "size_bytes": 2224041,
+          "sha256": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842",
+          "git_blob_sha1": "564c0ebd5ce29c4ee4864004aee693deadd3128c"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size_bytes": 592,
+          "sha256": "34b7336e4bee12e0a9730eaf5189f582ef3c3eea5027f65730e5717256755aad",
+          "git_blob_sha1": "4fdaf6842dd5a725b940c92b6b692490ce59d548"
+        },
+        {
+          "path": "vocab.json",
+          "size_bytes": 862328,
+          "sha256": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363",
+          "git_blob_sha1": "182766ce89b439768edadda342519f33802f5364"
+        }
+      ]
+    }
+  ],
+  "total_files": 26,
+  "all_fixed_hashes_match": true,
+  "no_network_or_model_forward": true
+}

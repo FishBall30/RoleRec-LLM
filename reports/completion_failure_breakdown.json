@@ -1,0 +1,12 @@
+{
+  "source": "reports/runs/20261212T000103742278+0800-completion-listwise/listwise.summary.json",
+  "query_count": 60,
+  "strict_valid": 2,
+  "failed": 58,
+  "mutually_exclusive_failure_counts": {
+    "malformed_json": 50,
+    "wrong_length": 8,
+    "other_invalid_permutation": 0
+  },
+  "method": "independent json.loads classification of preserved failed calls; not repairing any output"
+}

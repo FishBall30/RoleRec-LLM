@@ -1,10 +1,19 @@
 # RoleRec-LLM
 
-面向 AI 角色推荐场景的离线推荐实验项目：计划从可解释的召回基线出发，逐步实现语义增强冷启动召回、排序和有标签依据的多目标学习，并用可复查的实验记录说明效果与限制。
+**原总Day6–7的可执行推荐工程已完成真实训练、推理和日志归档。** 本项目使用MovieLens评分与日志内后续评分代理研究召回/排序，不能冒称角色平台CTR、对话深度或线上业务改善。完整实现、分母和失败见[最终实验](docs/experiments/2026-12-12-completion.md)、[逐项验收](reports/completion_requirement_evidence.json)。
 
-**当前正在补齐原总 Day 6–7 的剩余工程。** [四模型真实多目标训练](reports/runs/20261211T225035545936+0800-completion-multitask/run.json)与[400 项本地 Qwen 扩写](reports/runs/20261211T224737722269+0800-completion-enrichment/run.json)已完成：扩写 388 格式通过、12 失败原样保留；PLE 的 test Recall@20 为 0.03736，仍低于 Popularity 的 0.07246。第二目标是完整七日窗口内后续评分代理，不是 CTR/对话深度。完整标签与边界见[实施合同](docs/completion_scope.md)。
+实际链路：固定时间/构造未见物品切分 → 本地Qwen语义扩写与BGE/CLIP → ID/内容/LogQ/SASRec/InfoNCE → FAISS多路召回 → DIN+MMoE/PLE双任务精排 → 本地Top15严格重排。最新223项测试通过，五个正式阶段全部exit0、起点干净且源码未变；代码和日志分别提交，详细SHA与原始输出保留。
 
-LogQ、真实 CLIP 海报编码、InfoNCE Adapter、SASRec-style 序列模型和六组召回对照代码已落盘，实际编码覆盖 16/3,883 张海报；下一组正式训练结果尚待归档。[召回原理与命令](docs/completion_retrieval.md)、[原计划十题实现与个人练习](docs/completion_algorithms.md)已提供。FAISS 候选链路与本地 listwise 重排仍继续实施。下方 Day 5 及其“待办”表述是保留的历史阶段记录，不代表本次 PLE 仍未实现。
+| 真实结果 | 数值与边界 |
+| --- | --- |
+| LogQ / Popularity Recall@20 | 0.074299 / 0.072463；单seed、既有test，不称显著提升 |
+| LLM内容 / 多模态 / Adapter Recall@20 | 0.045130 / 0.045978 / 0.022600，均较弱；Adapter冷@20为17/409 |
+| 实际模型与图像 | Qwen扩写388/400格式通过；真实CLIP海报16/3883，语义与图像匹配未人审 |
+| 实际Top15重排 | 2/60严格成功、58回退；NDCG/ILD未改善，P99 8.194秒，非线上SLA |
+
+[标签与协议](docs/completion_scope.md) · [六组召回教程](docs/completion_retrieval.md) · [候选/FAISS/重排教程](docs/completion_chain.md) · [推荐理论和三项业务假设](docs/completion_theory.md) · [原计划十题](docs/completion_algorithms.md)。共同Day1–2基础练习采用[已推送的固定版本](https://github.com/FishBall30/AgentPostTrain/tree/5a25ed038f90e016ee1dd616e87c7687c1108768/practice/common_practice)，包含真实训练日志；AI材料齐全不等于用户已闭卷掌握。个人产品体验、手推与三场真人模拟保持待本人完成。
+
+以下Day2–5原文和“当时待办”保留为历史，PLE/FAISS/LLM链路的当前状态以上方最终实验为准。
 
 > **当前阶段：Day 5 MLP / 简化 DIN 已完成正式训练与独立证据审计，实际日期 2026-12-11。** 174 项测试、六个正式阶段、29 类审计检查通过。DIN 的观测评分 GAUC 略高于 MLP，但两者全目录排名都弱于 Popularity，人工冷查询 Top50 均无命中。全新克隆重训通过：synthetic 51个、MovieLens 57个产物逐字节一致，克隆前后源码干净。
 

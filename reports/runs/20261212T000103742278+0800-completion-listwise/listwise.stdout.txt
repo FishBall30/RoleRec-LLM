@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "finished_at": "2026-12-11T16:08:31.352613+00:00",
+  "backend": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "asset_sha256": {
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "README.md": "2e1bcd8bd964728a820be709fa0f7b9dd54817a94fd2254c535df70c5e67fada",
+      "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+    },
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "torch_version": "2.11.0+cu128",
+    "transformers_version": "4.57.6",
+    "loaded": true,
+    "weights_trained": false,
+    "cloud_inference": false,
+    "attention": "eager",
+    "generation": "greedy_do_sample_false",
+    "torch_threads": 1
+  },
+  "jobs_sha256": "d128f88b31a34b6736e9aabd9e3c6a18eaf8093b223ff519b0daff41eff5ca7a",
+  "source_sha256": {
+    "ratings.dat": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+    "movies.dat": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9"
+  },
+  "query_count": 60,
+  "strict_permutation_success": 2,
+  "failures_using_base_order": 58,
+  "attempts_per_query": 1,
+  "retry_count": 0,
+  "target_in_top15_count": 5,
+  "paired_ndcg10_delta": {
+    "denominator": 60,
+    "mean": 0.0,
+    "positive": 0,
+    "zero": 60,
+    "negative": 0
+  },
+  "valid_permutation_subset_diagnostic": {
+    "count": 2,
+    "base_ndcg@10": 0.0,
+    "effective_ndcg@10": 0.0,
+    "primary_metric": false
+  },
+  "input_tokens": 44721,
+  "output_tokens": 8467,
+  "model_load_seconds": 12.639032900013262,
+  "generation_seconds": 379.8720136999618,
+  "latency_seconds": {
+    "scope": "complete() including tokenize/transfer/generate/decode plus strict parse, excludes one-time model loading and candidate generation",
+    "count": 60,
+    "warmup_excluded": 0,
+    "p50": 6.982004799996503,
+    "p99": 8.19399660002091,
+    "includes_failed_calls": true
+  },
+  "base": {
+    "ndcg@10": 0.011492342007355926,
+    "recall@10": 0.03333333333333333,
+    "genre_ild@10": 0.8515864197530865
+  },
+  "effective_with_fallback": {
+    "ndcg@10": 0.011492342007355926,
+    "recall@10": 0.03333333333333333,
+    "genre_ild@10": 0.8515864197530865
+  },
+  "metric_scope": "single-positive observed-rating queries; absent Top15 targets remain zero; simulated intent has no relevance ground truth",
+  "human_review": "pending",
+  "online_latency_SLA": false,
+  "semantic_intent_accuracy_measured": false
+}

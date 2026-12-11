@@ -1,6 +1,6 @@
 # 剩余召回与多模态任务的可执行协议
 
-本页冻结第二组实验的实现和选择规则，正式指标以运行日志为准。已有 Day3–5 历史结果不覆盖；本次沿用已看过的 test，因此不是新的盲测。MovieLens 评分不是曝光、点击或对话深度。
+六组召回与PLE+LLM真实训练已完成，[正式结果](experiments/2026-12-12-completion.md)与[18/18独立审计](../reports/runs/completion-evidence-audit-formal-v1/result/audit_result.json)已归档。LogQ Recall@20为0.074299、Popularity为0.072463；LLM内容/多模态/Adapter整体更弱，Adapter冷@20为17/409。已有Day3–5历史结果不覆盖；本次沿用已看过的test，因此不是新的盲测。MovieLens评分不是曝光、点击或对话深度。
 
 ## 输入与六组对照
 

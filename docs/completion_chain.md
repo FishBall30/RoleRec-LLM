@@ -1,6 +1,6 @@
 # 多路候选到实际本地 Top15 重排
 
-本页描述已经实现、待正式日志验收的后半条链路。参数不随 test 指标变化。理论、三项业务提案、A/B 与个人练习见 [推荐理论](completion_theory.md)；六组召回的输入与训练见 [召回教程](completion_retrieval.md)。
+本页描述已完成真实正式运行与18/18独立审计的后半条链路。[最终实验](experiments/2026-12-12-completion.md)保留原始日志：test未见候选并集命中4137/14159；60次Qwen重排仅2次严格成功、58次回退，NDCG和ILD没有改善，P99为8.194秒。参数没有随test结果变化。理论、三项业务提案、A/B与个人练习见[推荐理论](completion_theory.md)；六组召回的输入与训练见[召回教程](completion_retrieval.md)。
 
 ```mermaid
 flowchart LR

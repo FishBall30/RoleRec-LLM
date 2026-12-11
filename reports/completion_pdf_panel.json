@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "project": "RoleRec-LLM",
+  "pipeline_nodes": [
+    "固定时间/构造冷物品切分",
+    "本地Qwen + BGE/CLIP",
+    "双塔 / LogQ / SASRec / Adapter",
+    "真实FAISS三路候选",
+    "DIN+MMoE / PLE双任务",
+    "本地Top15重排与失败回退"
+  ],
+  "metricrows": [
+    {
+      "name": "Test正查询",
+      "value": "14,159",
+      "scope": "评分>=4事件，冷409来自67物品"
+    },
+    {
+      "name": "LogQ / Popularity R@20",
+      "value": "0.074299 / 0.072463",
+      "scope": "单seed、既有test；非显著性结论"
+    },
+    {
+      "name": "Adapter R@20 / 冷命中",
+      "value": "0.022600 / 17 of 409",
+      "scope": "整体弱，不能只报冷切片"
+    },
+    {
+      "name": "真实海报覆盖",
+      "value": "16 / 3,883",
+      "scope": "公有领域来源，匹配未人审"
+    },
+    {
+      "name": "重排严格成功 / 回退",
+      "value": "2 / 60; 58 fallback",
+      "scope": "NDCG与ILD无改善，全部计分母"
+    },
+    {
+      "name": "重排P99",
+      "value": "8.194 s",
+      "scope": "60调用含失败，非线上SLA"
+    }
+  ],
+  "plots": [
+    {
+      "kind": "bar",
+      "title": "Overall test Recall@20 (negative results retained)",
+      "x_label": "Predeclared model / pipeline",
+      "y_label": "Recall@20",
+      "labels": [
+        "Popularity",
+        "Original BGE",
+        "LogQ",
+        "LLM+BGE",
+        "BGE+CLIP",
+        "Adapter",
+        "SASRec",
+        "Candidate chain"
+      ],
+      "values": [
+        0.07246274454410623,
+        0.04795536407938414,
+        0.07429903241754361,
+        0.045130305812557385,
+        0.04597782329260541,
+        0.022600466134614028,
+        0.07083833604068084,
+        0.055441768486475036
+      ],
+      "source": "reports/runs/20261211T232922360819+0800-completion-retrieval/retrieval.summary.json; reports/runs/20261211T235744774558+0800-completion-chain/chain.summary.json; current frozen same-protocol Popularity"
+    },
+    {
+      "kind": "line",
+      "title": "Validation-only checkpoint selection",
+      "x_label": "Epoch",
+      "y_label": "Validation Recall@20",
+      "series": [
+        {
+          "name": "Original BGE",
+          "points": [
+            [
+              1,
+              0.044859607065112564
+            ],
+            [
+              2,
+              0.036620649747871374
+            ],
+            [
+              3,
+              0.0369788652834036
+            ],
+            [
+              4,
+              0.03700642032459839
+            ],
+            [
+              5,
+              0.03791573668402634
+            ]
+          ]
+        },
+        {
+          "name": "LogQ",
+          "points": [
+            [
+              1,
+              0.07858697748753134
+            ],
+            [
+              2,
+              0.08084649086550384
+            ],
+            [
+              3,
+              0.08244468325480146
+            ],
+            [
+              4,
+              0.08324377944945027
+            ],
+            [
+              5,
+              0.08255490341958062
+            ]
+          ]
+        },
+        {
+          "name": "SASRec",
+          "points": [
+            [
+              1,
+              0.054062990824171285
+            ],
+            [
+              2,
+              0.07690611997464936
+            ],
+            [
+              3,
+              0.07877986277589485
+            ],
+            [
+              4,
+              0.07629990906836406
+            ],
+            [
+              5,
+              0.07674078972748065
+            ]
+          ]
+        }
+      ],
+      "source": "reports/runs/20261211T232922360819+0800-completion-retrieval/retrieval.summary.json"
+    }
+  ],
+  "plot_note": "All models ran five epochs with earlier validation rules; Adapter/sequence have different sample units/update counts. Test was previously seen. No statistical significance or causal online benefit claim.",
+  "limitations": [
+    "评分/阶段内未来评分代理不是CTR或对话深度",
+    "400扩写388格式通过但无语义GT；16张图像覆盖很低",
+    "Marginal LogQ inclusion q is not unbiased with duplicated event columns and conditional masks",
+    "本地Qwen替代API；60次重排失败58次，无质量改善",
+    "个人闭卷/产品体验/真人模拟未发生"
+  ],
+  "evidence": [
+    {
+      "title": "完整实验与分母",
+      "url": "https://github.com/FishBall30/RoleRec-LLM/blob/main/docs/experiments/2026-12-12-completion.md"
+    },
+    {
+      "title": "18/18独立审计",
+      "url": "https://github.com/FishBall30/RoleRec-LLM/blob/main/reports/runs/completion-evidence-audit-formal-v1/result/audit_result.json"
+    },
+    {
+      "title": "原始需求逐条验收",
+      "url": "https://github.com/FishBall30/RoleRec-LLM/blob/main/reports/completion_requirement_evidence.json"
+    }
+  ]
+}

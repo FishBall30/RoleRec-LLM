@@ -1,5 +1,11 @@
 # 配置目录
 
+## 原计划剩余工程：当前已完成状态
+
+原Day6–7补齐使用 `movielens_day6.json` / `synthetic_day6.json` 双任务配置；六召回复用固定Day3配置与源码中明确的SASRec/Adapter预算。五轮、验证选最早最佳、静态目录和原Day2切分不变。LogQ为边际出现率近似消融，Top15为固定60查询/160新token一次调用。完整实测与同预算边界见[最终实验](../docs/experiments/2026-12-12-completion.md)。历史配置均未改写追test分数。
+
+以下保留历史阶段说明。
+
 Day 5 排序配置为 [movielens_day5.json](movielens_day5.json) 与 [synthetic_day5.json](synthetic_day5.json)。真实数据固定 embedding32、hidden64、attention32、history20、batch512、5 epochs、lr0.001、weight_decay0.0001、seed20261211、score_batch512；合成数据为8/16/8、batch4、seed7，其余相同。两模型共享数据、配置与公共组件初始化，但参数量不同。仅按验证 GAUC 选最早最佳；无双类用户导致 GAUC 未定义时拒绝选轮。切分仍用 Day2 配置，最终全目录额外报告 K=10/20/50，不修改旧配置或旧结果。
 
 Day 2 固定配置为 [movielens_day2.json](movielens_day2.json) 和 [synthetic_day2.json](synthetic_day2.json)。它们控制 Unix 秒时间界限、正例评分阈值、冷集哈希种子、验证/测试冷物品数量和 K。JSON 字段严格校验，未知字段拒绝。

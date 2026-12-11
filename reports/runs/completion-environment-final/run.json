@@ -1,0 +1,48 @@
+{
+  "observed_at": "2026-12-11T16:06:17.252663+00:00",
+  "read_only_environment_inspection": true,
+  "steps": [
+    {
+      "name": "cpu-freeze",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "freeze",
+        "--all"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-check",
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gpu-readonly-freeze",
+      "command": [
+        "D:/learning/interview_prep/projects/AgentPostTrain/.venv-day5/Scripts/python.exe",
+        "-m",
+        "pip",
+        "freeze",
+        "--all"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gpu-readonly-check",
+      "command": [
+        "D:/learning/interview_prep/projects/AgentPostTrain/.venv-day5/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

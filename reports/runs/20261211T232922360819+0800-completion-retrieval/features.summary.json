@@ -1,0 +1,313 @@
+{
+  "catalog_count": 3883,
+  "enriched": {
+    "asset_sha256": [
+      {
+        "git_blob_sha1": "1da070f0993788c8851a652170ff013aa54dd519",
+        "path": "1_Pooling/config.json",
+        "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c",
+        "size_bytes": 190
+      },
+      {
+        "git_blob_sha1": "8b8567d75ffa619486d9590cb0eb76d66ad46c49",
+        "path": "README.md",
+        "sha256": "ddb964361a55c6e5dfca6361615854b260c9c960205d04c7520151aaa1d75837",
+        "size_bytes": 94783
+      },
+      {
+        "git_blob_sha1": "3992bf890728a92476c700e6e657fd696eb94160",
+        "path": "config.json",
+        "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+        "size_bytes": 743
+      },
+      {
+        "git_blob_sha1": "754a508f8fd866610cbf0915366d5f1c2933a746",
+        "path": "model.safetensors",
+        "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+        "size_bytes": 133466304
+      },
+      {
+        "git_blob_sha1": "a8b3208c2884c4efb86e49300fdd3dc877220cdf",
+        "path": "special_tokens_map.json",
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "size_bytes": 125
+      },
+      {
+        "git_blob_sha1": "688882a79f44442ddc1f60d70334a7ff5df0fb47",
+        "path": "tokenizer.json",
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "size_bytes": 711396
+      },
+      {
+        "git_blob_sha1": "37fca74771bc76a8e01178ce3a6055a0995f8093",
+        "path": "tokenizer_config.json",
+        "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+        "size_bytes": 366
+      },
+      {
+        "git_blob_sha1": "fb140275c155a9c7c5a3b3e0e77a9e839594a938",
+        "path": "vocab.txt",
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "size_bytes": 231508
+      }
+    ],
+    "dimension": 384,
+    "encoding": "frozen_BGE_small_en_v1.5_CLS_L2",
+    "enrichment": {
+      "accepted_items": 388,
+      "catalog_items": 3883,
+      "failed_items_using_original_text": 12,
+      "generated_text_is_ground_truth": false,
+      "generation_sha256": "caf01a13b3b877ba693ca9bfc2393caf8b1ed78540db422fbb9f84c57f1fa30c",
+      "human_semantic_review": "pending",
+      "selected_items": 400
+    },
+    "feature_sha256": "c122f28c580c35375cfa3f2a3d4e0937fc1d5122909a30d80ffbce22212d851e",
+    "max_length": 128,
+    "schema_version": 1,
+    "text_sha256": "601c9348adf91246643aaa50f777a0db54e9345cf719620334492d27cc6e62b0",
+    "token_length_max": 90,
+    "token_length_min": 13,
+    "truncation": false
+  },
+  "multimodal": {
+    "catalog_count": 3883,
+    "dimension": 897,
+    "feature_sha256": "99a8e47b24b9e0040efceb7f239bff253e6e549802d459ee8893a014e3d43be4",
+    "fusion": "L2(concat(unit_BGE384, unit_CLIP512_or_zeros, image_available_bit))",
+    "image_coverage": 0.004120525366984291,
+    "images": {
+      "asset_sha256": {
+        "README.md": "8f0e8c678e0afe5f384f3bf8a6694c1cb53c41e52f86277967b6c5354cb0f9f4",
+        "config.json": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+        "merges.txt": "f526393189112391ce6f9795d4695f704121ce452c3aad1f5335cc41337eba85",
+        "preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+        "pytorch_model.bin": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f",
+        "special_tokens_map.json": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+        "tokenizer.json": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842",
+        "tokenizer_config.json": "34b7336e4bee12e0a9730eaf5189f582ef3c3eea5027f65730e5717256755aad",
+        "vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+      },
+      "device": "cpu",
+      "dimension": 512,
+      "dtype": "float32",
+      "feature_sha256": "e60292a64583d32bd9688ac0e6f3e04d4ec2b9f076338c1c185d8b652b70ede4",
+      "frozen": true,
+      "human_match_review": "pending",
+      "image_count": 16,
+      "image_role": "public-domain historical film posters",
+      "input_sha256": "e8243571e61af14a4682f2a2d09ebed345beba9c1e3acab4b478aeffa8ef225c",
+      "loaded": true,
+      "model_id": "openai/clip-vit-base-patch32",
+      "normalization": "L2",
+      "preprocessing": {
+        "_processor_class": null,
+        "crop_size": {
+          "height": 224,
+          "width": 224
+        },
+        "do_center_crop": true,
+        "do_convert_rgb": true,
+        "do_normalize": true,
+        "do_rescale": true,
+        "do_resize": true,
+        "image_mean": [
+          0.48145466,
+          0.4578275,
+          0.40821073
+        ],
+        "image_processor_type": "CLIPImageProcessor",
+        "image_std": [
+          0.26862954,
+          0.26130258,
+          0.27577711
+        ],
+        "resample": 3,
+        "rescale_factor": 0.00392156862745098,
+        "size": {
+          "shortest_edge": 224
+        }
+      },
+      "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+      "schema_version": 1,
+      "scope": "16 actual posters; incomplete and biased catalog coverage, no fabricated images",
+      "threads": 1
+    },
+    "schema_version": 1,
+    "text": {
+      "asset_sha256": [
+        {
+          "git_blob_sha1": "1da070f0993788c8851a652170ff013aa54dd519",
+          "path": "1_Pooling/config.json",
+          "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c",
+          "size_bytes": 190
+        },
+        {
+          "git_blob_sha1": "8b8567d75ffa619486d9590cb0eb76d66ad46c49",
+          "path": "README.md",
+          "sha256": "ddb964361a55c6e5dfca6361615854b260c9c960205d04c7520151aaa1d75837",
+          "size_bytes": 94783
+        },
+        {
+          "git_blob_sha1": "3992bf890728a92476c700e6e657fd696eb94160",
+          "path": "config.json",
+          "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+          "size_bytes": 743
+        },
+        {
+          "git_blob_sha1": "754a508f8fd866610cbf0915366d5f1c2933a746",
+          "path": "model.safetensors",
+          "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+          "size_bytes": 133466304
+        },
+        {
+          "git_blob_sha1": "a8b3208c2884c4efb86e49300fdd3dc877220cdf",
+          "path": "special_tokens_map.json",
+          "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "size_bytes": 125
+        },
+        {
+          "git_blob_sha1": "688882a79f44442ddc1f60d70334a7ff5df0fb47",
+          "path": "tokenizer.json",
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "size_bytes": 711396
+        },
+        {
+          "git_blob_sha1": "37fca74771bc76a8e01178ce3a6055a0995f8093",
+          "path": "tokenizer_config.json",
+          "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+          "size_bytes": 366
+        },
+        {
+          "git_blob_sha1": "fb140275c155a9c7c5a3b3e0e77a9e839594a938",
+          "path": "vocab.txt",
+          "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "size_bytes": 231508
+        }
+      ],
+      "dimension": 384,
+      "encoding": "frozen_BGE_small_en_v1.5_CLS_L2",
+      "enrichment": {
+        "accepted_items": 388,
+        "catalog_items": 3883,
+        "failed_items_using_original_text": 12,
+        "generated_text_is_ground_truth": false,
+        "generation_sha256": "caf01a13b3b877ba693ca9bfc2393caf8b1ed78540db422fbb9f84c57f1fa30c",
+        "human_semantic_review": "pending",
+        "selected_items": 400
+      },
+      "feature_sha256": "c122f28c580c35375cfa3f2a3d4e0937fc1d5122909a30d80ffbce22212d851e",
+      "max_length": 128,
+      "schema_version": 1,
+      "text_sha256": "601c9348adf91246643aaa50f777a0db54e9345cf719620334492d27cc6e62b0",
+      "token_length_max": 90,
+      "token_length_min": 13,
+      "truncation": false
+    }
+  },
+  "original": {
+    "catalog_text_sha256": "fef0c8317713a1acafe444c7b78edf946b725074bdd38b96903ba5182d224ab8",
+    "encoder": {
+      "asset_sha256": {
+        "1_Pooling/config.json": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c",
+        "README.md": "ddb964361a55c6e5dfca6361615854b260c9c960205d04c7520151aaa1d75837",
+        "config.json": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+        "model.safetensors": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      },
+      "dimension": 384,
+      "model_id": "BAAI/bge-small-en-v1.5",
+      "normalization": "l2",
+      "pooling": "cls",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "feature_hash_format": "canonical sorted [[integer_item_id,float_vector],...] UTF-8 JSON",
+    "feature_sha256": "7d883debf7fd9c782992eca495c5f3c4dc943c03c8a57bf1a6580f7f9e727a68",
+    "inference": {
+      "attention_implementation": "eager",
+      "batch_size": 32,
+      "device": "cpu",
+      "dtype": "float32",
+      "max_length": 128,
+      "threads": 1,
+      "truncation": false
+    },
+    "item_count": 3883,
+    "model_frozen": true,
+    "schema_version": 1,
+    "scope": "static catalog title/genres only; no interactions, fine-tuning, LLM expansion or image features",
+    "temporal_limitation": "modern pretrained text encoder postdates historical MovieLens events; not an as-of historical deployment replay",
+    "text_template_version": "title-genres-v1",
+    "token_length": {
+      "max": 39,
+      "min": 13,
+      "truncated_items": 0
+    },
+    "versions": {
+      "tokenizers": "0.22.2",
+      "torch": "2.15.0",
+      "transformers": "4.57.6"
+    }
+  },
+  "posters": {
+    "asset_sha256": {
+      "README.md": "8f0e8c678e0afe5f384f3bf8a6694c1cb53c41e52f86277967b6c5354cb0f9f4",
+      "config.json": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+      "merges.txt": "f526393189112391ce6f9795d4695f704121ce452c3aad1f5335cc41337eba85",
+      "preprocessor_config.json": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+      "pytorch_model.bin": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f",
+      "special_tokens_map.json": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+      "tokenizer.json": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842",
+      "tokenizer_config.json": "34b7336e4bee12e0a9730eaf5189f582ef3c3eea5027f65730e5717256755aad",
+      "vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+    },
+    "device": "cpu",
+    "dimension": 512,
+    "dtype": "float32",
+    "feature_sha256": "e60292a64583d32bd9688ac0e6f3e04d4ec2b9f076338c1c185d8b652b70ede4",
+    "frozen": true,
+    "human_match_review": "pending",
+    "image_count": 16,
+    "image_role": "public-domain historical film posters",
+    "input_sha256": "e8243571e61af14a4682f2a2d09ebed345beba9c1e3acab4b478aeffa8ef225c",
+    "loaded": true,
+    "model_id": "openai/clip-vit-base-patch32",
+    "normalization": "L2",
+    "preprocessing": {
+      "_processor_class": null,
+      "crop_size": {
+        "height": 224,
+        "width": 224
+      },
+      "do_center_crop": true,
+      "do_convert_rgb": true,
+      "do_normalize": true,
+      "do_rescale": true,
+      "do_resize": true,
+      "image_mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "image_processor_type": "CLIPImageProcessor",
+      "image_std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ],
+      "resample": 3,
+      "rescale_factor": 0.00392156862745098,
+      "size": {
+        "shortest_edge": 224
+      }
+    },
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "schema_version": 1,
+    "scope": "16 actual posters; incomplete and biased catalog coverage, no fabricated images",
+    "threads": 1
+  },
+  "schema_version": 1
+}
