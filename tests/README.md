@@ -1,5 +1,7 @@
 # 数据、评测与双塔测试
 
+Day 5 新增历史索引、观测指标、真实小模型训练和 CLI 集成测试：同秒全排除、重复事件/过去重复物品、AUC 配对 oracle、GAUC 合格用户及覆盖率、极值 logloss、DIN 手算非归一化权重、PAD/unknown、梯度、缓存失效、JSON 检查点、测试标签改动不影响训练/选轮、公开输出拒绝和产物重建。旧合成样例无双类验证用户时必须失败；新原创排序样例用于正常通路。CLI 测试使用明确的假编码器，真实 BGE 另由归档运行验证。
+
 ```powershell
 .venv/Scripts/python.exe -m unittest discover -s tests -p 'test_*.py' -v
 ```

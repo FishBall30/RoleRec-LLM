@@ -1,5 +1,13 @@
 # 运行入口
 
+## Day 5 评分排序
+
+`train_ranker.py --mode synthetic|movielens --output data/processed/<新目录>` 复用 Day4 环境与真实 BGE，依次训练 MLP / 简化 DIN。`--train-config` 默认对应 `configs/*_day5.json`，`--config` 仍为 Day2 切分。合成数据默认 `data/samples/synthetic-ranking-day5`。所有中间特征、checkpoint、原始评分预测均保存在 ignored 输出；stdout 仅汇总。`--validation-only` 用于开发阶段，不评分 test。
+
+`record_day5.py --mode both` 要求源码干净，记录全部测试、两种模式真实训练、独立 split 重建和骨架检查；默认每步3600秒，可用 `--timeout`（最大7200）。`--allow-dirty` 保存开发快照，`--validation-only` 透传给训练入口。仅真实 MovieLens 与已冻结 Day4 基线核对候选、数据及特征；新合成 fixture 不作跨样例效果对比。
+
+`verify_day5_clone.py --reference-run <正式run.json> --output <新公开日志目录> --ca-bundle <有效CA>` 拒绝 validation-only 参考，重新从 GitHub 克隆该提交、新建环境、下载官方数据与 BGE，再训练并逐文件比对。使用实际存在的 CA，例如本机当前 `C:/Program Files/Git/ucrt64/etc/ssl/certs/ca-bundle.crt`。见 [逐步教程](../docs/day5_walkthrough.md)。
+
 ## Day 4 内容编码与召回训练
 
 在仓库根目录、Windows x64 Python3.14下运行；安装器创建或核验 `.venv`：
@@ -21,7 +29,7 @@ setup/fetch支持 `--ca-bundle`、`--output`（新日志目录）、`--timeout`�
 
 默认要求源码干净；开发时 `--allow-dirty` 保存真实快照。`--mode` 可为synthetic/movielens/both，默认both，`--timeout` 默认每阶段1800秒。归档测试、真实编码训练、独立split重建、固定Day3历史证据/协议核对、骨架检查，原始失败输出不丢弃。MovieLens只发布汇总与哈希，原创synthetic可归档详细产物。
 
-`verify_day4_clone.py --reference-run <成功干净run.json> --output <新日志目录> --ca-bundle <有效CA>` 从GitHub新克隆指定源码、新建环境、新下载MovieLens和BGE，再编码训练并比较产物字节。当前正式结果与复验结果待运行，说明实现不代表执行成功。教学见 [Day4教程](../docs/day4_walkthrough.md)。
+`verify_day4_clone.py --reference-run <成功干净run.json> --output <新日志目录> --ca-bundle <有效CA>` 从GitHub新克隆指定源码、新建环境、新下载MovieLens和BGE，再编码训练并比较产物字节。Day4 正式结果与克隆复验已完成，见实验索引。教学见 [Day4教程](../docs/day4_walkthrough.md)。
 
 ## Day 2/3 历史入口
 

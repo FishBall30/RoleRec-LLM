@@ -1,10 +1,19 @@
 # 数据与评测契约
 
+## Day 5 排序补充契约
+
+- 全部保留的观测训练评分用于 BCE 二分类与 ID 词表；评分>=4为正，1–3为低分负例，不把未观测物品采样成负标签，不称点击率。
+- 兴趣序列只含训练正评分：训练样本严格 `history.timestamp < target.timestamp`，同秒全部排除，最近20条，早期重复物品保留。验证/测试只用冻结的训练正历史，不追加 heldout 事件。模型参数仍是全训练期批量学习，不能称每个历史时刻独立在线重训。
+- AUC/GAUC/logloss 使用全部保留的观测 heldout 评分，无 train-seen 过滤。GAUC 按同时有正负例的用户事件数加权；单类用户排除量与覆盖率必须同时报告。无合格用户 GAUC 为 null；单类集合 AUC 为 null，但 logloss 仍有定义。
+- 另用原有全目录、正评分单目标查询协议测 Recall/NDCG，K=10/20/50；训练全部评分仍用于已交互过滤，当前目标例外保留。此目标例外用于旧协议兼容，不能作为自然召回 TopN 已命中的证明。
+- 未知用户/物品 ID 固定零向量；冷物品仍使用真实内容，空历史为零兴趣。本阶段不回退 Popularity logits；new_user 仍按无任何训练评分定义。
+- 新 `synthetic-ranking-day5` 在原创旧样例上增加4条低分 heldout 事件，使 GAUC 可定义；旧样例保持不变，不跨合成 fixture 宣称效果变化。真实数据、模型资产、逐事件预测与checkpoint仍只留本地。
+
 Day 2 已实现数据获取/校验、解析、固定划分与 Popularity 评测。实际输入见 [已填写的 MovieLens 清单](manifests/movielens-1m.json)，运行结论见 [实验索引](../docs/experiments/README.md)。下面的长期契约仍约束后续模型阶段。
 
 ## Day 4 内容特征补充契约
 
-Day 4 只使用本包 `movies.dat` 的 title/genres，经固定 BGE 编码为384维 CLS+L2向量。目录元信息对冷物品可见，训练交互仍严格移除；编码器接口不接评分、用户历史或目标。没有新增剧情、图片、LLM扩写或业务标签。完整流程见 [Day 4 教程](../docs/day4_walkthrough.md)，正式结果尚待运行。
+Day 4 只使用本包 `movies.dat` 的 title/genres，经固定 BGE 编码为384维 CLS+L2向量。目录元信息对冷物品可见，训练交互仍严格移除；编码器接口不接评分、用户历史或目标。没有新增剧情、图片、LLM扩写或业务标签。完整流程见 [Day 4 教程](../docs/day4_walkthrough.md)，正式训练、克隆复验和证据审计已完成，见实验索引。
 
 - 冻结编码器身份见 [BGE清单](manifests/bge-small-en-v1.5.json)；记录源文本、模型资产、模板、特征哈希与长度，不从测试效果挑文本或模型。BGE预训练晚于MovieLens时间窗，外部训练语料未由本项目独立审计，不能声称完整历史时间可用性或完全无外部知识重合。
 - 全目录特征均应存在、有限、384维且L2单位范数；缺特征拒绝。内容训练保留 train-only ID 词表，未知物品使用零 ID+内容，未知用户仍回退训练正例Popularity；`new_user`/`cold_item`定义不变。

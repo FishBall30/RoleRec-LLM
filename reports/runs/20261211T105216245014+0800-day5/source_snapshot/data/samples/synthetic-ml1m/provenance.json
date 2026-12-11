@@ -1,0 +1,5 @@
+{
+  "data_origin": "synthetic",
+  "license": "MIT",
+  "description": "Original fictional IDs, titles and ratings for contract tests; not a MovieLens subset. Includes one exact duplicate on purpose."
+}

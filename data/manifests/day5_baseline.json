@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source_code_commit": "c04287c56819ce81c388fa87e8cad8938ef8e693",
+  "source_evidence_commit": "758803d71924af290b33de6f0c00259a70bcd9f6",
+  "source_run_id": "20261207T124831604769+0800-day4",
+  "files": {
+    "run.json": {
+      "path": "reports/runs/20261207T124831604769+0800-day4/run.json",
+      "sha256": "7cd064983a5960fd393a6ec39fdd387d94768fab9382c35016c925b1d2cd555d"
+    },
+    "synthetic.summary.json": {
+      "path": "reports/runs/20261207T124831604769+0800-day4/synthetic.summary.json",
+      "sha256": "87c7832b83ca0e1e7d2fa8b967fbc9934d318db7d769a48e9f5d3930df77374f"
+    },
+    "movielens.summary.json": {
+      "path": "reports/runs/20261207T124831604769+0800-day4/movielens.summary.json",
+      "sha256": "cf0389010119ff127abbe1a2d764e488dbd9f61b89de4d0c9f396613491852dd"
+    }
+  }
+}

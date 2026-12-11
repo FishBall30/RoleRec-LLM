@@ -1,5 +1,7 @@
 # 环境与依赖
 
+Day 5 排序沿用已固定 Day4 环境与 [day4.lock.txt](day4.lock.txt)，没有新增依赖或另建不一致版本锁。固定 CPU float32 单线程；GPU授权不等于本阶段声称实际使用GPU。正式日志记录真实运行设备与版本。
+
 ## Day 4 当前环境
 
 固定 Windows x64 CPython3.14，torch运行版本 `2.15.0+cpu`、Transformers `4.57.6`、Tokenizers `0.22.2`。共25项固定依赖及官方wheel SHA256见 [day4.lock.txt](day4.lock.txt)，保留Day3已有pin并新增文本编码依赖。本轮使用NumPy；下方Day3未安装NumPy的说明是历史状态。CPU float32单线程/eager，不安装CUDA、sentence-transformers或图像模型依赖。

@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "model": "RankerTrainer",
+  "evaluated_phases": [
+    "val"
+  ],
+  "predictions_written": false,
+  "protocol": {
+    "query_unit": "one_observed_heldout_rating_event",
+    "positive_threshold": 4,
+    "negative_definition": "observed_rating_below_threshold_not_unobserved_item",
+    "negative_sampling": "none",
+    "score": "finite_binary_classification_logit",
+    "scorer_input": "user_ids_and_observed_item_ids_only_no_labels_no_timestamps",
+    "auc": "positive_negative_pair_win_probability_ties_half",
+    "gauc": "event_count_weighted_mean_of_two_class_user_AUCs_within_each_slice",
+    "logloss": "stable_binary_cross_entropy_from_logits_event_mean",
+    "single_class_slice": "auc_null_gauc_null_logloss_defined",
+    "empty_slice": "all_metrics_null",
+    "cold_item": "phase_specific_artificial_holdout_not_all_naturally_unseen_items",
+    "warm_item": "not_in_phase_specific_artificial_cold_holdout",
+    "new_user": "no_training_event_of_any_rating",
+    "history": "scorer_must_use_frozen_training_only_history",
+    "observed_pair_filter": "no_train_seen_filter_no_target_resampling",
+    "opposite_cold_holdout": "must_already_be_absent_from_phase_events",
+    "prediction_order": "user_id_then_timestamp_then_event_id_text_then_item_id",
+    "prediction_privacy": "user_level_predictions_are_local_only_caller_enforces_path",
+    "train_end": 100,
+    "val_end": 200
+  },
+  "training": {
+    "rating_event_count": 6,
+    "positive_event_count": 5,
+    "user_count": 3,
+    "item_count": 4,
+    "events_sha256": "1b5425d5860558bf312dc78fc16b5bf07f06e9ce971db668c1860138dc69519c"
+  },
+  "phases": {
+    "val": {
+      "heldout_event_count": 7,
+      "query_count": 7,
+      "positive_event_count": 4,
+      "negative_event_count": 3,
+      "coverage": {
+        "heldout_user_count": 4,
+        "evaluated_user_count": 4,
+        "evaluated_existing_user_count": 3,
+        "evaluated_new_user_count": 1
+      },
+      "slices": {
+        "all": {
+          "count": 7,
+          "pos": 4,
+          "neg": 3,
+          "metrics": {
+            "auc": 0.5,
+            "gauc": 0.6,
+            "logloss": 0.6987460459316673
+          },
+          "gauc_coverage": {
+            "total_users": 4,
+            "eligible_users": 2,
+            "excluded_single_class_users": 2,
+            "total_events": 7,
+            "eligible_events": 5,
+            "excluded_single_class_events": 2,
+            "event_coverage": 0.7142857142857143,
+            "user_coverage": 0.5,
+            "weighting": "eligible_user_observed_event_count"
+          },
+          "excluded_reason": null,
+          "metric_undefined_reasons": {
+            "auc": null,
+            "gauc": null,
+            "logloss": null
+          }
+        },
+        "warm_item": {
+          "count": 4,
+          "pos": 2,
+          "neg": 2,
+          "metrics": {
+            "auc": 0.5,
+            "gauc": 1.0,
+            "logloss": 0.7354235545219102
+          },
+          "gauc_coverage": {
+            "total_users": 3,
+            "eligible_users": 1,
+            "excluded_single_class_users": 2,
+            "total_events": 4,
+            "eligible_events": 2,
+            "excluded_single_class_events": 2,
+            "event_coverage": 0.5,
+            "user_coverage": 0.3333333333333333,
+            "weighting": "eligible_user_observed_event_count"
+          },
+          "excluded_reason": null,
+          "metric_undefined_reasons": {
+            "auc": null,
+            "gauc": null,
+            "logloss": null
+          }
+        },
+        "cold_item": {
+          "count": 3,
+          "pos": 2,
+          "neg": 1,
+          "metrics": {
+            "auc": 0.5,
+            "gauc": 0.0,
+            "logloss": 0.6498427011446768
+          },
+          "gauc_coverage": {
+            "total_users": 2,
+            "eligible_users": 1,
+            "excluded_single_class_users": 1,
+            "total_events": 3,
+            "eligible_events": 2,
+            "excluded_single_class_events": 1,
+            "event_coverage": 0.6666666666666666,
+            "user_coverage": 0.5,
+            "weighting": "eligible_user_observed_event_count"
+          },
+          "excluded_reason": null,
+          "metric_undefined_reasons": {
+            "auc": null,
+            "gauc": null,
+            "logloss": null
+          }
+        },
+        "existing_user": {
+          "count": 5,
+          "pos": 3,
+          "neg": 2,
+          "metrics": {
+            "auc": 0.5,
+            "gauc": 1.0,
+            "logloss": 0.695354191755498
+          },
+          "gauc_coverage": {
+            "total_users": 3,
+            "eligible_users": 1,
+            "excluded_single_class_users": 2,
+            "total_events": 5,
+            "eligible_events": 3,
+            "excluded_single_class_events": 2,
+            "event_coverage": 0.6,
+            "user_coverage": 0.3333333333333333,
+            "weighting": "eligible_user_observed_event_count"
+          },
+          "excluded_reason": null,
+          "metric_undefined_reasons": {
+            "auc": null,
+            "gauc": null,
+            "logloss": null
+          }
+        },
+        "new_user": {
+          "count": 2,
+          "pos": 1,
+          "neg": 1,
+          "metrics": {
+            "auc": 0.0,
+            "gauc": 0.0,
+            "logloss": 0.7072256813720907
+          },
+          "gauc_coverage": {
+            "total_users": 1,
+            "eligible_users": 1,
+            "excluded_single_class_users": 0,
+            "total_events": 2,
+            "eligible_events": 2,
+            "excluded_single_class_events": 0,
+            "event_coverage": 1.0,
+            "user_coverage": 1.0,
+            "weighting": "eligible_user_observed_event_count"
+          },
+          "excluded_reason": null,
+          "metric_undefined_reasons": {
+            "auc": null,
+            "gauc": null,
+            "logloss": null
+          }
+        },
+        "warm_item/existing_user": {
+          "count": 4,
+          "pos": 2,
+          "neg": 2,
+          "metrics": {
+            "auc": 0.5,
+            "gauc": 1.0,
+            "logloss": 0.7354235545219102
+          },
+          "gauc_coverage": {
+            "total_users": 3,
+            "eligible_users": 1,
+            "excluded_single_class_users": 2,
+            "total_events": 4,
+            "eligible_events": 2,
+            "excluded_single_class_events": 2,
+            "event_coverage": 0.5,
+            "user_coverage": 0.3333333333333333,
+            "weighting": "eligible_user_observed_event_count"
+          },
+          "excluded_reason": null,
+          "metric_undefined_reasons": {
+            "auc": null,
+            "gauc": null,
+            "logloss": null
+          }
+        },
+        "warm_item/new_user": {
+          "count": 0,
+          "pos": 0,
+          "neg": 0,
+          "metrics": {
+            "auc": null,
+            "gauc": null,
+            "logloss": null
+          },
+          "gauc_coverage": {
+            "total_users": 0,
+            "eligible_users": 0,
+            "excluded_single_class_users": 0,
+            "total_events": 0,
+            "eligible_events": 0,
+            "excluded_single_class_events": 0,
+            "event_coverage": null,
+            "user_coverage": null,
+            "weighting": "eligible_user_observed_event_count"
+          },
+          "excluded_reason": "no_observed_events_in_slice",
+          "metric_undefined_reasons": {
+            "auc": "empty_slice",
+            "gauc": "empty_slice",
+            "logloss": "empty_slice"
+          }
+        },
+        "cold_item/existing_user": {
+          "count": 1,
+          "pos": 1,
+          "neg": 0,
+          "metrics": {
+            "auc": null,
+            "gauc": null,
+            "logloss": 0.535076740689849
+          },
+          "gauc_coverage": {
+            "total_users": 1,
+            "eligible_users": 0,
+            "excluded_single_class_users": 1,
+            "total_events": 1,
+            "eligible_events": 0,
+            "excluded_single_class_events": 1,
+            "event_coverage": 0.0,
+            "user_coverage": 0.0,
+            "weighting": "eligible_user_observed_event_count"
+          },
+          "excluded_reason": null,
+          "metric_undefined_reasons": {
+            "auc": "single_class_slice",
+            "gauc": "no_two_class_users_in_slice",
+            "logloss": null
+          }
+        },
+        "cold_item/new_user": {
+          "count": 2,
+          "pos": 1,
+          "neg": 1,
+          "metrics": {
+            "auc": 0.0,
+            "gauc": 0.0,
+            "logloss": 0.7072256813720907
+          },
+          "gauc_coverage": {
+            "total_users": 1,
+            "eligible_users": 1,
+            "excluded_single_class_users": 0,
+            "total_events": 2,
+            "eligible_events": 2,
+            "excluded_single_class_events": 0,
+            "event_coverage": 1.0,
+            "user_coverage": 1.0,
+            "weighting": "eligible_user_observed_event_count"
+          },
+          "excluded_reason": null,
+          "metric_undefined_reasons": {
+            "auc": null,
+            "gauc": null,
+            "logloss": null
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "data_origin": "synthetic",
+  "license": "MIT",
+  "description": "Original fictional ranking fixture, extending synthetic-ml1m with four observed low ratings. Not a MovieLens subset. Training events and catalog are unchanged; val/test now each include two users with both labels, including one artificial cold/new-user group. One duplicate is intentional.",
+  "reason": "The older retrieval fixture has no eligible two-class validation users, so GAUC is undefined. The old fixture and real-data protocol remain unchanged."
+}

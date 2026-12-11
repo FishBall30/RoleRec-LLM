@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+
+# Preserve new experiment evidence bytes exactly, including Windows subprocess output.
+reports/runs/*day3*/** -text whitespace=cr-at-eol
+# Preserve native captured Day 4 evidence bytes.
+reports/runs/*day4*/** -text whitespace=cr-at-eol
+# Preserve native captured Day 5 evidence bytes.
+reports/runs/*day5*/** -text whitespace=cr-at-eol

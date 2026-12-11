@@ -2,7 +2,23 @@
 
 面向 AI 角色推荐场景的离线推荐实验项目：计划从可解释的召回基线出发，逐步实现语义增强冷启动召回、排序和有标签依据的多目标学习，并用可复查的实验记录说明效果与限制。
 
-> **当前阶段：Day 4 真实冻结 BGE 编码与 ID+内容双塔已完成正式训练、全新克隆复验和独立证据审计，实际日期 2026-12-07。** 122 项测试、六个正式执行阶段通过；人工冷查询有少量命中，但总体排名低于 ID 双塔和 Popularity。新克隆中两种模式各 29 个产物逐字节一致，独立审计 10/10 项通过；结果仍限于本次固定数据、配置与环境。
+> **当前阶段：Day 5 排序实现与验证中，实际日期 2026-12-11。** 已实现观测评分上的 MLP / 简化 DIN、严格训练历史、AUC / GAUC / logloss 与冷启动切片。正式训练和复验结果将在真实运行后补充；不能把代码完成称为效果完成。
+
+## Day 5：从召回评分进入偏好排序
+
+沿用冻结 BGE 384 维特征与 MovieLens 固定切分，使用全部观测训练评分做二分类：评分 >=4 为正例，1–3 为低评分负例。两组均训练 5 轮，仅用验证 GAUC 选择最早最佳检查点。MLP 使用历史平均池化；简化 DIN 用候选相关、未做 softmax 归一化的激活权重。训练历史只含当前事件之前的正评分，验证/测试历史固定为训练期正评分，最多 20 条。
+
+```powershell
+.venv/Scripts/python.exe -m unittest discover -s tests -p 'test_*.py' -v
+.venv/Scripts/python.exe scripts/train_ranker.py --mode synthetic --output data/processed/day5-synthetic-manual
+.venv/Scripts/python.exe scripts/train_ranker.py --mode movielens --output data/processed/day5-movielens-manual
+```
+
+环境沿用 [Day 4 锁文件](requirements/day4.lock.txt)，CPU float32 单线程，不新增依赖。每次输出必须是新目录。正式归档使用 `scripts/record_day5.py --mode both`，要求源码先提交且工作区干净；开发可用 `--allow-dirty --validation-only` 保存源码快照且不评分测试集。专用合成样例 `synthetic-ranking-day5` 只验证逻辑，不代表真实推荐效果。
+
+本阶段实现的是评分偏好模型与离线全目录评分，不等于线上 CTR，也没有组成 FAISS 召回 TopN 后的端到端服务。PLE 需要独立且有业务依据的第二类标签，仍按 [数据契约](data/README.md) 保留为待办。逐步讲解见 [Day 5 教程](docs/day5_walkthrough.md)、[面试追问](docs/day5_interview.md) 和 [本轮任务与剩余范围](docs/day5_scope.md)。
+
+以下为已完成的 Day 4 历史记录：122 项测试、六个执行阶段通过；新克隆两种模式各 29 个产物逐字节一致，独立审计 10/10 项通过。
 
 ## Day 4：内容如何进入冷物品召回
 

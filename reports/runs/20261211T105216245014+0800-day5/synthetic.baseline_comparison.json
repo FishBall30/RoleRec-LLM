@@ -1,0 +1,6 @@
+{
+  "comparison_kind": "not_compared_new_synthetic_ranking_fixture",
+  "checks": {},
+  "phases": {},
+  "reason": "Day 5 adds four original low-rating validation/test examples for defined GAUC; the original Day 4 fixture remains unchanged. No cross-fixture performance claim."
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "run_id": "20261211T104929491428+0800-day5",
+  "is_template": false,
+  "status": "failed",
+  "started_at": "2026-12-11T10:49:29.561396+08:00",
+  "code_commit": "758803d71924af290b33de6f0c00259a70bcd9f6",
+  "working_tree_clean": false,
+  "validation_only": true,
+  "source_manifest_path": "source_manifest.json",
+  "source_snapshot_path": "source_snapshot",
+  "environment": {
+    "python": "3.14.6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "device": "cpu",
+    "threads": 1,
+    "dependencies": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "colorama": "0.4.6",
+      "filelock": "4.3.3",
+      "fsspec": "2026.9.0",
+      "huggingface-hub": "0.36.0",
+      "idna": "3.21",
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pip": "26.1.2",
+      "PyYAML": "6.0.4",
+      "regex": "2026.12.6",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.15.0",
+      "tqdm": "4.70.1",
+      "transformers": "4.57.6",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0"
+    }
+  },
+  "steps": [
+    {
+      "name": "tests",
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "D:\\learning\\interview_prep\\projects\\RoleRec-LLM",
+      "started_at": "2026-12-11T10:49:29.806477+08:00",
+      "stdout_path": "tests.stdout.txt",
+      "stderr_path": "tests.stderr.txt",
+      "exit_code": 1,
+      "finished_at": "2026-12-11T10:49:55.583166+08:00",
+      "passed": false,
+      "tests_run": 173
+    }
+  ],
+  "datasets": {},
+  "timeout_seconds_per_step": 3600,
+  "exit_code": 1,
+  "error": {
+    "type": "RuntimeError",
+    "message": "tests failed; raw output retained"
+  },
+  "source_unchanged_during_run": true,
+  "finished_at": "2026-12-11T10:49:55.639168+08:00"
+}
