@@ -1,0 +1,15 @@
+{
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+    "scripts/audit_completion.py",
+    "--enrichment-run",
+    "reports/runs/20261211T224737722269+0800-completion-enrichment",
+    "--multitask-run",
+    "reports/runs/20261211T225035545936+0800-completion-multitask",
+    "--output",
+    "reports\\runs\\completion-evidence-audit-development-v1\\result"
+  ],
+  "exit_code": 0,
+  "source_dirty": true,
+  "finished_at": "2026-12-11T15:41:18.752889+00:00"
+}

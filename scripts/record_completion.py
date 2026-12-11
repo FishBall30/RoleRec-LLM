@@ -13,21 +13,29 @@ from record_day4 import hashes, write_json
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=("enrichment", "multitask", "retrieval"), required=True)
+    parser.add_argument("--stage", choices=("enrichment", "multitask", "retrieval", "chain", "listwise"), required=True)
     parser.add_argument("--allow-dirty", action="store_true")
     parser.add_argument("--inference-python", type=Path)
     parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--generations", type=Path)
     parser.add_argument("--teacher", type=Path)
+    parser.add_argument('--retrieval-dir',type=Path)
+    parser.add_argument('--multitask-dir',type=Path)
+    parser.add_argument('--features-dir',type=Path)
+    parser.add_argument('--chain-dir',type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--timeout", type=int, default=7200)
     args = parser.parse_args()
     if not 1 <= args.timeout <= 14400:
         parser.error("timeout must be within 1..14400 seconds")
-    if args.stage == "enrichment" and args.model_dir is None:
-        parser.error("enrichment requires --model-dir")
+    if args.stage in ("enrichment",'listwise') and args.model_dir is None:
+        parser.error("local inference requires --model-dir")
     if args.stage == 'retrieval' and (args.generations is None or args.teacher is None):
         parser.error('retrieval requires frozen --generations and --teacher')
+    if args.stage == 'chain' and any(value is None for value in (args.retrieval_dir,args.multitask_dir,args.features_dir)):
+        parser.error('chain requires --retrieval-dir --multitask-dir --features-dir')
+    if args.stage == 'listwise' and args.chain_dir is None:
+        parser.error('listwise requires --chain-dir')
     dirty = bool(git("status", "--porcelain=v1", "--untracked-files=all"))
     if dirty and not args.allow_dirty:
         parser.error("commit source before formal execution, or mark development --allow-dirty")
@@ -69,6 +77,10 @@ def main():
             commands = [("enrichment", [str(args.inference_python or sys.executable), "scripts/generate_enrichment.py",
                 "--scope", "cold_tail_400", "--device", args.device, "--model-dir", str(args.model_dir.resolve()),
                 "--output", str(output / "enrichment")])]
+        elif args.stage == 'listwise':
+            commands=[('listwise',[str(args.inference_python or sys.executable),'scripts/run_listwise.py','--chain-dir',str(args.chain_dir.resolve()),'--model-dir',str(args.model_dir.resolve()),'--device',args.device,'--output',str(output/'listwise')])]
+        elif args.stage == 'chain':
+            commands=[('chain',[sys.executable,'scripts/evaluate_retrieval_chain.py','--retrieval-dir',str(args.retrieval_dir.resolve()),'--multitask-dir',str(args.multitask_dir.resolve()),'--features-dir',str(args.features_dir.resolve()),'--output',str(output/'chain')])]
         elif args.stage == 'retrieval':
             commands = [
                 ('features', [sys.executable, 'scripts/encode_completion_features.py', '--output', str(output / 'features'), '--generations', str(args.generations.resolve())]),

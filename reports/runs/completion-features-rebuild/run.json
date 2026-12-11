@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-12-11T15:49:01.354421+00:00",
+  "status": "completed",
+  "formal_stage_completed": true,
+  "entire_retrieval_run_completed": false,
+  "same_machine_reused_environment_and_assets": true,
+  "artifact_count": 12,
+  "all_bytes_identical": true,
+  "files": [
+    {
+      "path": "enriched/catalog_texts.json",
+      "development_sha256": "80f897fa1b62902b6c6ee1c3a5fa8cb5c170c027d58639b29267119045f8ee5d",
+      "formal_sha256": "80f897fa1b62902b6c6ee1c3a5fa8cb5c170c027d58639b29267119045f8ee5d"
+    },
+    {
+      "path": "enriched/features.json",
+      "development_sha256": "cfb487f7daf25a240871b90b24efc70b3c718d56f8185ab602d896f391d13966",
+      "formal_sha256": "cfb487f7daf25a240871b90b24efc70b3c718d56f8185ab602d896f391d13966"
+    },
+    {
+      "path": "enriched/metadata.json",
+      "development_sha256": "1e94bc511237de7f638a57947de32daa88f988e916007ea63d35c1f1720cbeae",
+      "formal_sha256": "1e94bc511237de7f638a57947de32daa88f988e916007ea63d35c1f1720cbeae"
+    },
+    {
+      "path": "multimodal/features.json",
+      "development_sha256": "afa7033b41c0d91e695969890386695daff1b591098c95a61372fee3079e08e1",
+      "formal_sha256": "afa7033b41c0d91e695969890386695daff1b591098c95a61372fee3079e08e1"
+    },
+    {
+      "path": "multimodal/metadata.json",
+      "development_sha256": "05ca66a9a9db08ff12ad01cebf4f52b252f5864cc99bde6d7c1e9627f3bd0c22",
+      "formal_sha256": "05ca66a9a9db08ff12ad01cebf4f52b252f5864cc99bde6d7c1e9627f3bd0c22"
+    },
+    {
+      "path": "original/catalog_texts.json",
+      "development_sha256": "b83ddb6a3e53b755fbba01812725790261d63e41ebbba19acd9b4a7f8e9335e8",
+      "formal_sha256": "b83ddb6a3e53b755fbba01812725790261d63e41ebbba19acd9b4a7f8e9335e8"
+    },
+    {
+      "path": "original/features.json",
+      "development_sha256": "2de34cb70f8f14ac2701fb16f5bc778e6d8eb894c7e6b76920402e9ccd13e034",
+      "formal_sha256": "2de34cb70f8f14ac2701fb16f5bc778e6d8eb894c7e6b76920402e9ccd13e034"
+    },
+    {
+      "path": "original/metadata.json",
+      "development_sha256": "4fde3a5c00b1e144fc73cba56509365be720b4f6845a918de71241cdd6ed7a95",
+      "formal_sha256": "4fde3a5c00b1e144fc73cba56509365be720b4f6845a918de71241cdd6ed7a95"
+    },
+    {
+      "path": "posters/features.json",
+      "development_sha256": "6bca5055b25216bd9d284c7f4613ce519d9aa051257e1adb1b83d4c99663bfff",
+      "formal_sha256": "6bca5055b25216bd9d284c7f4613ce519d9aa051257e1adb1b83d4c99663bfff"
+    },
+    {
+      "path": "posters/inputs.json",
+      "development_sha256": "bd50793b0cb51175662d2eb9ed55d7216a6eb25f7cef738483cdc2669e2c1fe6",
+      "formal_sha256": "bd50793b0cb51175662d2eb9ed55d7216a6eb25f7cef738483cdc2669e2c1fe6"
+    },
+    {
+      "path": "posters/metadata.json",
+      "development_sha256": "5c1d4bcfdd9aa6f0b32c2060893147041ba286f5ec43cd2bd3eda4e11722214f",
+      "formal_sha256": "5c1d4bcfdd9aa6f0b32c2060893147041ba286f5ec43cd2bd3eda4e11722214f"
+    },
+    {
+      "path": "summary.json",
+      "development_sha256": "8d7e053d37d6ef0e8f897cb18305d32063ab8f613834989e298b981a81854977",
+      "formal_sha256": "8d7e053d37d6ef0e8f897cb18305d32063ab8f613834989e298b981a81854977"
+    }
+  ]
+}

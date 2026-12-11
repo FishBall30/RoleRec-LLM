@@ -1,0 +1,7 @@
+{"check": "enrichment_clean_source_steps_and_artifact_hashes", "passed": true}
+{"check": "multitask_clean_source_steps_and_artifact_hashes", "passed": true}
+{"check": "official_source_and_independent_phase_membership", "passed": true}
+{"check": "complete_windows_and_independent_proxy_labels", "passed": true}
+{"check": "four_model_observed_auc_gauc_logloss_and_selection", "passed": true}
+{"check": "four_model_full_catalog_ranking_metrics", "passed": true}
+{"check": "actual_qwen_prompts_parse_failures_and_usage", "passed": true}

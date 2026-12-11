@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-11T15:40:42.192470+00:00",
+  "checks": [
+    {
+      "name": "enrichment_clean_source_steps_and_artifact_hashes",
+      "passed": true,
+      "detail": {
+        "tests": 187,
+        "steps": 3,
+        "source_git_byte_equal": 113,
+        "source_git_equivalent_CRLF_checkout": 0,
+        "local_artifacts_verified": 2
+      }
+    },
+    {
+      "name": "multitask_clean_source_steps_and_artifact_hashes",
+      "passed": true,
+      "detail": {
+        "tests": 187,
+        "steps": 4,
+        "source_git_byte_equal": 113,
+        "source_git_equivalent_CRLF_checkout": 0,
+        "local_artifacts_verified": 174
+      }
+    },
+    {
+      "name": "official_source_and_independent_phase_membership",
+      "passed": true,
+      "detail": {
+        "raw_events": 1000209,
+        "catalog_items": 3883,
+        "phase_counts": {
+          "train": 855611,
+          "val": 66130,
+          "test": 26737
+        }
+      }
+    },
+    {
+      "name": "complete_windows_and_independent_proxy_labels",
+      "passed": true,
+      "detail": {
+        "independent_event_labels": 948478,
+        "same_timestamp_excluded": true,
+        "cross_phase_future_used": false
+      }
+    },
+    {
+      "name": "four_model_observed_auc_gauc_logloss_and_selection",
+      "passed": true,
+      "detail": {
+        "observed_task_slices_recomputed": 48
+      }
+    },
+    {
+      "name": "four_model_full_catalog_ranking_metrics",
+      "passed": true,
+      "detail": {
+        "ranking_rows_recomputed": 454050,
+        "ranking_slices_recomputed": 162,
+        "neural_scores_recomputed": false
+      }
+    },
+    {
+      "name": "actual_qwen_prompts_parse_failures_and_usage",
+      "passed": true,
+      "detail": {
+        "selected": 400,
+        "format_valid": 388,
+        "invalid": 12,
+        "prompt_exact_and_no_interaction_labels": true,
+        "usage_counts_reaggregated_not_retokenized": true,
+        "semantic_truth_verified": false
+      }
+    }
+  ],
+  "audit_script_sha256": "f160026c787d9a518317f67ddb5e180b6fef4b9ae750769db94d29df721c0a05",
+  "human_audit": false,
+  "limitations": [
+    "No neural retraining or forward recomputation; preserved logits/ranks are independently scored.",
+    "No proof of pretrained corpus provenance, semantic output truth, real user intent or business causal effect.",
+    "Token usage is reaggregated from recorded backend fields, not independently retokenized."
+  ],
+  "finished_at": "2026-12-11T15:41:18.568302+00:00",
+  "elapsed_seconds": 36.375868499977514,
+  "passed": 7,
+  "total": 7,
+  "exit_code": 0
+}

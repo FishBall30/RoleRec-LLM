@@ -1,0 +1,34 @@
+{
+  "source_dirty": true,
+  "steps": [
+    {
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_retrieval_chain.py",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_listwise.py",
+        "-v"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "finished_at": "2026-12-11T15:36:01.994604+00:00"
+}
