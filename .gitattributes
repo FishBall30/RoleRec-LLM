@@ -10,3 +10,5 @@ reports/runs/*day3*/** -text whitespace=cr-at-eol
 reports/runs/*day4*/** -text whitespace=cr-at-eol
 # Preserve native captured Day 5 evidence bytes.
 reports/runs/*day5*/** -text whitespace=cr-at-eol
+# Preserve completion-stage captures, including Windows subprocess newlines.
+reports/runs/*completion*/** -text whitespace=cr-at-eol

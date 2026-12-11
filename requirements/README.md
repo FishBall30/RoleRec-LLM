@@ -1,5 +1,7 @@
 # 环境与依赖
 
+后续本地 Qwen 推理可只读复用本机已验证的 CUDA 12.8 环境，固定 Windows CPython3.14、PyTorch `2.11.0+cu128` 和 Transformers `4.57.6`，依赖/官方 wheel 哈希见 [local_llm_gpu.lock.txt](local_llm_gpu.lock.txt)。这与下方 BGE/排序的 CPU `2.15.0+cpu` 环境是不同解释器，不在同一环境互相覆盖安装。正式记录会保存实际解释器与模型加载信息；GPU授权不代替真实执行证据。
+
 Day 5 排序沿用已固定 Day4 环境与 [day4.lock.txt](day4.lock.txt)，没有新增依赖或另建不一致版本锁。固定 CPU float32 单线程；GPU授权不等于本阶段声称实际使用GPU。正式日志记录真实运行设备与版本。
 
 ## Day 4 当前环境

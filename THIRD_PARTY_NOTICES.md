@@ -15,6 +15,8 @@ Day 2 已从官方获取 MovieLens 1M，原始 ZIP 和评分/物品/说明文件
 
 数据和权重优先通过官方获取脚本与版本清单复现，不直接提交到 Git。
 
+后续本地扩写引入 `Qwen/Qwen2.5-1.5B-Instruct`，固定 revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`。[官方模型卡](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/README.md)声明 Apache-2.0；九文件、LICENSE 与实际 SHA256 见[固定清单](data/manifests/qwen2.5-1.5b-instruct.json)。本机只读复用已经官方下载验证的同 revision 缓存，不把权重提交 Git。输出是未人工验证的模型推测；源电影文本及用户级衍生物继续受 MovieLens 使用边界约束。
+
 Day 3 使用官方 PyPI 的 PyTorch 2.15.0 CPU wheel，依赖只安装在本地 `.venv`，不复制到仓库。具体 wheel URL、SHA-256 与传递依赖见 [安装来源记录](reports/runs/day3-environment/packages.json)及[哈希锁文件](requirements/day3.lock.txt)。PyTorch 许可证及其打包的第三方 notices 随安装包提供，亦见 [PyTorch 官方仓库](https://github.com/pytorch/pytorch)。Day 3阶段自行实现小型双塔和训练循环，没有下载预训练权重，也没有将该阶段的模型参数冒称来自 LLM。
 
 Day 4通过官方PyPI使用Transformers4.57.6、Tokenizers0.22.2、Safetensors等依赖，完整版本和wheel哈希见 [Day4锁文件](requirements/day4.lock.txt)；保留安装包自带的许可证与第三方notices，不把依赖复制为本项目原创代码。BGE八资产约134.5MB，模型卡/配置/tokenizer核验Git blob SHA1及SHA256，权重核验官方Git LFS内容SHA256，使用正常TLS从官方固定revision取得。

@@ -1,0 +1,7 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+{"completed_items": 1, "selected_items": 5, "valid": true}
+{"completed_items": 2, "selected_items": 5, "valid": true}
+{"completed_items": 3, "selected_items": 5, "valid": true}
+{"completed_items": 4, "selected_items": 5, "valid": true}
+{"completed_items": 5, "selected_items": 5, "valid": true}

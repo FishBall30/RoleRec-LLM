@@ -1,0 +1,24 @@
+{
+  "started_at": "2026-12-11T14:39:14.839818+00:00",
+  "source_dirty": true,
+  "source_sha256": {
+    "src/rolerec/multitask.py": "cd6c7a7116259b32af951cc57b112d1a537ba19149804b740f69bac6b3a21c6e",
+    "src/rolerec/multitask_data.py": "99169fea99cf612e90abaf2071127b3c9a80c8e00335035732dc087a2fb18eae",
+    "src/rolerec/multitask_metrics.py": "0a4ad774571ccef6271b2c1389e91658f9522935a5483b4847bd33727ec8e9fb",
+    "tests/test_multitask.py": "4f42dc29e481d6f6ce4c1afe697685b53d0cb864f7a1f196f4d3f6b186066a4d",
+    "tests/test_multitask_data.py": "bec8b76c4f00177e11dfb16759c29a4b86d29c699b6104ba37dc612b67671408"
+  },
+  "command": [
+    "D:\\learning\\interview_prep\\projects\\RoleRec-LLM\\.venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_multitask*.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-11T14:39:20.407712+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "started_at": "2026-12-11T14:42:34.545766+00:00",
+  "source_dirty": true,
+  "source_sha256": {
+    "src/rolerec/local_llm.py": "46ad881b34ea53f4e5dfef6ab4216d6bc793f4eb0311f90d1ffa3d0429897c77",
+    "scripts/generate_enrichment.py": "effd180edac73d7bf1755b075520efedf1754d5e5df6298c610c6a40ca49865f",
+    "data/manifests/qwen2.5-1.5b-instruct.json": "3c385cd6827a76573abd387c025b89bf2f19c7f27f9d794c1da665d909db8116"
+  },
+  "command": [
+    "D:/learning/interview_prep/projects/AgentPostTrain/.venv-day5/Scripts/python.exe",
+    "scripts/generate_enrichment.py",
+    "--scope",
+    "train_probe",
+    "--device",
+    "cuda",
+    "--model-dir",
+    "D:/learning/interview_prep/projects/AgentPostTrain/artifacts/models/qwen",
+    "--output",
+    "data/processed/completion-qwen-train-probe-v1"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-11T14:43:18.783962+00:00"
+}

@@ -1,0 +1,48 @@
+# 原 Day 6–7 剩余任务实施合同
+
+本轮从 2026-12-11 开始，继续实现原十天计划中的推荐项目任务，不把仓库阶段编号当作原日历进度。用户指定只用本机资源，原计划的外部模型 API 改成固定本地模型实际推理；两者的成本、能力和延迟不能互相冒称。
+
+## 已冻结的第一批实现
+
+- 多任务两个标签：评分至少 4 分为 `liked`；严格更晚、7 天内出现同阶段保留评分为 `return_7d`。后者是日志内后续评分代理，不是实际流失、CTR 或对话深度。同期批量评分不算回访。若 `timestamp + 7 天 >= 阶段排他截止`，第二标签为 null；不借下一阶段补标签。测试截止是源日志最大时间加 1，不按效果选日期。
+- Task 1 使用全部保留评分，Task 2 只在完整窗口上计算 BCE。每批各任务有效事件取均值，再等权相加；全删失批的第二损失为零，不能把缺标签变负类。训练词表/seen 来自全部训练评分，兴趣历史仅用严格更早的正评分，验证与测试仅用冻结训练历史。
+- 比较 shared-bottom、DeepFM、DIN+MMoE、两层 DIN+PLE。DeepFM 使用用户、候选、均值兴趣三个共用嵌入字段，线性项、FM 二阶交互和 deep 分支相加，非原论文特征配置原样复刻。MMoE 四个共享专家、各任务独立门控；PLE 每层两个私有专家/任务加两个共享专家，中间共享门控看所有专家，末层任务只看自身与共享专家。不能声称保证消除负迁移。
+- CPU float32 单线程，五轮，固定同一配置。两个 validation GAUC 等权平均最大者入选；同分选最早，任一未定义就失败。选择后一次最终 test；输出两任务 AUC/GAUC/logloss 与覆盖率，第一任务及固定 `0.5 sigmoid(z1) + 0.5 sigmoid(z2)` 融合的完整目录 @10/@20/@50。
+- 固定本地 `Qwen/Qwen2.5-1.5B-Instruct`、revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`，九文件逐个 SHA256 检查。输入仅电影标题与类别，不传用户或评分标签。输出短 `tone / audience_preference / recommendation_hook` JSON，一项一次、最长 128 新 token；保留失败原文且不自动修成成功。输出只是模型推测，未人工验证，不虚构角色设定/剧情真值。
+- 扩写范围事先固定为 200 个人工冷物品加 200 个训练正评分频次最低的物品，频次相同时按数值 ID。训练目录五项探针只用于确认真实设备与速度，不参与效果选择。400 项只占 3,883 目录的一部分；后续向量消费必须保留缺失/解析失败标记和原文本回退。
+
+合成模式使用旧原创 `synthetic-ranking-day5`、20 **秒**窗口，只检验接口与数学；不能把它的第二任务叫真实七天行为。真实模式窗口固定 604,800 秒。
+
+## 可执行入口与已有开发证据
+
+```powershell
+cd D:/learning/interview_prep/projects/RoleRec-LLM
+.venv/Scripts/python.exe -m unittest discover -s tests -p 'test_*.py' -v
+.venv/Scripts/python.exe scripts/train_multitask.py --mode synthetic --output data/processed/<新目录>/synthetic
+.venv/Scripts/python.exe scripts/train_multitask.py --mode movielens --validation-only --output data/processed/<新目录>/validation
+# 正式执行去掉 --validation-only；不要为提升测试结果重复调参。
+# 下条解释器必须是真实安装 CUDA PyTorch 的已锁定本机环境；GPU 由三项目协调。
+<CUDA环境>/python.exe scripts/generate_enrichment.py --scope cold_tail_400 --device cuda --model-dir <固定Qwen九文件目录> --output data/processed/<新目录>/enrichment
+```
+
+[187 项开发测试与合成训练](../reports/runs/completion-preflight-v1/run.json)通过；其中每种架构有实际参数更新、确定性重建、检查点恢复测试。[五项训练目录 GPU 探针](../reports/runs/completion-qwen-train-probe-v1/run.json)生成 226 token，5/5 严格 JSON 解析成功，合计推理 6.987 秒。探针包含源快照，属于 dirty 开发记录，不是正式 400 项或推荐效果验证。GPU 环境只读复用同机已锁定环境；不修改其他仓库。
+
+MovieLens 原文、用户级标签/预测、扩写与权重仅在 ignored 本地目录。公开聚合、代码、来源与哈希。正式训练和后续环节尚在推进，不把上述开发结果写成全任务完成。
+
+## 仍需实际完成的工作
+
+| 工作 | 必须保留的验收证据 |
+| --- | --- |
+| LogQ 对照 | 明确批内采样及正例/重复屏蔽后偏差，真实训练；不将启发式频次校正称无偏证明 |
+| 序列/多路召回与 FAISS | 真实训练、索引和候选合并；近似对精确检索损失及真实延迟，接入排序 |
+| LLM 特征消费与对齐 | 实际生成、BGE 编码、训练集监督的 Adapter/InfoNCE，与未增强特征对照 |
+| 图像与 CLIP | 真实匹配电影、明确许可/版本/文件哈希、实际编码、覆盖/缺失标记；少量图像不冒称全目录 |
+| Top15 本地 listwise 重排 | 固定查询和候选、真实模型输出、严格排列验证/失败回退、NDCG10/ILD/样本数明确的 P99 |
+| 原 Day 6–7 算法与理论 | 十题代码、边界与独立小规模 oracle；推荐全链路/生成式推荐理论、三项业务假设 |
+| 用户练习与产品体验 | 用户真实执行、日期与复盘；AI 编写代码和口述稿不能替代闭卷手写、实际产品使用或真人模拟 |
+
+保持 Day 3–5 的全部负结果和原配置。旧 test 已多次展示，当前仍是探索性离线扩展，不称新盲测。只有一个固定 seed，不声称统计显著或线上收益。外部预训练模型晚于 MovieLens 历史，全部预训练语料未独立审计。
+
+## 原理核验入口
+
+本批已核对 [MMoE 作者机构摘要](https://research.google/pubs/modeling-task-relationships-in-multi-task-learning-with-multi-gate-mixture-of-experts/)中的共享专家与任务门控机制、[DeepFM 摘要](https://arxiv.org/abs/1703.04247)中的共用表示与高低阶交互，以及 [PLE DOI](https://doi.org/10.1145/3383313.3412236)对应模型图的层间私有/共享连接。ACM 正文入口本机浏览失败；机制图参考公开原文副本，未把摘要阅读宣称完整精读。详细公式与实现差异在后续教程补齐。Qwen 的身份、Apache-2.0 和加载方式见[固定官方模型卡](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/README.md)。

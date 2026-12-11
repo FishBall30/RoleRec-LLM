@@ -1,0 +1,15 @@
+test_actual_updates_roundtrip_and_determinism_all_architectures (test_multitask.MultiTaskTests.test_actual_updates_roundtrip_and_determinism_all_architectures) ... ok
+test_censoring_denominator_metrics_and_save_exclusive (test_multitask.MultiTaskTests.test_censoring_denominator_metrics_and_save_exclusive) ... ok
+test_checkpoint_corruption_and_input_binding (test_multitask.MultiTaskTests.test_checkpoint_corruption_and_input_binding) ... ok
+test_padding_history_and_permutation (test_multitask.MultiTaskTests.test_padding_history_and_permutation) ... ok
+test_ple_routes_exclude_other_private_experts_at_same_layer (test_multitask.MultiTaskTests.test_ple_routes_exclude_other_private_experts_at_same_layer) ... ok
+test_scores_reject_missing_duplicate_and_invalid_ids (test_multitask.MultiTaskTests.test_scores_reject_missing_duplicate_and_invalid_ids) ... ok
+test_invalid_or_duplicate (test_multitask_data.MultiTargetTests.test_invalid_or_duplicate) ... ok
+test_small_exhaustive_oracle_and_permutation (test_multitask_data.MultiTargetTests.test_small_exhaustive_oracle_and_permutation) ... ok
+test_stage_boundary_is_not_filled_from_future (test_multitask_data.MultiTargetTests.test_stage_boundary_is_not_filled_from_future) ... ok
+test_strict_later_boundary_and_censoring (test_multitask_data.MultiTargetTests.test_strict_later_boundary_and_censoring) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.594s
+
+OK
