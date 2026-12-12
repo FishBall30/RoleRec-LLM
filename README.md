@@ -1,6 +1,6 @@
 # RoleRec-LLM
 
-**原总Day6–7的可执行推荐工程已完成真实训练、推理和日志归档。** 本项目使用MovieLens评分与日志内后续评分代理研究召回/排序，不能冒称角色平台CTR、对话深度或线上业务改善。完整实现、分母和失败见[最终实验](docs/experiments/2026-12-12-completion.md)、[逐项验收](reports/completion_requirement_evidence.json)。
+**原工程已完成真实训练、推理和日志归档。** 本项目使用MovieLens评分与日志内后续评分代理研究召回/排序，不能冒称角色平台CTR、对话深度或线上业务改善。完整实现、分母和失败见[最终实验](docs/experiments/2026-12-12-completion.md)、[逐项验收](reports/completion_requirement_evidence.json)。
 
 实际链路：固定时间/构造未见物品切分 → 本地Qwen语义扩写与BGE/CLIP → ID/内容/LogQ/SASRec/InfoNCE → FAISS多路召回 → DIN+MMoE/PLE双任务精排 → 本地Top15严格重排。最新223项测试通过，五个正式阶段全部exit0、起点干净且源码未变；代码和日志分别提交，详细SHA与原始输出保留。
 
